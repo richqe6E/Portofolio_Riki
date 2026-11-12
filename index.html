@@ -584,6 +584,8 @@
   </style>
   <!-- i18n Bilingual Engine -->
   <script src="assets/js/i18n.js"></script>
+  <!-- Swarm Cursors Rebuild Engine -->
+  <script src="assets/js/swarm-rebuild.js" defer></script>
 </head>
 <body>
 
@@ -612,7 +614,15 @@
       <a href="#kontak" class="hover:text-neo-navyMid transition-colors" data-i18n="navContact">Kontak</a>
     </nav>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- Swarm Live Rebuild Button Desktop -->
+      <button id="btn-swarm-rebuild" type="button"
+              class="hidden sm:inline-flex items-center font-outfit font-extrabold text-xs md:text-sm px-3.5 md:px-4 py-2 md:py-2.5 rounded-xl btn-press cursor-pointer"
+              style="background:#D4FF4F; color:#0D0D0D; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
+              title="Saksikan simulasi kursor mendesain website ini secara otomatis!">
+        <span data-i18n="navRebuild">Animasi Build</span>
+      </button>
+
       <!-- Language Switcher Desktop -->
       <div class="lang-switch" role="group" aria-label="Pilih Bahasa / Choose Language">
         <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button>
@@ -666,7 +676,14 @@
   <a href="mailto:rikyrivaldi369@gmail.com" class="mobile-nav-link" style="border-bottom:none;">
     rikyrivaldi369@gmail.com
   </a>
-  <div class="mt-auto pt-6">
+  <div class="mt-4 pt-3 border-t-2 border-[#0D0D0D]">
+    <button id="btn-swarm-rebuild-mobile" type="button"
+            class="w-full flex items-center justify-center font-outfit font-black text-sm py-3 px-4 rounded-xl btn-press cursor-pointer"
+            style="background:#D4FF4F; color:#0D0D0D; border:2px solid #0D0D0D; box-shadow:4px 4px 0 #0D0D0D;">
+      <span data-i18n="mobileRebuild">Animasi Build</span>
+    </button>
+  </div>
+  <div class="mt-auto pt-4">
     <a href="#kontak" class="block text-center font-outfit font-black text-base py-4 rounded-xl btn-press"
        style="background:#0F1E3A; color:#D4FF4F; border:3px solid #0D0D0D; box-shadow:5px 5px 0 #0D0D0D;"
        data-i18n="mobileCta">
@@ -1826,6 +1843,25 @@
     });
   }, { threshold: 0.4 });
   sections.forEach(s => sectionObs.observe(s));
+
+  // ── SWARM LIVE REBUILD TRIGGER ─────────────────
+  const btnSwarm = document.getElementById('btn-swarm-rebuild');
+  const btnSwarmMob = document.getElementById('btn-swarm-rebuild-mobile');
+  function startSwarmRebuild() {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (window.__swarmRebuild) {
+      window.__swarmRebuild.start();
+    } else {
+      console.warn('Swarm Rebuild engine not loaded yet.');
+    }
+  }
+  if (btnSwarm) btnSwarm.addEventListener('click', startSwarmRebuild);
+  if (btnSwarmMob) {
+    btnSwarmMob.addEventListener('click', () => {
+      closeMenu();
+      setTimeout(startSwarmRebuild, 250);
+    });
+  }
 </script>
 </body>
 </html>

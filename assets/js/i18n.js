@@ -18,6 +18,8 @@ const I18N_DATA = {
     navContact: "Kontak",
     navCta: "Hubungi Saya →",
     mobileCta: "Hubungi Saya",
+    navRebuild: "Animasi Build",
+    mobileRebuild: "Animasi Build",
 
     // Hero Section
     heroBadge: "Terbuka untuk Peluang Karier & Freelance",
@@ -228,6 +230,8 @@ const I18N_DATA = {
     navContact: "Contact",
     navCta: "Contact Me →",
     mobileCta: "Contact Me",
+    navRebuild: "Build Animation",
+    mobileRebuild: "Build Animation",
 
     // Hero Section
     heroBadge: "Open to Career Opportunities & Freelance",
