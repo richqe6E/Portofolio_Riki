@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Admin - Riki Rivaldi, A.Md.Ak.</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            neo: {
+              bg:     '#F5F0E8',
+              black:  '#0D0D0D',
+              navy:   '#0F1E3A',
+              lime:   '#D4FF4F',
+              yellow: '#FFE566',
+              sky:    '#C8E8FF',
+              red:    '#FF5A5A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: #F5F0E8;
+      color: #0D0D0D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+    }
+    .neo-box {
+      border: 3px solid #0D0D0D;
+      box-shadow: 6px 6px 0px 0px #0D0D0D;
+      background: #fff;
+    }
+    .neo-box-navy {
+      border: 3px solid #0D0D0D;
+      box-shadow: 6px 6px 0px 0px #0D0D0D;
+      background: #0F1E3A;
+      color: #fff;
+    }
+    .neo-box-lime {
+      border: 3px solid #0D0D0D;
+      box-shadow: 6px 6px 0px 0px #0D0D0D;
+      background: #D4FF4F;
+    }
+    .neo-btn {
+      border: 2px solid #0D0D0D;
+      box-shadow: 3px 3px 0px 0px #0D0D0D;
+      transition: all 0.1s ease-in-out;
+      cursor: pointer;
+    }
+    .neo-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px 0px #0D0D0D;
+    }
+    .neo-input {
+      width: 100%;
+      border: 2.5px solid #0D0D0D;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      outline: none;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+    .neo-input:focus {
+      box-shadow: 3px 3px 0px 0px #0D0D0D;
+      border-color: #0F1E3A;
+    }
+    .shake {
+      animation: shake-anim 0.35s ease;
+    }
+    @keyframes shake-anim {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- ======================= 1. LOCKSCREEN / LOGIN ======================= -->
+  <section id="lockscreen" class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-md neo-box rounded-2xl p-6 sm:p-8" id="login-card">
+      
+      <!-- Top Badge -->
+      <div class="flex items-center justify-between mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border-2 border-[#0D0D0D] bg-[#FFE566] text-xs font-outfit font-extrabold uppercase tracking-wide">
+          <span>🔒</span>
+          <span>Portal Admin Terkunci</span>
+        </div>
+        <a href="index.html" class="text-xs font-bold text-gray-500 hover:text-black hover:underline">
+          ← Kembali ke Web
+        </a>
+      </div>
+
+      <!-- Header -->
+      <div class="mb-6">
+        <h1 class="text-2xl sm:text-3xl font-outfit font-black tracking-tight text-[#0F1E3A]">
+          Autentikasi Admin
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-600 mt-1">
+          Hanya pemilik portofolio yang diizinkan mengakses data analitik pengunjung.
+        </p>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="login-error" class="hidden mb-4 p-3 rounded-xl border-2 border-[#0D0D0D] bg-[#FF5A5A] text-white text-xs font-bold flex items-center gap-2">
+        <span>⚠️</span>
+        <span id="login-error-text">Username atau Kata Sandi Admin tidak sesuai.</span>
+      </div>
+
+      <!-- Form -->
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="admin-user" class="block text-xs font-outfit font-black uppercase tracking-wider mb-1.5 text-[#0D0D0D]">
+            Username / ID Admin
+          </label>
+          <input type="text" id="admin-user" required autocomplete="username"
+                 placeholder="Masukkan ID Admin"
+                 class="neo-input text-sm font-semibold" />
+        </div>
+
+        <div>
+          <label for="admin-pass" class="block text-xs font-outfit font-black uppercase tracking-wider mb-1.5 text-[#0D0D0D]">
+            Kata Sandi Admin
+          </label>
+          <div class="relative">
+            <input type="password" id="admin-pass" required autocomplete="current-password"
+                   placeholder="Masukkan kata sandi"
+                   class="neo-input text-sm font-semibold pr-10" />
+            <button type="button" id="toggle-pass" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black text-sm" title="Lihat/Sembunyikan Sandi">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-login"
+                class="w-full neo-btn py-3.5 px-4 rounded-xl font-outfit font-black text-sm text-[#0D0D0D] bg-[#D4FF4F] hover:bg-[#c6f83b] flex items-center justify-center gap-2 mt-2">
+          <span>Buka Portal Admin</span>
+          <span>→</span>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t-2 border-gray-200 text-center">
+        <p class="text-[11px] text-gray-500 font-medium">
+          Keamanan terenkripsi SHA-256 · Sesi login terisolasi
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 2. DASHBOARD ADMIN ======================= -->
+  <section id="dashboard" class="hidden flex-1 flex flex-col">
+    <!-- Navbar Dashboard -->
+    <header class="bg-white border-b-4 border-[#0D0D0D] sticky top-0 z-50">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg bg-[#D4FF4F] border-2 border-[#0D0D0D] shadow-[2px_2px_0px_#0D0D0D]">
+            R!
+          </div>
+          <div>
+            <div class="font-outfit font-black text-base tracking-tight text-[#0D0D0D]">
+              RIKI RIVALDI <span class="text-[#0F1E3A] text-xs font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#C8E8FF] border border-[#0D0D0D] ml-1">Portal Admin</span>
+            </div>
+            <div class="text-[11px] text-gray-500 font-semibold" id="clock-wita">
+              Memuat waktu WITA...
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a href="index.html" target="_blank"
+             class="neo-btn px-3 py-1.5 rounded-lg bg-white text-xs font-outfit font-extrabold flex items-center gap-1.5"
+             title="Lihat Website Portofolio">
+            <span>🌐 Web Live</span>
+          </a>
+          <button id="btn-logout"
+                  class="neo-btn px-3.5 py-1.5 rounded-lg bg-[#FF5A5A] text-white text-xs font-outfit font-extrabold flex items-center gap-1">
+            <span>Keluar</span>
+            <span>✕</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto w-full p-4 sm:p-6 lg:p-8 flex-1">
+      
+      <!-- Welcome Header -->
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-outfit font-black text-[#0F1E3A]">
+            Ringkasan Pengunjung
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
+            Data analitik unik sejati tanpa laporan pengunjung fiktif.
+          </p>
+        </div>
+        
+        <button id="btn-refresh"
+                class="neo-btn self-start sm:self-auto px-4 py-2 rounded-xl bg-[#FFE566] text-[#0D0D0D] font-outfit font-black text-xs sm:text-sm flex items-center gap-2">
+          <span id="refresh-icon">🔄</span>
+          <span>Segarkan Data</span>
+        </button>
+      </div>
+
+      <!-- METRIC CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+        
+        <!-- CARD 1: PENGUNJUNG HARI INI -->
+        <div class="neo-box rounded-2xl p-6 relative overflow-hidden bg-gradient-to-br from-[#fff] to-[#F5F0E8]">
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4FF4F] border-2 border-[#0D0D0D] font-outfit font-black text-[11px] uppercase tracking-wider">
+              <span>📅</span>
+              <span>Hari Ini (WITA)</span>
+            </span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse border border-[#0D0D0D]" title="Live Active"></span>
+          </div>
+
+          <div class="mb-2">
+            <div class="text-xs font-outfit font-extrabold uppercase text-gray-500 tracking-wider">
+              Jumlah Pengunjung Unik Hari Ini
+            </div>
+            <div class="text-5xl sm:text-6xl font-outfit font-black text-[#0F1E3A] tracking-tight mt-1" id="stat-today">
+              --
+            </div>
+          </div>
+
+          <div class="pt-4 mt-4 border-t-2 border-dashed border-gray-300 flex items-center justify-between text-xs text-gray-600 font-semibold">
+            <span>🛡️ Filter: Anti-Refresh (F5)</span>
+            <span class="text-emerald-700 font-bold">1 Perangkat / Hari</span>
+          </div>
+        </div>
+
+        <!-- CARD 2: TOTAL PENGUNJUNG KESELURUHAN -->
+        <div class="neo-box-navy rounded-2xl p-6 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D0D0D] text-[#D4FF4F] border-2 border-[#D4FF4F] font-outfit font-black text-[11px] uppercase tracking-wider">
+              <span>👥</span>
+              <span>Akumulasi Total</span>
+            </span>
+            <span class="text-xs text-slate-300 font-semibold">All-time</span>
+          </div>
+
+          <div class="mb-2">
+            <div class="text-xs font-outfit font-extrabold uppercase text-slate-300 tracking-wider">
+              Total Pengunjung Unik
+            </div>
+            <div class="text-5xl sm:text-6xl font-outfit font-black text-[#D4FF4F] tracking-tight mt-1" id="stat-total">
+              --
+            </div>
+          </div>
+
+          <div class="pt-4 mt-4 border-t-2 border-dashed border-slate-700 flex items-center justify-between text-xs text-slate-300 font-semibold">
+            <span>🌐 Verifikasi: Perangkat Unik</span>
+            <span class="text-[#FFE566] font-bold">Seumur Hidup</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CRITERIA & ANTI-FIKTIF EXPLANATION -->
+      <div class="neo-box rounded-2xl p-6 mb-8">
+        <h3 class="font-outfit font-black text-lg text-[#0F1E3A] flex items-center gap-2 mb-3">
+          <span>🛡️</span>
+          <span>Mekanisme Pengecekan Unik (Anti-Laporan Fiktif)</span>
+        </h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="p-3.5 rounded-xl border-2 border-[#0D0D0D] bg-[#F5F0E8]">
+            <div class="font-outfit font-black text-sm text-[#0D0D0D] mb-1">
+              1. Pencegahan Refresh (Anti-F5)
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              Jika pengunjung membuka atau me-refresh halaman portofolio 100 kali dalam sehari, sistem hanya menghitungnya <strong>1 kali</strong> untuk hari tersebut.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl border-2 border-[#0D0D0D] bg-[#F5F0E8]">
+            <div class="font-outfit font-black text-sm text-[#0D0D0D] mb-1">
+              2. Human Presence Gate (Anti-Bot)
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              Kunjungan hanya dicatat jika pengunjung bertahan di website lebih dari 2.5 detik dan bukan robot/web crawler otomatis (bukan headless browser).
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl border-2 border-[#0D0D0D] bg-[#F5F0E8]">
+            <div class="font-outfit font-black text-sm text-[#0D0D0D] mb-1">
+              3. Waktu Reset Acuan Samarinda
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              Perhitungan harian mengacu pada zona waktu Samarinda / WITA (UTC+8). Hitungan hari ini akan di-reset otomatis setiap pergantian tengah malam.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- ======================= JAVASCRIPT ======================= -->
+  <script>
+    (function() {
+      'use strict';
+
+      // Hash terenkripsi SHA-256 untuk credentials:
+      // Username : 236212031
+      // Password : rivaldi230400
+      const AUTH_HASH = "84b977a5a7e84efa249c0c5e514a7e14697d8bd8d97316dbf0874738e5338218";
+      const AUTH_SALT = "riki_admin_salt_2026";
+      const SESSION_KEY = "rr_admin_auth_token";
+
+      const lockscreen = document.getElementById('lockscreen');
+      const dashboard = document.getElementById('dashboard');
+      const loginForm = document.getElementById('login-form');
+      const loginError = document.getElementById('login-error');
+      const loginCard = document.getElementById('login-card');
+      const adminUserInput = document.getElementById('admin-user');
+      const adminPassInput = document.getElementById('admin-pass');
+      const togglePassBtn = document.getElementById('toggle-pass');
+      const btnLogout = document.getElementById('btn-logout');
+      const btnRefresh = document.getElementById('btn-refresh');
+      const statTodayEl = document.getElementById('stat-today');
+      const statTotalEl = document.getElementById('stat-total');
+      const clockEl = document.getElementById('clock-wita');
+
+      // ── SHA-256 HASHER ──────────────────────────────
+      async function sha256(text) {
+        const msgBuffer = new TextEncoder().encode(text);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      // ── AUTH CHECK ON LOAD ──────────────────────────
+      function checkAuth() {
+        const token = sessionStorage.getItem(SESSION_KEY);
+        if (token && token.startsWith('riki_logged_in_')) {
+          showDashboard();
+        } else {
+          showLockscreen();
+        }
+      }
+
+      function showDashboard() {
+        lockscreen.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        startClock();
+        loadAnalyticsData();
+      }
+
+      function showLockscreen() {
+        dashboard.classList.add('hidden');
+        lockscreen.classList.remove('hidden');
+        adminUserInput.value = '';
+        adminPassInput.value = '';
+        loginError.classList.add('hidden');
+      }
+
+      // ── LOGIN HANDLER ──────────────────────────────
+      loginForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+
+        const u = adminUserInput.value.trim();
+        const p = adminPassInput.value.trim();
+
+        if (!u || !p) return;
+
+        // Hash: user:pass:salt
+        const computed = await sha256(`${u}:${p}:${AUTH_SALT}`);
+
+        if (computed === AUTH_HASH) {
+          // Success!
+          sessionStorage.setItem(SESSION_KEY, 'riki_logged_in_' + Date.now());
+          showDashboard();
+        } else {
+          // Failed
+          loginError.classList.remove('hidden');
+          loginCard.classList.remove('shake');
+          void loginCard.offsetWidth; // trigger reflow
+          loginCard.classList.add('shake');
+        }
+      });
+
+      // ── TOGGLE SHOW / HIDE PASSWORD ─────────────────
+      togglePassBtn.addEventListener('click', function() {
+        const isPass = adminPassInput.type === 'password';
+        adminPassInput.type = isPass ? 'text' : 'password';
+        togglePassBtn.textContent = isPass ? '🙈' : '👁️';
+      });
+
+      // ── LOGOUT HANDLER ──────────────────────────────
+      btnLogout.addEventListener('click', function() {
+        sessionStorage.removeItem(SESSION_KEY);
+        showLockscreen();
+      });
+
+      // ── LIVE CLOCK (WITA / SAMARINDA) ───────────────
+      function startClock() {
+        function update() {
+          const now = new Date();
+          const str = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Makassar',
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          }).format(now);
+          if (clockEl) clockEl.textContent = `${str} WITA (Samarinda)`;
+        }
+        update();
+        setInterval(update, 1000);
+      }
+
+      // ── FETCH LIVE ANALYTICS DATA ───────────────────
+      async function loadAnalyticsData() {
+        statTodayEl.textContent = '...';
+        statTotalEl.textContent = '...';
+
+        const now = new Date();
+        const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Makassar' })
+          .format(now)
+          .replace(/-/g, '_'); // e.g. "2026_11_12"
+
+        // 1. Fetch Total All-time
+        let total = 0;
+        try {
+          const res = await fetch('https://countapi.mileshilliard.com/api/v1/get/riki_porto_unique_total', { mode: 'cors' });
+          if (res.ok) {
+            const data = await res.json();
+            total = data.value || 0;
+          } else {
+            throw new Error('Fallback to secondary');
+          }
+        } catch (_) {
+          try {
+            const res2 = await fetch('https://abacus.jasoncameron.dev/get/riki_porto/unique_total', { mode: 'cors' });
+            if (res2.ok) {
+              const data2 = await res2.json();
+              total = data2.value || 0;
+            }
+          } catch (e) {
+            console.warn('Total fetch error', e);
+          }
+        }
+
+        // 2. Fetch Hari Ini (Daily)
+        let today = 0;
+        try {
+          const resDay = await fetch(`https://countapi.mileshilliard.com/api/v1/get/riki_porto_day_${dateKey}`, { mode: 'cors' });
+          if (resDay.ok) {
+            const dataDay = await resDay.json();
+            today = dataDay.value || 0;
+          } else {
+            throw new Error('Fallback to secondary');
+          }
+        } catch (_) {
+          try {
+            const resDay2 = await fetch(`https://abacus.jasoncameron.dev/get/riki_porto/day_${dateKey}`, { mode: 'cors' });
+            if (resDay2.ok) {
+              const dataDay2 = await resDay2.json();
+              today = dataDay2.value || 0;
+            }
+          } catch (e) {
+            console.warn('Daily fetch error', e);
+          }
+        }
+
+        statTodayEl.textContent = today.toLocaleString('id-ID');
+        statTotalEl.textContent = total.toLocaleString('id-ID');
+      }
+
+      // ── REFRESH BUTTON ──────────────────────────────
+      btnRefresh.addEventListener('click', async function() {
+        const icon = document.getElementById('refresh-icon');
+        icon.classList.add('inline-block', 'animate-spin');
+        await loadAnalyticsData();
+        setTimeout(() => icon.classList.remove('animate-spin'), 600);
+      });
+
+      // Init check
+      checkAuth();
+    })();
+  </script>
+</body>
+</html>
