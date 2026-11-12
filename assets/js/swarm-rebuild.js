@@ -3088,9 +3088,11 @@
       this.pressTimes = [];
       this.ends = []; // when each sounding piano voice dies out
       this.fakeNow = null; // offline renders drive the clock explicitly
+      this.bgm = null;
     }
 
     init(offline) {
+      this.initBgm();
       if (this.ctx) return true;
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -3126,6 +3128,20 @@
       return true;
     }
 
+    initBgm() {
+      if (this.bgm) return;
+      try {
+        const audio = new Audio();
+        const canM4a = audio.canPlayType('audio/mp4; codecs="mp4a.40.2"');
+        audio.src = canM4a ? "assets/audio/bgm.m4a" : "assets/audio/bgm.webm";
+        audio.preload = "auto";
+        audio.loop = true;
+        this.bgm = audio;
+      } catch (e) {
+        console.warn("[swarm-rebuild] BGM init error:", e);
+      }
+    }
+
     now() {
       return this.fakeNow != null ? this.fakeNow : this.ctx.currentTime;
     }
@@ -3158,6 +3174,12 @@
 
     setOn(on) {
       this.on = soundPref = on;
+      if (this.bgm) {
+        this.bgm.volume = on ? 0.75 : 0;
+        if (on && this.bgm.paused) {
+          this.bgm.play().catch(() => {});
+        }
+      }
       if (!this.ctx) return;
       const t = this.ctx.currentTime;
       this.out.gain.cancelScheduledValues(t);
@@ -3167,6 +3189,9 @@
 
     resume() {
       if (this.ctx && this.ctx.state === "suspended" && this.ctx.resume) this.ctx.resume().catch(() => {});
+      if (this.bgm && this.on && this.bgm.paused) {
+        this.bgm.play().catch(() => {});
+      }
     }
 
     get blocked() {
@@ -3208,44 +3233,9 @@
       return g;
     }
 
-    // Glass piano: a few sine partials (one inharmonic, for the glass) with a
-    // soft felt-hammer tick, long exponential ring.
+    // Glass piano: disabled in favor of custom BGM track
     piano(midi, when, vel, pan, ring = 2.4) {
-      const now = this.now();
-      this.ends = this.ends.filter((e) => e > now);
-      if (this.ends.length >= 28) return;
-      const ctx = this.ctx;
-      const f = mtof(midi);
-      const v = this.bus(when, pan, 0.85);
-      v.gain.value = 0.3 * vel;
-      const hi = f > 900;
-      const parts = [
-        [1, 1, 1],
-        [2, 0.38, 0.55],
-        [3, 0.12, 0.32],
-        [2.756, 0.16, 0.42],
-        [5.4, 0.05, 0.16],
-      ];
-      let last = null;
-      for (const [r, a, d] of parts) {
-        if (f * r > 15000) continue;
-        const o = ctx.createOscillator();
-        o.type = "sine";
-        o.frequency.value = f * r * (1 + (Math.random() - 0.5) * 0.002);
-        const g = ctx.createGain();
-        const dec = ring * d * (hi ? 0.65 : 1);
-        g.gain.setValueAtTime(0, when);
-        g.gain.linearRampToValueAtTime(a, when + 0.005);
-        g.gain.exponentialRampToValueAtTime(0.0006, when + dec);
-        o.connect(g);
-        g.connect(v);
-        o.start(when);
-        o.stop(when + dec + 0.05);
-        last = o;
-      }
-      this.hammer(when, v, f, 0.5);
-      this.ends.push(when + ring * (hi ? 0.65 : 1));
-      if (last) last.onended = () => v.disconnect();
+      return;
     }
 
     hammer(when, dest, f, amt) {
@@ -3372,9 +3362,33 @@
       this.tick(t + 0.002, pan, 1200, 2, 0.2, 0.03);
     }
 
+    playBgm() {
+      if (!this.bgm) return;
+      try {
+        const bgm = this.bgm;
+        const play = () => {
+          try {
+            if (Math.abs(bgm.currentTime - 10) > 1 && bgm.paused) {
+              bgm.currentTime = 10;
+            }
+            bgm.volume = this.on ? 0.75 : 0;
+            const p = bgm.play();
+            if (p && p.catch) p.catch(() => {});
+          } catch (_) {}
+        };
+        if (bgm.readyState >= 1) {
+          play();
+        } else {
+          bgm.addEventListener("loadedmetadata", play, { once: true });
+          play();
+        }
+      } catch (_) {}
+    }
+
     // the page dissolving: an airy swell over a low open fifth
     intro() {
       this.log("intro", []);
+      this.playBgm();
       if (!this.ready()) return;
       const ctx = this.ctx;
       const t = this.now() + 0.02;
@@ -3416,23 +3430,15 @@
       }
     }
 
-    // the swarm fans out: E G# B E arpeggio on the grid
+    // the swarm fans out: start custom BGM at second 10
     start() {
       this.log("start", []);
-      if (!this.ready()) return;
-      const { when } = this.grid(4);
-      const step = 60 / this.bpm / 4;
-      [E2 + 24, E2 + 28, E2 + 31, E2 + 36, E2 + 40].forEach((m, i) => this.piano(m, when + i * step, 0.2, -0.5 + i * 0.25, 2));
+      this.playBgm();
     }
 
-    // the last chord rings: E major add9, strummed
+    // the last chord: keep BGM playing cleanly
     finale() {
       this.log("finale", []);
-      if (!this.ready()) return;
-      const { when } = this.grid(2);
-      const chord = [E2, E2 + 7, E2 + 12, E2 + 16, E2 + 19, E2 + 26, E2 + 28, E2 + 31, E2 + 36, E2 + 43];
-      chord.forEach((m, i) => this.piano(m, when + i * 0.035, 0.34 - i * 0.015, -0.6 + (i / chord.length) * 1.2, 5.5));
-      this.pad(E2 + 12, when, 0.05, 5);
     }
 
     // back to the real page: a falling sweep
@@ -3456,10 +3462,27 @@
       bp.connect(g);
       src.start(t);
       src.stop(t + 1.2);
-      this.piano(E2 + 12, t + 0.05, 0.3, 0, 2.5);
     }
 
     close(after = 0) {
+      if (this.bgm) {
+        try {
+          const bgm = this.bgm;
+          let vol = bgm.volume;
+          const dt = Math.max(0.1, after || 0.3) / 8;
+          const fade = setInterval(() => {
+            vol = Math.max(0, vol - 0.1);
+            bgm.volume = vol;
+            if (vol <= 0) {
+              clearInterval(fade);
+              bgm.pause();
+              bgm.currentTime = 10;
+            }
+          }, dt * 1000);
+        } catch (_) {
+          if (this.bgm) this.bgm.pause();
+        }
+      }
       if (!this.ctx || this.fakeNow != null) return;
       const ctx = this.ctx;
       const t = ctx.currentTime;
