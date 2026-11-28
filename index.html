@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Riki Rivaldi, A.Md.Ak. - Accounting & Financial System Specialist</title>
-  <meta name="description" content="Portfolio Riki Rivaldi, A.Md.Ak. - Lulusan D3 Akuntansi POLNES, Accounting & Financial System Specialist, Excel VBA Developer, App Developer. Pemegang HKI Program Komputer. Samarinda, Kalimantan Timur." />
+  <title>Riki Rivaldi, A.Md.Ak. - Accounting Operations &amp; Financial Data Reconciliation</title>
+  <meta name="description" content="Portofolio Riki Rivaldi, A.Md.Ak. - Lulusan D3 Akuntansi POLNES tersertifikasi BNSP Teknisi Akuntansi Madya. Spesialisasi Siklus Akuntansi (GL, AP, AR), Rekonsiliasi Bank, Pengendalian Internal Persediaan, Laporan Keuangan SAK, didukung otomatisasi Excel Macro VBA." />
   <meta name="author" content="Riki Rivaldi" />
 
   <!-- Google Fonts: Outfit (display bold) + Plus Jakarta Sans (body) -->
@@ -52,7 +52,7 @@
       background: #F5F0E8;
       color: #0D0D0D;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     ::selection { background: #D4FF4F; color: #0D0D0D; }
@@ -195,6 +195,7 @@
       font-weight: 700;
       font-family: 'Outfit', sans-serif;
       background: #fff;
+      color: #0D0D0D;
       box-shadow: 2px 2px 0px 0px #0D0D0D;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -581,9 +582,210 @@
       border-color: #0D0D0D;
       box-shadow: 2px 2px 0 0 #0D0D0D;
     }
+
+    /* ====================================================
+       PINNED SECTION (KOMPETENSI & REKAM JEJAK)
+       ==================================================== */
+    :root { --nav-h: 68px; }
+    .pinned-sidebar {
+      position: sticky;
+      top: calc(var(--nav-h) + 20px);
+      align-self: start;
+    }
+    .pinned-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 2px solid #0D0D0D;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 3px 3px 0 0 #0D0D0D;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+      text-decoration: none;
+      color: #0D0D0D;
+    }
+    .pinned-nav-item:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 0 #0D0D0D;
+    }
+    .pinned-nav-item.active {
+      background: #0F1E3A;
+      color: #D4FF4F;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 0 #0D0D0D;
+    }
+    .pinned-nav-num {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 2px solid #0D0D0D;
+      background: #D4FF4F;
+      color: #0D0D0D;
+      flex-shrink: 0;
+    }
+    .pinned-nav-item.active .pinned-nav-num {
+      background: #FFE566;
+    }
+    .pinned-step-card {
+      border: 3px solid #0D0D0D;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 6px 6px 0 0 #0D0D0D;
+      padding: 24px;
+      scroll-margin-top: calc(var(--nav-h) + 20px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pinned-step-card.is-current {
+      box-shadow: 8px 8px 0 0 #0F1E3A;
+    }
+    @media (max-width: 1023px) {
+      .pinned-sidebar { position: static; }
+    }
+
+    /* ====================================================
+       HORIZONTAL SCROLLING SECTION (PENGALAMAN & KOMPETENSI)
+       ==================================================== */
+    .hscroll-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .hscroll-sticky {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 0 16px;
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+    .hscroll-viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 10px 0 18px;
+    }
+    .hscroll-track {
+      display: flex;
+      align-items: stretch;
+      gap: 22px;
+      padding-left: max(16px, calc((100% - 1216px) / 2));
+      padding-right: max(16px, calc((100% - 1216px) / 2));
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+    .hscroll-card {
+      flex: 0 0 clamp(320px, 42vw, 530px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px solid #0D0D0D;
+      border-radius: 18px;
+      background: #F5F0E8;
+      box-shadow: 6px 6px 0 0 #0D0D0D;
+      padding: 20px 22px;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+    }
+    .hscroll-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 0 #0D0D0D;
+    }
+    .hscroll-card.card-featured {
+      background: #0F1E3A;
+      color: #fff;
+    }
+    .hscroll-progress-bg {
+      width: 120px;
+      height: 10px;
+      background: #E0D8CA;
+      border: 2px solid #0D0D0D;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .hscroll-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: #D4FF4F;
+      transform-origin: left;
+      transform: scaleX(0.2);
+    }
+    .hscroll-ctrl-btn {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #0D0D0D;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 3px 3px 0 0 #0D0D0D;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      color: #0D0D0D;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .hscroll-ctrl-btn:hover { background: #D4FF4F; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 0 #0D0D0D; }
+    .hscroll-ctrl-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 0 #0D0D0D; }
+
+    /* Automatic fallback when viewport is tablet/mobile OR too short to pin without clipping */
+    .hscroll-wrapper.is-unpinned { height: auto !important; }
+    .hscroll-wrapper.is-unpinned .hscroll-sticky {
+      position: relative;
+      top: 0;
+      height: auto;
+      padding: 40px 0 12px;
+      overflow: visible;
+    }
+    .hscroll-wrapper.is-unpinned .hscroll-viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 16px 22px;
+    }
+    .hscroll-wrapper.is-unpinned .hscroll-track {
+      padding-left: 0;
+      padding-right: 16px;
+      transform: none !important;
+      will-change: auto;
+    }
+    .hscroll-wrapper.is-unpinned .hscroll-card {
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 1023px) {
+      .hscroll-wrapper { height: auto !important; }
+      .hscroll-sticky { position: relative; top: 0; height: auto; padding: 40px 0 12px; overflow: visible; }
+      .hscroll-viewport {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px 16px 22px;
+      }
+      .hscroll-track {
+        padding-left: 0;
+        padding-right: 16px;
+        transform: none !important;
+        will-change: auto;
+      }
+      .hscroll-card {
+        flex: 0 0 86vw;
+        max-width: 460px;
+        scroll-snap-align: start;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hscroll-wrapper { height: auto !important; }
+      .hscroll-sticky { position: relative; top: 0; height: auto; padding: 40px 0 12px; overflow: visible; }
+      .hscroll-viewport { overflow-x: auto; scroll-snap-type: x mandatory; }
+      .hscroll-track { transform: none !important; }
+    }
   </style>
   <!-- i18n Bilingual Engine -->
-  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n.js?v=20261128c"></script>
   <!-- Swarm Cursors Rebuild Engine -->
   <script src="assets/js/swarm-rebuild.js" defer></script>
   <!-- Unique Visitor Analytics (Anti-Fiktif) -->
@@ -596,7 +798,7 @@
 
 <!-- ================== NAVBAR ================== -->
 <header id="navbar" role="navigation" aria-label="Navigasi utama">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
     <!-- Logo -->
     <a href="#hero" class="flex items-center gap-2 group" aria-label="Kembali ke atas">
       <div class="w-10 h-10 bg-neo-lime border-2 border-neo-black rounded-lg flex items-center justify-center neo-shadow transition-transform group-hover:-translate-y-0.5"
@@ -607,19 +809,19 @@
     </a>
 
     <!-- Desktop Links -->
-    <nav class="hidden md:flex items-center gap-7 font-outfit font-extrabold text-sm" style="color:#0D0D0D;">
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-7 font-outfit font-extrabold text-sm whitespace-nowrap" style="color:#0D0D0D;">
       <a href="#tentang" class="hover:text-neo-navyMid transition-colors" style="--hover:#1E2F4F;" data-i18n="navAbout">Tentang</a>
-      <a href="#keahlian" class="hover:text-neo-navyMid transition-colors" data-i18n="navSkills">Keahlian</a>
-      <a href="#proyek" class="hover:text-neo-navyMid transition-colors" data-i18n="navProjects">Proyek</a>
       <a href="#pengalaman" class="hover:text-neo-navyMid transition-colors" data-i18n="navExperience">Pengalaman</a>
+      <a href="#keahlian" class="hover:text-neo-navyMid transition-colors" data-i18n="navSkills">Keahlian</a>
+      <a href="#proyek" class="hover:text-neo-navyMid transition-colors" data-i18n="navProjects">Implementasi</a>
       <a href="#sertifikat" class="hover:text-neo-navyMid transition-colors" data-i18n="navCertificates">Sertifikat</a>
       <a href="#kontak" class="hover:text-neo-navyMid transition-colors" data-i18n="navContact">Kontak</a>
     </nav>
 
-    <div class="flex items-center gap-2.5 sm:gap-3">
+    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
       <!-- Swarm Live Rebuild Button Desktop -->
       <button id="btn-swarm-rebuild" type="button"
-              class="hidden sm:inline-flex items-center font-outfit font-extrabold text-xs md:text-sm px-3.5 md:px-4 py-2 md:py-2.5 rounded-xl btn-press cursor-pointer"
+              class="hidden sm:inline-flex items-center whitespace-nowrap font-outfit font-extrabold text-xs md:text-sm px-3.5 md:px-4 py-2 md:py-2.5 rounded-xl btn-press cursor-pointer"
               style="background:#D4FF4F; color:#0D0D0D; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
               title="Saksikan simulasi kursor mendesain website ini secara otomatis!">
         <span data-i18n="navRebuild">Animasi Build</span>
@@ -633,13 +835,13 @@
 
       <!-- CTA Desktop -->
       <a href="#kontak"
-         class="hidden md:inline-flex items-center gap-2 font-outfit font-black text-sm px-5 py-2.5 rounded-xl btn-press"
+         class="hidden lg:inline-flex items-center gap-2 whitespace-nowrap font-outfit font-black text-sm px-5 py-2.5 rounded-xl btn-press"
          style="background:#0F1E3A; color:#D4FF4F; border:2px solid #0D0D0D; box-shadow:4px 4px 0 #0D0D0D;"
          data-i18n="navCta">
         Hubungi Saya →
       </a>
       <!-- Hamburger -->
-      <button id="hamburger" class="md:hidden btn-press p-2 rounded-lg"
+      <button id="hamburger" class="lg:hidden btn-press p-2 rounded-lg"
               style="background:#D4FF4F; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
               aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg width="22" height="22" fill="none" stroke="#0D0D0D" stroke-width="2.5" viewBox="0 0 24 24">
@@ -670,9 +872,9 @@
     </div>
   </div>
   <a href="#tentang" class="mobile-nav-link" data-i18n="navAbout">Tentang</a>
-  <a href="#keahlian" class="mobile-nav-link" data-i18n="navSkills">Keahlian</a>
-  <a href="#proyek" class="mobile-nav-link" data-i18n="navProjects">Proyek</a>
   <a href="#pengalaman" class="mobile-nav-link" data-i18n="navExperience">Pengalaman</a>
+  <a href="#keahlian" class="mobile-nav-link" data-i18n="navSkills">Keahlian</a>
+  <a href="#proyek" class="mobile-nav-link" data-i18n="navProjects">Implementasi</a>
   <a href="#sertifikat" class="mobile-nav-link" data-i18n="navCertificates">Sertifikat</a>
   <a href="#kontak" class="mobile-nav-link" data-i18n="navContact">Kontak</a>
   <a href="mailto:rikyrivaldi369@gmail.com" class="mobile-nav-link" style="border-bottom:none;">
@@ -711,7 +913,7 @@
     <circle cx="50" cy="50" r="35" stroke="#A7B6D0" stroke-width="3" fill="none" stroke-dasharray="8 5"/>
   </svg>
 
-  <div class="max-w-7xl mx-auto px-4 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
 
     <!-- Left: Text -->
     <div class="lg:col-span-7 space-y-7">
@@ -720,7 +922,7 @@
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-outfit font-black text-xs uppercase tracking-wider"
            style="background:#A7B6D0; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">
         <span style="width:8px;height:8px;border-radius:50%;background:#D4FF4F;border:1px solid #0D0D0D;animation:pulse-dot 2s infinite;" aria-hidden="true"></span>
-        <span data-i18n="heroBadge">Terbuka untuk Peluang Karier &amp; Freelance</span>
+        <span data-i18n="heroBadge">Tersertifikasi BNSP · Teknisi Akuntansi Madya</span>
       </div>
 
       <!-- Headline -->
@@ -729,14 +931,14 @@
           <span data-i18n="heroGreeting">Halo, Saya</span><br>
           <span class="neo-highlight" style="font-size:clamp(2.8rem,6vw,4.5rem);">Riki Rivaldi</span>
         </h1>
-        <p class="font-outfit font-bold mt-3" style="font-size:clamp(1.1rem,2.5vw,1.5rem); color:#0F1E3A;" data-i18n="heroRole">
-          Accounting &amp; Financial System Specialist
+        <p class="font-outfit font-bold mt-3" style="font-size:clamp(1.05rem,2.2vw,1.4rem); color:#0F1E3A;" data-i18n="heroRole">
+          Accounting Operations | Financial Data Reconciliation &amp; System Control
         </p>
       </div>
 
       <!-- Body copy -->
       <p class="text-base md:text-lg font-semibold leading-relaxed max-w-xl" style="color:#4A4A4A;" data-i18n="heroBio">
-        <strong style="color:#0F1E3A;">Ahli Madya Akuntansi (A.Md.Ak.)</strong> lulusan <strong style="color:#0F1E3A;">Politeknik Negeri Samarinda</strong> yang mengubah proses akuntansi manual menjadi sistem terotomatisasi dengan pengembangan Sistem Informasi Akuntansi.
+        Lulusan D3 Akuntansi <strong style="color:#0F1E3A;">Politeknik Negeri Samarinda (A.Md.Ak.)</strong> tersertifikasi <strong style="color:#0F1E3A;">BNSP Teknisi Akuntansi Madya</strong>. Berfokus pada siklus akuntansi penuh (General Ledger, AP, AR), rekonsiliasi perbankan, pengendalian internal persediaan, serta penyusunan laporan keuangan sesuai SAK - didukung keahlian Excel Macro VBA untuk menjaga akurasi dan efisiensi pelaporan.
       </p>
 
       <!-- CTAs -->
@@ -758,15 +960,18 @@
       </div>
 
       <!-- Stats row -->
-      <div class="flex flex-wrap items-center gap-6 pt-4" style="border-top: 2px dashed rgba(13,13,13,0.25);">
+      <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-5 max-w-xl" style="border-top: 2px dashed rgba(13,13,13,0.25);">
         <div>
-          <span class="font-outfit font-black text-3xl" style="color:#0F1E3A;">3.59</span>
-          <p class="font-sans text-xs font-bold uppercase tracking-wider" style="color:#7A7060;" data-i18n="heroStatGpaLabel">IPK</p>
+          <span class="font-outfit font-black text-2xl sm:text-3xl" style="color:#0F1E3A;">3.59</span>
+          <p class="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider mt-0.5" style="color:#7A7060;" data-i18n="heroStatGpaLabel">IPK · Sangat Memuaskan</p>
         </div>
-        <div style="border-left:2px solid #0D0D0D; height:32px;"></div>
-        <div>
-          <span class="font-outfit font-black text-3xl" style="color:#0F1E3A;">5+</span>
-          <p class="font-sans text-xs font-bold uppercase tracking-wider" style="color:#7A7060;" data-i18n="heroStatProjectsLabel">Proyek Selesai</p>
+        <div class="pl-3 sm:pl-4" style="border-left:2px solid #0D0D0D;">
+          <span class="font-outfit font-black text-2xl sm:text-3xl" style="color:#0F1E3A;">BNSP</span>
+          <p class="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider mt-0.5" style="color:#7A7060;" data-i18n="heroStatBnspLabel">Teknisi Akuntansi Madya</p>
+        </div>
+        <div class="pl-3 sm:pl-4" style="border-left:2px solid #0D0D0D;">
+          <span class="font-outfit font-black text-2xl sm:text-3xl" style="color:#0F1E3A;">92%</span>
+          <p class="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider mt-0.5" style="color:#7A7060;" data-i18n="heroStatProjectsLabel">Efisiensi Rekap Bank</p>
         </div>
       </div>
     </div>
@@ -803,49 +1008,47 @@
 </section>
 
 <!-- ================== STATS BANNER ================== -->
-<div style="background:#0F1E3A; border-top:3px solid #0D0D0D; border-bottom:3px solid #0D0D0D; padding:20px 0;">
-  <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-around gap-6 text-center">
-    <div>
-      <span class="font-outfit font-black text-3xl" style="color:#D4FF4F;">A.Md.Ak.</span>
-      <p class="font-sans text-xs font-bold uppercase tracking-wide" style="color:#A7B6D0;" data-i18n="bannerDegreeDesc">Ahli Madya Akuntansi · D3</p>
+<div style="background:#0F1E3A; border-top:3px solid #0D0D0D; border-bottom:3px solid #0D0D0D; padding:22px 0;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 text-center">
+    <div class="md:px-4">
+      <span class="font-outfit font-black text-2xl sm:text-3xl" style="color:#D4FF4F;">A.Md.Ak.</span>
+      <p class="font-sans text-xs font-bold uppercase tracking-wide mt-1" style="color:#A7B6D0;" data-i18n="bannerDegreeDesc">D3 Akuntansi POLNES · IPK 3.59</p>
     </div>
-    <div style="border-left:3px solid rgba(167,182,208,0.3); height:36px;" class="hidden md:block"></div>
-    <div>
-      <span class="font-outfit font-black text-3xl" style="color:#D4FF4F;">POLNES</span>
-      <p class="font-sans text-xs font-bold uppercase tracking-wide" style="color:#A7B6D0;" data-i18n="bannerPolnesDesc">Politeknik Negeri Samarinda · 2023-2026</p>
+    <div class="md:px-4 md:border-l-2 md:border-r-2" style="border-color:rgba(167,182,208,0.3);">
+      <span class="font-outfit font-black text-2xl sm:text-3xl" style="color:#D4FF4F;">BNSP</span>
+      <p class="font-sans text-xs font-bold uppercase tracking-wide mt-1" style="color:#A7B6D0;" data-i18n="bannerPolnesDesc">Teknisi Akuntansi Madya · Okt 2026</p>
     </div>
-    <div style="border-left:3px solid rgba(167,182,208,0.3); height:36px;" class="hidden md:block"></div>
-    <div>
-      <span class="font-outfit font-black text-3xl" style="color:#D4FF4F;">Fresh Grad</span>
-      <p class="font-sans text-xs font-bold uppercase tracking-wide" style="color:#A7B6D0;" data-i18n="bannerStatusDesc">Siap Bekerja · 2026</p>
+    <div class="md:px-4">
+      <span class="font-outfit font-black text-2xl sm:text-3xl" style="color:#D4FF4F;">100% Akurasi</span>
+      <p class="font-sans text-xs font-bold uppercase tracking-wide mt-1" style="color:#A7B6D0;" data-i18n="bannerStatusDesc">Rekonsiliasi &amp; Kontrol Keuangan · Siap Kerja</p>
     </div>
   </div>
 </div>
 
 <!-- ================== TENTANG ================== -->
-<section id="tentang" class="py-20 px-4">
-  <div class="max-w-5xl mx-auto">
+<section id="tentang" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
     <div class="flex justify-center mb-10 reveal">
-      <span class="section-mark" data-i18n="aboutSectionMark">★ Tentang Saya</span>
+      <span class="section-mark" data-i18n="aboutSectionMark">★ Ringkasan Profesional</span>
     </div>
 
     <div class="grid md:grid-cols-2 gap-10 items-start">
       <div class="reveal reveal-delay-1">
-        <h2 class="font-outfit font-black mb-5" style="font-size:clamp(1.8rem,3.5vw,2.8rem); line-height:1.1; color:#0D0D0D;" data-i18n="aboutHeading">
-          Menjembatani <span class="neo-highlight-navy">Keuangan</span> &amp; <span class="neo-highlight">Teknologi</span>
+        <h2 class="font-outfit font-black mb-5" style="font-size:clamp(1.8rem,3.5vw,2.7rem); line-height:1.1; color:#0D0D0D;" data-i18n="aboutHeading">
+          Akurasi <span class="neo-highlight-navy">Akuntansi</span> &amp; <span class="neo-highlight">Pengendalian Internal</span>
         </h2>
         <p class="text-base font-semibold leading-relaxed mb-4" style="color:#4A4A4A;" data-i18n="aboutP1">
-          Lulusan D3 Akuntansi <strong style="color:#0F1E3A;">Politeknik Negeri Samarinda (POLNES)</strong> bergelar Ahli Madya Akuntansi (A.Md.Ak.), dengan spesialisasi pada pengelolaan siklus akuntansi, pengendalian internal persediaan, serta penyusunan laporan keuangan berbasis SAK EMKM.
+          Lulusan Diploma Tiga (D3) Akuntansi <strong style="color:#0F1E3A;">Politeknik Negeri Samarinda (POLNES)</strong> yang tersertifikasi BNSP Teknisi Akuntansi Madya. Memiliki fokus kompetensi utama pada pengelolaan siklus akuntansi penuh (General Ledger, Accounts Payable, Accounts Receivable), rekonsiliasi perbankan, pengendalian internal persediaan, serta penyusunan laporan keuangan sesuai Standar Akuntansi Keuangan (SAK).
         </p>
         <p class="text-base font-semibold leading-relaxed mb-6" style="color:#4A4A4A;" data-i18n="aboutP2">
-          Unggul dalam merancang Sistem Informasi Akuntansi (SIA) berbasis Excel Macro VBA, mengembangkan aplikasi kasir (Point of Sale), serta memanfaatkan teknologi &amp; AI untuk mengotomatisasi pengolahan data keuangan.
+          Sebagai keahlian pendukung di balik layar, saya mengoptimalkan Microsoft Excel tingkat lanjut (Macro VBA) dan pengolahan basis data untuk mempercepat rekapitulasi laporan bulanan, menjaga akurasi pencatatan, serta meminimalkan risiko salah saji dalam proses verifikasi dokumen.
         </p>
 
         <!-- Tujuan karier box -->
         <div class="p-5 rounded-2xl" style="background:#fff; border:3px solid #0D0D0D; box-shadow:5px 5px 0 #0D0D0D;">
-          <p class="font-outfit font-black text-xs uppercase tracking-wider mb-2" style="color:#0F1E3A;" data-i18n="aboutCareerGoalTitle">🎯 Tujuan Karier</p>
+          <p class="font-outfit font-black text-xs uppercase tracking-wider mb-2" style="color:#0F1E3A;" data-i18n="aboutCareerGoalTitle">🎯 Fokus Karier Utama</p>
           <p class="text-sm font-semibold leading-relaxed" style="color:#4A4A4A;" data-i18n="aboutCareerGoalDesc">
-            Mengembangkan karier sebagai <strong style="color:#0F1E3A;">Accounting &amp; Financial System Specialist</strong> atau Staf Akuntansi/Keuangan yang menjembatani tata kelola keuangan dan transformasi digital.
+            Berkontribusi sebagai <strong style="color:#0F1E3A;">Staf Akuntansi (Accounting Staff)</strong>, Accounting Operations, atau Staf Keuangan &amp; Rekonsiliasi yang menjaga ketertiban pembukuan, kepatuhan pengendalian internal, dan keandalan pelaporan keuangan perusahaan.
           </p>
         </div>
       </div>
@@ -855,24 +1058,24 @@
         <div class="grid grid-cols-2 gap-4">
           <div class="stat-box">
             <div class="stat-number">3.59</div>
-            <p class="font-outfit font-bold text-xs uppercase tracking-wide mt-1" style="color:#7A7060;" data-i18n="aboutGpaLabel">IPK</p>
+            <p class="font-outfit font-bold text-xs uppercase tracking-wide mt-1" style="color:#7A7060;" data-i18n="aboutGpaLabel">IPK · Sangat Memuaskan</p>
           </div>
-          <div class="stat-box">
-            <div class="stat-number">5+</div>
-            <p class="font-outfit font-bold text-xs uppercase tracking-wide mt-1" style="color:#7A7060;" data-i18n="aboutProjectsLabel">Proyek</p>
+          <div class="stat-box" style="background:#D4FF4F;">
+            <div class="stat-number">BNSP</div>
+            <p class="font-outfit font-bold text-xs uppercase tracking-wide mt-1" style="color:#0F1E3A;" data-i18n="aboutProjectsLabel">Teknisi Akuntansi Madya</p>
           </div>
         </div>
 
         <!-- Bidang minat -->
         <div class="p-5 rounded-2xl" style="background:#fff; border:3px solid #0D0D0D; box-shadow:5px 5px 0 #0D0D0D;">
-          <p class="font-outfit font-black text-xs uppercase tracking-wider mb-3" style="color:#0F1E3A;" data-i18n="aboutInterestsTitle">Bidang Minat</p>
+          <p class="font-outfit font-black text-xs uppercase tracking-wider mb-3" style="color:#0F1E3A;" data-i18n="aboutInterestsTitle">Bidang Fokus Akuntansi</p>
           <div class="flex flex-wrap gap-2">
-            <span class="neo-tag">Accounting Information Systems</span>
-            <span class="neo-tag">Financial Reporting</span>
-            <span class="neo-tag">Business Process Automation</span>
-            <span class="neo-tag">Finance &amp; Accounting Automation Specialist</span>
-            <span class="neo-tag">Consultant Software Akuntansi (ERP/SaaS Implementor)</span>
-            <span class="neo-tag" data-i18n="aboutTagAccountingStaff">Staf Akuntansi</span>
+            <span class="neo-tag neo-tag-lime" data-i18n="aboutTagAccountingStaff">Staf Akuntansi (GL / AP / AR)</span>
+            <span class="neo-tag" data-i18n="aboutTag2">Pelaporan Keuangan (PSAK &amp; SAK EMKM)</span>
+            <span class="neo-tag" data-i18n="aboutTag3">Rekonsiliasi Bank &amp; Verifikasi</span>
+            <span class="neo-tag" data-i18n="aboutTag4">Pengendalian Internal Persediaan</span>
+            <span class="neo-tag" data-i18n="aboutTag5">Administrasi Perpajakan Dasar</span>
+            <span class="neo-tag" data-i18n="aboutTag6">Otomatisasi Rekap Excel VBA</span>
           </div>
         </div>
       </div>
@@ -880,205 +1083,626 @@
   </div>
 </section>
 
-<!-- ================== KEAHLIAN ================== -->
-<section id="keahlian" class="py-20 px-4" style="background:#fff; border-top:3px solid #0D0D0D; border-bottom:3px solid #0D0D0D;">
-  <div class="max-w-5xl mx-auto">
-    <div class="flex justify-center mb-4 reveal">
-      <span class="section-mark" data-i18n="skillsSectionMark">⚡ Keahlian</span>
-    </div>
-    <h2 class="font-outfit font-black text-center mb-12 reveal reveal-delay-1" style="font-size:clamp(1.8rem,3.5vw,2.6rem);" data-i18n="skillsHeading">
-      Skills &amp; <span class="neo-highlight">Kompetensi</span>
-    </h2>
+<!-- ================== PINNED SECTION: KOMPETENSI & PENCAPAIAN ================== -->
+<section id="kompetensi-pinned" class="py-20 px-4 sm:px-6 lg:px-8" style="background:#fff; border-top:3px solid #0D0D0D; border-bottom:3px solid #0D0D0D;">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
 
-    <div class="grid md:grid-cols-2 gap-8">
-
-      <!-- Accounting -->
-      <div class="p-6 rounded-2xl reveal reveal-delay-1" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg"
-               style="background:#D4FF4F; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">📒</div>
-          <h3 class="font-outfit font-black text-base">Accounting</h3>
+      <!-- Left Column: Sticky / Pinned Summary -->
+      <div class="lg:col-span-5 pinned-sidebar space-y-6">
+        <div>
+          <span class="section-mark" data-i18n="pinnedSectionMark">📌 Profil Kompetensi Utama</span>
+          <h2 class="font-outfit font-black mt-4 leading-[1.22]" style="font-size:clamp(1.7rem,3vw,2.35rem); color:#0D0D0D;" data-i18n="pinnedHeading">
+            Fondasi Kuat di <span class="neo-highlight">Akuntansi</span>, Terbukti di Lapangan
+          </h2>
+          <p class="text-sm font-semibold leading-relaxed mt-3" style="color:#4A4A4A;" data-i18n="pinnedDesc">
+            Ikhtisar kompetensi inti, rekam jejak magang perbankan, implementasi sistem akuntansi, serta validasi sertifikasi resmi yang relevan bagi kebutuhan tim keuangan perusahaan.
+          </p>
         </div>
-        <div class="space-y-4">
-          <div>
-            <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc1">Laporan Keuangan (SAK EMKM)</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">90%</span>
-            </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.90"></div></div>
+
+        <!-- Interactive Pinned Step Indicators -->
+        <div class="space-y-2.5" role="navigation" aria-label="Navigasi pilar kompetensi">
+          <a href="#pin-step-1" class="pinned-nav-item active" data-step="pin-step-1">
+            <span class="pinned-nav-num">01</span>
+            <span class="font-outfit font-extrabold text-sm" data-i18n="pinNav1">Kompetensi Inti Akuntansi</span>
+          </a>
+          <a href="#pin-step-2" class="pinned-nav-item" data-step="pin-step-2">
+            <span class="pinned-nav-num">02</span>
+            <span class="font-outfit font-extrabold text-sm" data-i18n="pinNav2">Pengalaman Magang Perbankan</span>
+          </a>
+          <a href="#pin-step-3" class="pinned-nav-item" data-step="pin-step-3">
+            <span class="pinned-nav-num">03</span>
+            <span class="font-outfit font-extrabold text-sm" data-i18n="pinNav3">Implementasi Pengendalian &amp; SIA</span>
+          </a>
+          <a href="#pin-step-4" class="pinned-nav-item" data-step="pin-step-4">
+            <span class="pinned-nav-num">04</span>
+            <span class="font-outfit font-extrabold text-sm" data-i18n="pinNav4">Pencapaian &amp; Sertifikasi Resmi</span>
+          </a>
+        </div>
+
+        <!-- Pinned Proof Badges -->
+        <div class="p-4 rounded-2xl grid grid-cols-2 gap-0 text-center" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:4px 4px 0 #0D0D0D;">
+          <div class="px-2">
+            <p class="font-outfit font-black text-2xl" style="color:#0F1E3A;">92%</p>
+            <p class="text-[11px] font-bold mt-0.5" style="color:#5A5346;" data-i18n="pinStat1">Waktu Laporan Dipangkas</p>
           </div>
-          <div>
-            <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc2">Siklus Akuntansi Terapan</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">85%</span>
-            </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.85"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc3">Pengendalian Internal Persediaan (FIFO)</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">88%</span>
-            </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.88"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc4">Rekonsiliasi &amp; Verifikasi Transaksi</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">85%</span>
-            </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.85"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc5">Administrasi Kas &amp; Piutang</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">82%</span>
-            </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.82"></div></div>
+          <div class="px-2" style="border-left:2px dashed rgba(13,13,13,0.25);">
+            <p class="font-outfit font-black text-2xl" style="color:#0F1E3A;">100%</p>
+            <p class="text-[11px] font-bold mt-0.5" style="color:#5A5346;" data-i18n="pinStat2">Akurasi Rekapitulasi</p>
           </div>
         </div>
       </div>
 
-      <!-- Excel & Automation -->
-      <div class="p-6 rounded-2xl reveal reveal-delay-2" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg"
-               style="background:#FFE566; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">📊</div>
-          <h3 class="font-outfit font-black text-base">Excel &amp; Automation</h3>
+      <!-- Right Column: Scrollable Structured Panels -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Step 01 -->
+        <article id="pin-step-1" class="pinned-step-card is-current" style="background:#F5F0E8;">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="neo-tag neo-tag-lime" data-i18n="pinCard1Tag">01 · Kompetensi Utama</span>
+            <span class="text-2xl" aria-hidden="true">📒</span>
+          </div>
+          <h3 class="font-outfit font-black text-xl mb-2" style="color:#0F1E3A;" data-i18n="pinCard1Title">
+            Operasional Akuntansi Penuh &amp; Pelaporan Keuangan
+          </h3>
+          <p class="text-sm font-semibold leading-relaxed mb-4" style="color:#4A4A4A;" data-i18n="pinCard1Desc">
+            Menguasai alur pembukuan dari bukti transaksi hingga laporan keuangan yang akuntabel, patuh standar, dan siap diverifikasi audit internal.
+          </p>
+          <ul class="space-y-2 text-sm font-semibold mb-4" style="color:#0D0D0D;">
+            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="pinCard1B1">Siklus Akuntansi Penuh: Jurnal Umum, Buku Besar (General Ledger), Accounts Payable (AP), dan Accounts Receivable (AR).</span></li>
+            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="pinCard1B2">Penyusunan Laporan Keuangan sesuai Standar Akuntansi Keuangan (SAK Umum / PSAK &amp; SAK EMKM).</span></li>
+            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="pinCard1B3">Pengendalian Internal Persediaan (kartu mutasi stok, metode FIFO &amp; Average, stock opname) serta administrasi perpajakan dasar.</span></li>
+          </ul>
+          <div class="flex flex-wrap gap-2">
+            <span class="neo-tag">General Ledger</span>
+            <span class="neo-tag">AP / AR</span>
+            <span class="neo-tag">PSAK &amp; SAK EMKM</span>
+            <span class="neo-tag" data-i18n="pinCard1Chip4">Perpajakan Dasar</span>
+          </div>
+        </article>
+
+        <!-- Step 02 -->
+        <article id="pin-step-2" class="pinned-step-card">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="neo-tag neo-tag-yellow" data-i18n="pinCard2Tag">02 · Pengalaman Magang</span>
+            <span class="text-2xl" aria-hidden="true">🏦</span>
+          </div>
+          <h3 class="font-outfit font-black text-xl mb-1" style="color:#0F1E3A;" data-i18n="pinCard2Title">
+            PT BPD Kaltim Kaltara (Bankaltimtara) · Samarinda
+          </h3>
+          <p class="font-bold text-xs uppercase tracking-wider mb-3" style="color:#7A7060;" data-i18n="pinCard2Sub">
+            Staf Magang Departemen Financing Recovery &amp; Operasional Syariah · Juni - Juli 2025
+          </p>
+          <ul class="space-y-2.5 text-sm font-semibold mb-4" style="color:#4A4A4A;">
+            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="pinCard2B1"><strong style="color:#0F1E3A;">Rekonsiliasi &amp; Verifikasi Transaksi:</strong> Verifikasi harian dokumen bukti transaksi fisik terhadap laporan sistem perbankan cabang demi akurasi jurnal &amp; kepatuhan pengendalian internal.</span></li>
+            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="pinCard2B2"><strong style="color:#0F1E3A;">Otomatisasi Rekapitulasi Keuangan:</strong> Mengoptimalkan formula lanjutan Excel &amp; Macro VBA untuk rekap lintas periode, memangkas waktu pengerjaan <strong style="color:#0F1E3A;">92% (2 jam → 10 menit)</strong> dengan akurasi 100%.</span></li>
+          </ul>
+          <div class="flex flex-wrap gap-2">
+            <span class="neo-tag neo-tag-lime" data-i18n="pinCard2Chip1">Rekonsiliasi Bank</span>
+            <span class="neo-tag">Internal Control</span>
+            <span class="neo-tag">Excel Macro VBA</span>
+          </div>
+        </article>
+
+        <!-- Step 03 -->
+        <article id="pin-step-3" class="pinned-step-card" style="background:#F5F0E8;">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="neo-tag neo-tag-navy" data-i18n="pinCard3Tag">03 · Pengalaman Implementasi</span>
+            <span class="text-2xl" aria-hidden="true">📊</span>
+          </div>
+          <h3 class="font-outfit font-black text-xl mb-2" style="color:#0F1E3A;" data-i18n="pinCard3Title">
+            Perancangan Kontrol Persediaan &amp; Pelaporan Keuangan
+          </h3>
+          <p class="text-sm font-semibold leading-relaxed mb-4" style="color:#4A4A4A;" data-i18n="pinCard3Desc">
+            Menggunakan pemahaman akuntansi untuk merancang alur pencatatan, validasi transaksi, dan pelaporan keuangan otomatis pada unit usaha dan lembaga:
+          </p>
+          <ul class="space-y-2 text-sm font-semibold mb-4" style="color:#0D0D0D;">
+            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="pinCard3B1">SIA Macro VBA Toko Agen Sosis Azizah - validasi transaksi, buku besar pembantu, kontrol mutasi stok otomatis, dan laporan keuangan bulanan.</span></li>
+            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="pinCard3B2">SIA &amp; Kasir Terintegrasi (Tersertifikasi HKI) - modul kas, piutang/utang dagang (AR/AP), Buku Kas, Laba Rugi, dan Kartu Persediaan real-time.</span></li>
+            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="pinCard3B3">Basis Data Administrasi &amp; Pelaporan Yayasan At-Tarbiyyah Wijaya Kusuma (PKM-PM POLNES) untuk rekapitulasi operasional yang akuntabel.</span></li>
+          </ul>
+          <div class="flex flex-wrap gap-2">
+            <span class="neo-tag" data-i18n="pinCard3Chip1">Kontrol Persediaan</span>
+            <span class="neo-tag" data-i18n="pinCard3Chip2">Buku Besar Pembantu</span>
+            <span class="neo-tag">SIA &amp; Audit Trail</span>
+          </div>
+        </article>
+
+        <!-- Step 04 -->
+        <article id="pin-step-4" class="pinned-step-card" style="background:#0F1E3A; color:#fff;">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="neo-tag neo-tag-lime" data-i18n="pinCard4Tag">04 · Pencapaian &amp; Lisensi</span>
+            <span class="text-2xl" aria-hidden="true">🏆</span>
+          </div>
+          <h3 class="font-outfit font-black text-xl mb-3" style="color:#D4FF4F;" data-i18n="pinCard4Title">
+            Validasi Kompetensi Nasional &amp; Prestasi Akademik
+          </h3>
+          <ul class="space-y-2.5 text-sm font-semibold mb-5" style="color:#E2E8F0;">
+            <li class="flex items-start gap-2"><span style="color:#D4FF4F; font-weight:900;">✓</span><span data-i18n="pinCard4B1"><strong style="color:#fff;">Sertifikasi Kompetensi BNSP - Teknisi Akuntansi Madya</strong> melalui LSP Politeknik Negeri Samarinda (Oktober 2026).</span></li>
+            <li class="flex items-start gap-2"><span style="color:#D4FF4F; font-weight:900;">✓</span><span data-i18n="pinCard4B2"><strong style="color:#fff;">Pemegang Hak Cipta Program Komputer (HAKI)</strong> DJKI Kemenkum RI atas Aplikasi Sistem Pencatatan &amp; Akuntansi 'PO-lne-S Mikro Loa Lepu' (September 2026).</span></li>
+            <li class="flex items-start gap-2"><span style="color:#D4FF4F; font-weight:900;">✓</span><span data-i18n="pinCard4B3"><strong style="color:#fff;">Lulusan D3 Akuntansi POLNES (IPK 3.59 / 4.00)</strong> Predikat Sangat Memuaskan &amp; TOEFL Prediction 410 (Agustus 2026).</span></li>
+          </ul>
+          <a href="#sertifikat" class="inline-flex items-center gap-2 font-outfit font-black text-xs px-4 py-2.5 rounded-lg btn-press"
+             style="background:#D4FF4F; color:#0D0D0D; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
+             data-i18n="pinCard4Cta">
+            Lihat Semua Bukti Sertifikat →
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== HORIZONTAL SCROLLING: PENGALAMAN & KOMPETENSI ================== -->
+<section id="pengalaman" style="background:#F5F0E8; border-bottom:3px solid #0D0D0D;">
+  <div id="hscroll-wrapper" class="hscroll-wrapper">
+    <div id="hscroll-sticky" class="hscroll-sticky">
+
+      <!-- Sticky Header + Progress Controls (Compact 1-Row on Desktop) -->
+      <div id="hscroll-header" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-3">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+              <span class="section-mark" data-i18n="expSectionMark">💼 Pengalaman &amp; Kompetensi</span>
+              <span class="text-xs font-semibold hidden sm:inline" style="color:#7A7060;" data-i18n="expScrollHint">Scroll ke bawah (desktop) atau geser ke samping →</span>
+            </div>
+            <h2 class="font-outfit font-black leading-[1.15]" style="font-size:clamp(1.45rem,2.4vw,2.05rem); color:#0D0D0D;" data-i18n="expHeading">
+              Pengalaman Kerja, Magang &amp; <span class="neo-highlight">Kompetensi</span>
+            </h2>
+          </div>
+
+          <div class="flex items-center justify-between lg:justify-end gap-3 shrink-0">
+            <div class="flex items-center gap-2.5">
+              <div class="hscroll-progress-bg" aria-hidden="true">
+                <div id="hscroll-progress-fill" class="hscroll-progress-fill"></div>
+              </div>
+              <span id="hscroll-counter" class="font-outfit font-black text-xs px-2.5 py-1 rounded-lg whitespace-nowrap"
+                    style="background:#0F1E3A; color:#D4FF4F; border:2px solid #0D0D0D;">01 / 05</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="hscroll-prev" class="hscroll-ctrl-btn" aria-label="Kartu sebelumnya">←</button>
+              <button type="button" id="hscroll-next" class="hscroll-ctrl-btn" aria-label="Kartu berikutnya">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Track Viewport -->
+      <div id="hscroll-viewport" class="hscroll-viewport">
+        <div id="hscroll-track" class="hscroll-track">
+
+          <!-- CARD 1: MAGANG BANKALTIMTARA (FEATURED) -->
+          <article class="hscroll-card card-featured">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="neo-tag neo-tag-lime" data-i18n="hCard1Badge">Pengalaman Magang</span>
+                <span class="neo-tag neo-tag-yellow" data-i18n="hCard1Period">Juni - Juli 2025</span>
+              </div>
+              <h3 class="font-outfit font-black text-base sm:text-lg leading-snug mb-0.5" style="color:#D4FF4F;" data-i18n="hCard1Role">
+                Staf Magang - Financing Recovery &amp; Operasional Syariah
+              </h3>
+              <p class="font-bold text-xs mb-3" style="color:#C8E8FF;" data-i18n="hCard1Org">
+                PT BPD Kaltim Kaltara (Bankaltimtara) · Samarinda
+              </p>
+
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#A7B6D0;" data-i18n="hCard1RespLabel">
+                Tanggung Jawab &amp; Dampak
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-[13px] font-semibold leading-snug mb-3" style="color:#E2E8F0;">
+                <li class="flex items-start gap-2"><span style="color:#D4FF4F; font-weight:900;">✓</span><span data-i18n="hCard1B1">Verifikasi &amp; rekonsiliasi harian dokumen bukti transaksi fisik terhadap laporan sistem perbankan cabang untuk akurasi jurnal &amp; pengendalian internal.</span></li>
+                <li class="flex items-start gap-2"><span style="color:#D4FF4F; font-weight:900;">✓</span><span data-i18n="hCard1B2">Otomatisasi rekapitulasi data keuangan lintas periode dengan Excel lanjutan &amp; Macro VBA - memangkas waktu laporan <strong style="color:#D4FF4F;">92% (2 jam → 10 menit)</strong>, akurasi 100%.</span></li>
+              </ul>
+            </div>
+
+            <div class="pt-2.5" style="border-top:2px dashed rgba(167,182,208,0.28);">
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#A7B6D0;" data-i18n="hCard1CompLabel">
+                Kompetensi Diperoleh
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="neo-tag" data-i18n="expInternTagRecon">Rekonsiliasi Bank</span>
+                <span class="neo-tag">Internal Control</span>
+                <span class="neo-tag" data-i18n="expInternTagSyariah">Perbankan Syariah</span>
+                <span class="neo-tag">Excel Macro VBA</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="font-outfit font-black text-xs px-3 py-1.5 rounded-lg btn-press"
+                        style="background:#D4FF4F; color:#0D0D0D; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
+                        onclick="openLightbox('assets/cert/sertifikat-magang-bankaltimtara.jpg','Sertifikat Magang Bankaltimtara - Divisi Usaha Syariah')"
+                        data-i18n="expInternViewCert">
+                  Lihat Sertifikat Magang →
+                </button>
+                <a href="assets/docs/Sertifikat-Magang-Bankaltimtara.pdf" target="_blank" rel="noopener"
+                   class="font-outfit font-black text-xs px-3 py-1.5 rounded-lg btn-press"
+                   style="background:#fff; color:#0D0D0D; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
+                   data-i18n="expInternDownloadPdf">
+                  Unduh PDF
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: SIA MACRO VBA TOKO AGEN SOSIS AZIZAH -->
+          <article class="hscroll-card" style="background:#fff;">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="neo-tag neo-tag-navy" data-i18n="hCard2Badge">Implementasi SIA · Tugas Akhir</span>
+                <span class="neo-tag neo-tag-yellow" data-i18n="hCard2Period">2026</span>
+              </div>
+              <h3 class="font-outfit font-black text-base sm:text-lg leading-snug mb-0.5" style="color:#0F1E3A;" data-i18n="hCard2Role">
+                Perancang Sistem Pengendalian Persediaan &amp; Pelaporan Keuangan
+              </h3>
+              <p class="font-bold text-xs mb-3" style="color:#7A7060;" data-i18n="hCard2Org">
+                Toko Agen Sosis Azizah · Studi Kasus Tugas Akhir POLNES
+              </p>
+
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#0F1E3A;" data-i18n="hCard1RespLabel">
+                Tanggung Jawab &amp; Dampak
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-[13px] font-semibold leading-snug mb-3" style="color:#4A4A4A;">
+                <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="hCard2B1">Menggantikan pembukuan manual menjadi SIA berbasis Excel Macro VBA mencakup validasi transaksi pembelian/penjualan, buku besar pembantu, dan laporan keuangan bulanan.</span></li>
+                <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="hCard2B2">Menerapkan kontrol mutasi stok otomatis (FIFO) untuk mencegah selisih fisik barang dengan catatan buku serta mempercepat stock opname periodik.</span></li>
+              </ul>
+            </div>
+
+            <div class="pt-2.5" style="border-top:2px dashed rgba(13,13,13,0.18);">
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#0F1E3A;" data-i18n="hCard1CompLabel">
+                Kompetensi Diperoleh
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="neo-tag neo-tag-lime" data-i18n="hCard2Tag1">Siklus Akuntansi</span>
+                <span class="neo-tag">SAK EMKM</span>
+                <span class="neo-tag" data-i18n="hCard2Tag2">Stock Opname &amp; FIFO</span>
+                <span class="neo-tag" data-i18n="hCard2Tag3">Buku Besar Pembantu</span>
+              </div>
+              <a href="#proyek-sia-vba"
+                 class="inline-flex items-center gap-1.5 font-outfit font-black text-xs px-3 py-1.5 rounded-lg btn-press"
+                 style="background:#D4FF4F; color:#0D0D0D; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
+                 data-i18n="hCard2ViewProj">
+                Lihat Detail Implementasi →
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 3: SIA & KASIR TERINTEGRASI HKI -->
+          <article class="hscroll-card" style="background:#fff;">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="neo-tag neo-tag-lime" data-i18n="hCard3Badge">Tersertifikasi HAKI Kemenkum RI</span>
+                <span class="neo-tag neo-tag-yellow" data-i18n="hCard3Period">2026</span>
+              </div>
+              <h3 class="font-outfit font-black text-base sm:text-lg leading-snug mb-0.5" style="color:#0F1E3A;" data-i18n="hCard3Role">
+                Perancang Sistem &amp; Logika Akuntansi
+              </h3>
+              <p class="font-bold text-xs mb-3" style="color:#7A7060;" data-i18n="hCard3Org">
+                SIA &amp; Kasir Terintegrasi · PO-lne-S Mikro Loa Lepu
+              </p>
+
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#0F1E3A;" data-i18n="hCard1RespLabel">
+                Tanggung Jawab &amp; Dampak
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-[13px] font-semibold leading-snug mb-3" style="color:#4A4A4A;">
+                <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="hCard3B1">Membangun sistem pencatatan transaksi ritel dan pengendalian akuntansi yang mengintegrasikan penerimaan/pengeluaran kas, piutang &amp; utang dagang (AR/AP), serta valuasi persediaan.</span></li>
+                <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="hCard3B2">Merancang penjurnalan otomatis yang menghasilkan Buku Kas, Laporan Laba Rugi, Arus Transaksi, dan Kartu Persediaan real-time untuk mendukung audit internal.</span></li>
+              </ul>
+            </div>
+
+            <div class="pt-2.5" style="border-top:2px dashed rgba(13,13,13,0.18);">
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#0F1E3A;" data-i18n="hCard1CompLabel">
+                Kompetensi Diperoleh
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="neo-tag">AR / AP Control</span>
+                <span class="neo-tag" data-i18n="hCard3Tag1">Laporan Laba Rugi</span>
+                <span class="neo-tag" data-i18n="hCard3Tag2">Audit Internal</span>
+                <span class="neo-tag">HKI DJKI</span>
+              </div>
+              <button type="button" class="font-outfit font-black text-xs px-3 py-1.5 rounded-lg btn-press"
+                      style="background:#D4FF4F; color:#0D0D0D; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
+                      onclick="openLightboxGroup([{src:'assets/cert/hki-surat-pencatatan-ciptaan.jpg',cap:'Surat Pencatatan Ciptaan'},{src:'assets/cert/hki-lampiran-pencipta.jpg',cap:'Lampiran Pencipta'}],0)"
+                      data-i18n="projHkiViewCert">
+                Lihat Sertifikat HKI →
+              </button>
+            </div>
+          </article>
+
+          <!-- CARD 4: BASIS DATA PELAPORAN YAYASAN PKM-PM -->
+          <article class="hscroll-card" style="background:#fff;">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="neo-tag neo-tag-navy" data-i18n="hCard4Badge">Program PKM-PM POLNES</span>
+                <span class="neo-tag neo-tag-yellow" data-i18n="hCard4Period">2026</span>
+              </div>
+              <h3 class="font-outfit font-black text-base sm:text-lg leading-snug mb-0.5" style="color:#0F1E3A;" data-i18n="hCard4Role">
+                Pengembang Basis Data Sistem &amp; Pelaporan Terpusat
+              </h3>
+              <p class="font-bold text-xs mb-3" style="color:#7A7060;" data-i18n="hCard4Org">
+                Yayasan At-Tarbiyyah Wijaya Kusuma · Samarinda
+              </p>
+
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#0F1E3A;" data-i18n="hCard1RespLabel">
+                Tanggung Jawab &amp; Dampak
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-[13px] font-semibold leading-snug mb-3" style="color:#4A4A4A;">
+                <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="hCard4B1">Merancang arsitektur basis data terpusat menggunakan PostgreSQL (Supabase) untuk mendigitalisasi administrasi pendaftaran dan rekapitulasi data induk yayasan.</span></li>
+                <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="hCard4B2">Menstandarisasi alur pelaporan operasional yayasan agar lebih terstruktur, tertelusur, dan akuntabel bersama tim pengabdian masyarakat.</span></li>
+              </ul>
+            </div>
+
+            <div class="pt-2.5" style="border-top:2px dashed rgba(13,13,13,0.18);">
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#0F1E3A;" data-i18n="hCard1CompLabel">
+                Kompetensi Diperoleh
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="neo-tag" data-i18n="hCard4Tag1">Integrasi Data</span>
+                <span class="neo-tag">SQL / PostgreSQL</span>
+                <span class="neo-tag" data-i18n="hCard4Tag2">Pelaporan Akuntabel</span>
+              </div>
+              <a href="https://attarbiyyah.com/" target="_blank" rel="noopener"
+                 class="inline-flex items-center gap-1.5 font-outfit font-black text-xs px-3 py-1.5 rounded-lg btn-press"
+                 style="background:#D4FF4F; color:#0D0D0D; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
+                 data-i18n="proj3LiveDemo">
+                Kunjungi Website →
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 5: PENDIDIKAN D3 AKUNTANSI & SERTIFIKASI BNSP -->
+          <article class="hscroll-card" style="background:#FFE566;">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="neo-tag neo-tag-navy" data-i18n="hCard5Badge">Pendidikan &amp; Sertifikasi BNSP</span>
+                <span class="neo-tag" data-i18n="hCard5Period">2023 - 2026</span>
+              </div>
+              <h3 class="font-outfit font-black text-base sm:text-lg leading-snug mb-0.5" style="color:#0F1E3A;" data-i18n="hCard5Role">
+                Diploma Tiga (D3) Akuntansi - Ahli Madya Akuntansi (A.Md.Ak.)
+              </h3>
+              <p class="font-bold text-xs mb-3" style="color:#0D0D0D;" data-i18n="hCard5Org">
+                Politeknik Negeri Samarinda (POLNES) · LSP POLNES
+              </p>
+
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#0F1E3A;" data-i18n="hCard1RespLabel">
+                Tanggung Jawab &amp; Dampak
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-[13px] font-semibold leading-snug mb-3" style="color:#0D0D0D;">
+                <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="hCard5B1">Lulus dengan <strong>IPK 3.59 / 4.00 (Predikat Sangat Memuaskan)</strong> dengan fokus studi siklus akuntansi, kontrol kartu persediaan, dan pelaporan keuangan terintegrasi.</span></li>
+                <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span><span data-i18n="hCard5B2">Dinyatakan <strong>Kompeten Skema Teknisi Akuntansi Madya (BNSP)</strong> pada Oktober 2026 serta tersertifikasi TOEFL Prediction skor 410.</span></li>
+              </ul>
+            </div>
+
+            <div class="pt-2.5" style="border-top:2px dashed rgba(13,13,13,0.22);">
+              <p class="font-outfit font-black text-[10px] uppercase tracking-wider mb-1.5" style="color:#0F1E3A;" data-i18n="hCard1CompLabel">
+                Kompetensi Diperoleh
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="neo-tag neo-tag-lime" data-i18n="eduTagGpa">IPK 3.59</span>
+                <span class="neo-tag" data-i18n="eduTagLsp">BNSP Teknisi Madya</span>
+                <span class="neo-tag">TOEFL 410</span>
+              </div>
+              <button type="button" class="font-outfit font-black text-xs px-3 py-1.5 rounded-lg btn-press"
+                      style="background:#0F1E3A; color:#D4FF4F; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
+                      onclick="openLightbox('assets/cert/sk-lsp-teknisi-akuntansi-madya.jpg','SK Lulus Uji Kompetensi - Teknisi Akuntansi Madya')"
+                      data-i18n="hCard5ViewBnsp">
+                Lihat Sertifikat BNSP →
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dokumentasi Magang & Pendidikan (Preserved Lightbox Galleries) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-6">
+    <p class="font-outfit font-black text-xs uppercase tracking-wider mb-4 reveal" style="color:#0F1E3A;" data-i18n="expDocsHeading">
+      📸 Bukti Dokumentasi Magang &amp; Akademik
+    </p>
+    <div class="grid md:grid-cols-12 gap-6 items-stretch">
+      <div class="md:col-span-7 p-5 rounded-2xl reveal reveal-delay-1 flex flex-col justify-between" style="background:#fff; border:3px solid #0D0D0D; box-shadow:5px 5px 0 #0D0D0D;">
+        <div class="doc-gallery-head">
+          <p class="font-outfit font-black text-xs uppercase tracking-wider" style="color:#0F1E3A;" data-i18n="expInternGalleryTitle">🏦 Dokumentasi Magang Bankaltimtara</p>
+        </div>
+        <div class="doc-gallery cols-4" data-folder="assets/dokumentasi/magang-bankaltimtara" data-count="4"
+             data-title="Magang Bankaltimtara"
+             data-captions="Verifikasi &amp; Rekonsiliasi Dokumen Transaksi Harian|Rapat Koordinasi &amp; Evaluasi di Ruang Meeting|Pelepasan Magang Bersama Pembimbing &amp; Rekan Kerja Unit Syariah|Foto Bersama Jajaran Staf &amp; Karyawan Bankaltimtara Syariah"></div>
+      </div>
+
+      <div class="md:col-span-5 p-5 rounded-2xl reveal reveal-delay-2 flex flex-col justify-between" style="background:#fff; border:3px solid #0D0D0D; box-shadow:5px 5px 0 #0D0D0D;">
+        <div class="doc-gallery-head">
+          <p class="font-outfit font-black text-xs uppercase tracking-wider" style="color:#0F1E3A;" data-i18n="eduGalleryTitle">🎓 Dokumentasi Pendidikan D3 Akuntansi POLNES</p>
+        </div>
+        <div class="doc-gallery" data-folder="assets/dokumentasi/pendidikan-polnes" data-count="3"
+             data-title="Pendidikan POLNES"
+             data-captions="Kebersamaan Mahasiswa D3 Akuntansi POLNES|Yudisium Jurusan Akuntansi POLNES (20 Agustus 2026)|Prosesi Wisuda &amp; Penyerahan Ijazah Ahli Madya Akuntansi (A.Md.Ak.)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== KEAHLIAN (ACCOUNTING-FIRST) ================== -->
+<section id="keahlian" class="py-20 px-4 sm:px-6 lg:px-8" style="background:#fff; border-bottom:3px solid #0D0D0D;">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex justify-center mb-4 reveal">
+      <span class="section-mark" data-i18n="skillsSectionMark">📒 Kompetensi &amp; Keahlian</span>
+    </div>
+    <h2 class="font-outfit font-black text-center mb-3 reveal reveal-delay-1" style="font-size:clamp(1.8rem,3.5vw,2.6rem);" data-i18n="skillsHeading">
+      Kompetensi <span class="neo-highlight">Akuntansi</span> &amp; Instrumen Kerja
+    </h2>
+    <p class="text-center font-semibold mb-12 reveal reveal-delay-2" style="color:#7A7060; max-width:580px; margin:0 auto 48px;" data-i18n="skillsSubheading">
+      Fokus utama pada operasional akuntansi dan pengendalian keuangan, diperkuat instrumen Excel lanjutan serta keahlian teknis sistem di balik layar.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-8 items-stretch">
+
+      <!-- 1. CORE: Akuntansi & Keuangan -->
+      <div class="p-6 rounded-2xl reveal reveal-delay-1 flex flex-col justify-between" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
+        <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg shrink-0"
+                 style="background:#D4FF4F; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">📒</div>
+            <h3 class="font-outfit font-black text-base" data-i18n="skillCat1Title">Akuntansi &amp; Keuangan</h3>
+          </div>
+          <span class="neo-tag neo-tag-lime" data-i18n="skillCat1Badge">Kompetensi Utama</span>
         </div>
         <div class="space-y-4">
           <div>
             <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillExcel1">Microsoft Excel Advanced (Formula &amp; PivotTable)</span>
+              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc1">Siklus Akuntansi (General Ledger, AP, AR)</span>
               <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">92%</span>
             </div>
             <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.92"></div></div>
           </div>
           <div>
             <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillExcel2">Macro VBA &amp; UserForms</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">85%</span>
+              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc2">Penyusunan Laporan Keuangan (PSAK &amp; SAK EMKM)</span>
+              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">90%</span>
             </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.85"></div></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.90"></div></div>
           </div>
           <div>
             <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillExcel3">Dashboarding Dinamis</span>
+              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc3">Rekonsiliasi Bank &amp; Verifikasi Dokumen</span>
               <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">88%</span>
             </div>
             <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.88"></div></div>
           </div>
           <div>
             <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillExcel4">Google Apps Script (GAS)</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">78%</span>
-            </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.78"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Web & Programming -->
-      <div class="p-6 rounded-2xl reveal reveal-delay-1" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg"
-               style="background:#C8E8FF; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">💻</div>
-          <h3 class="font-outfit font-black text-base">Web &amp; Programming</h3>
-        </div>
-        <div class="space-y-4">
-          <div>
-            <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillWeb1">JavaScript (ES6+)</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">80%</span>
-            </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.80"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillWeb2">HTML5 &amp; Tailwind CSS</span>
+              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc4">Pengendalian Internal Persediaan (Stock Opname &amp; Mutasi)</span>
               <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">88%</span>
             </div>
             <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.88"></div></div>
           </div>
           <div>
             <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillWeb3">Supabase / REST API</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">72%</span>
+              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillAcc5">Administrasi Perpajakan Dasar &amp; Kas</span>
+              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">82%</span>
             </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.72"></div></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.82"></div></div>
           </div>
-          <div>
-            <div class="flex justify-between mb-1.5">
-              <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillWeb4">Git / CLI / Vercel</span>
-              <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">75%</span>
+        </div>
+        </div>
+      </div>
+
+      <!-- 2. Instrumen Pengolahan Data & Sistem Akuntansi -->
+      <div class="p-6 rounded-2xl reveal reveal-delay-2 flex flex-col justify-between" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg shrink-0"
+                   style="background:#FFE566; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">📊</div>
+              <h3 class="font-outfit font-black text-base" data-i18n="skillCat2Title">Instrumen Data &amp; SIA</h3>
             </div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.75"></div></div>
+            <span class="neo-tag neo-tag-yellow" data-i18n="skillCat2Badge">Instrumen Kerja</span>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillExcel1">Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP, Index-Match)</span>
+                <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">92%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.92"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillExcel2">Otomatisasi Rekapitulasi Excel (Macro VBA &amp; Data Validation)</span>
+                <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">86%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.86"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillExcel3">Perancangan Sistem Informasi Akuntansi (SIA)</span>
+                <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">88%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.88"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillExcel4">Manajemen Basis Data Relasional (SQL / PostgreSQL)</span>
+                <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">80%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.80"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <span class="text-xs font-bold" style="color:#4A4A4A;" data-i18n="skillExcel5">Google Sheets &amp; Google Apps Script</span>
+                <span class="font-outfit font-black text-xs" style="color:#0F1E3A;">78%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.78"></div></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Tools -->
-      <div class="p-6 rounded-2xl reveal reveal-delay-2" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg"
-               style="background:#A7B6D0; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">🛠️</div>
-          <h3 class="font-outfit font-black text-base">Tools &amp; Design</h3>
+      <!-- 3. Kompetensi Kerja Korporat -->
+      <div class="p-6 rounded-2xl reveal reveal-delay-1 flex flex-col justify-between" style="background:#0F1E3A; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg shrink-0"
+                   style="background:#D4FF4F; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">🧠</div>
+              <h3 class="font-outfit font-black text-base" style="color:#fff;" data-i18n="skillCat3Title">Kompetensi Kerja Korporat</h3>
+            </div>
+            <span class="neo-tag neo-tag-lime" data-i18n="skillCat3Badge">Standar Kerja</span>
+          </div>
+          <p class="text-xs font-semibold leading-relaxed mb-4" style="color:#A7B6D0;" data-i18n="skillCat3Desc">
+            Etos kerja profesional yang mendukung keandalan audit internal, ketepatan tenggat laporan, dan koordinasi lintas divisi:
+          </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <span class="neo-tag">VS Code</span>
-          <span class="neo-tag">Supabase</span>
-          <span class="neo-tag">Vercel</span>
-          <span class="neo-tag">Google Sheets DB</span>
-          <span class="neo-tag">UI Wireframing</span>
-          <span class="neo-tag">Draw.io</span>
-          <span class="neo-tag">Canva</span>
-          <span class="neo-tag">Prompt Engineering</span>
-          <span class="neo-tag">AI Workflow Automation</span>
-          <span class="neo-tag">REST API Integration</span>
-          <span class="neo-tag">SDLC Documentation</span>
-          <span class="neo-tag">MS Word &amp; PowerPoint</span>
+          <span class="neo-tag neo-tag-lime" data-i18n="softSkill1">Ketelitian Audit &amp; Verifikasi Dokumen</span>
+          <span class="neo-tag neo-tag-lime" data-i18n="softSkill2">Analisis Data Keuangan</span>
+          <span class="neo-tag neo-tag-lime" data-i18n="softSkill3">Pemecahan Masalah Terstruktur</span>
+          <span class="neo-tag neo-tag-lime" data-i18n="softSkill4">Standarisasi Alur Kerja Operasional</span>
+          <span class="neo-tag neo-tag-lime" data-i18n="softSkill5">Pengendalian Internal (Internal Control)</span>
+          <span class="neo-tag neo-tag-lime" data-i18n="softSkill6">Komunikasi &amp; Kolaborasi Tim</span>
         </div>
       </div>
 
-      <!-- Soft Skills -->
-      <div class="md:col-span-2 p-6 rounded-2xl reveal reveal-delay-1" style="background:#0F1E3A; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg"
-               style="background:#D4FF4F; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">🧠</div>
-          <h3 class="font-outfit font-black text-base" style="color:#fff;">Soft Skills</h3>
+      <!-- 4. Keahlian Pendukung (Di Balik Layar) -->
+      <div class="p-6 rounded-2xl reveal reveal-delay-2 flex flex-col justify-between" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg shrink-0"
+                   style="background:#C8E8FF; border:2px solid #0D0D0D; box-shadow:2px 2px 0 #0D0D0D;">🛠️</div>
+              <h3 class="font-outfit font-black text-base" data-i18n="skillCat4Title">Keahlian Pendukung Teknis</h3>
+            </div>
+            <span class="neo-tag" data-i18n="skillCat4Badge">Di Balik Layar</span>
+          </div>
+          <p class="text-xs font-semibold leading-relaxed mb-4" style="color:#5A5346;" data-i18n="skillCat4Desc">
+            Keahlian teknis tambahan di luar kompetensi inti akuntansi yang saya manfaatkan untuk membantu efisiensi rekapitulasi dan digitalisasi administrasi:
+          </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <span class="neo-tag neo-tag-lime" data-i18n="softSkill1">Analytical Problem Solving</span>
-          <span class="neo-tag neo-tag-lime" data-i18n="softSkill2">Logika &amp; Perancangan Sistem</span>
-          <span class="neo-tag neo-tag-lime" data-i18n="softSkill3">Data-Driven Decision Making</span>
-          <span class="neo-tag neo-tag-lime" data-i18n="softSkill4">Ketelitian &amp; Akurasi Tinggi</span>
-          <span class="neo-tag neo-tag-lime" data-i18n="softSkill5">Public Speaking</span>
-          <span class="neo-tag neo-tag-lime" data-i18n="softSkill6">Manajemen Waktu</span>
-          <span class="neo-tag neo-tag-lime" data-i18n="softSkill7">Kerja Tim</span>
+          <span class="neo-tag" data-i18n="skillSup1">Google Apps Script</span>
+          <span class="neo-tag" data-i18n="skillSup2">SQLite &amp; Supabase</span>
+          <span class="neo-tag" data-i18n="skillSup3">Otomatisasi Alur Laporan</span>
+          <span class="neo-tag" data-i18n="skillSup4">Web Tools (HTML/JS)</span>
+          <span class="neo-tag" data-i18n="skillSup5">Draw.io &amp; Alur SIA</span>
+          <span class="neo-tag" data-i18n="skillSup6">MS Word &amp; PowerPoint</span>
         </div>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- ================== PROYEK ================== -->
-<!--
-  CARA MENAMBAHKAN FOTO DOKUMENTASI / COVER PROYEK
-  ------------------------------------------------
-  Setiap proyek & pengalaman punya folder sendiri di: assets/dokumentasi/<nama-folder>/
-  - Foto dokumentasi : foto-1.jpg, foto-2.jpg, foto-3.jpg, ... (boleh .jpeg / .png / .webp)
-  - Cover / thumbnail: cover.jpg (opsional, menggantikan ikon "Screenshot Menyusul")
-  Jumlah slot diatur lewat atribut data-count, keterangan foto lewat data-captions (dipisah "|").
--->
-<section id="proyek" class="py-20 px-4">
-  <div class="max-w-5xl mx-auto">
+<!-- ================== PROYEK / IMPLEMENTASI SISTEM AKUNTANSI ================== -->
+<section id="proyek" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
     <div class="flex justify-center mb-4 reveal">
-      <span class="section-mark" data-i18n="projectsSectionMark">📁 Proyek</span>
+      <span class="section-mark" data-i18n="projectsSectionMark">📁 Implementasi Akuntansi</span>
     </div>
     <h2 class="font-outfit font-black text-center mb-4 reveal reveal-delay-1" style="font-size:clamp(1.8rem,3.5vw,2.6rem);" data-i18n="projectsHeading">
-      Pengembangan Sistem &amp; <span class="neo-highlight">Implementasi</span>
+      Implementasi <span class="neo-highlight">Sistem Akuntansi</span> &amp; Pengendalian Internal
     </h2>
-    <p class="text-center font-semibold mb-12 reveal reveal-delay-2" style="color:#7A7060; max-width:540px; margin:0 auto 48px;" data-i18n="projectsSubheading">
-      Proyek nyata yang menggabungkan keahlian akuntansi dengan pengembangan sistem digital.
+    <p class="text-center font-semibold mb-12 reveal reveal-delay-2" style="color:#7A7060; max-width:560px; margin:0 auto 48px;" data-i18n="projectsSubheading">
+      Penerapan siklus akuntansi, pengendalian persediaan, dan pelaporan keuangan terotomatisasi pada UMKM, usaha ritel, dan yayasan.
     </p>
 
     <div class="grid md:grid-cols-2 gap-8">
@@ -1095,18 +1719,18 @@
               <p class="text-xs font-bold mt-1" style="color:#A7B6D0;" data-i18n="projHkiCoverSub">No. Pencatatan 001542654</p>
             </div>
             <div class="absolute top-3 left-3 z-10">
-              <span class="neo-tag neo-tag-lime" data-i18n="projHkiBadge">HKI · DJKI</span>
+              <span class="neo-tag neo-tag-lime" data-i18n="projHkiBadge">HAKI · DJKI</span>
             </div>
           </div>
           <div class="p-6 md:col-span-3">
-            <p class="font-outfit font-black text-xs uppercase tracking-wider mb-1" style="color:#0F1E3A;" data-i18n="projHkiYear">2026 · Program Komputer</p>
-            <h3 class="font-outfit font-black text-xl mb-3" data-i18n="projHkiTitle">Aplikasi PO-lne-S Mikro Loa Lepu</h3>
+            <p class="font-outfit font-black text-xs uppercase tracking-wider mb-1" style="color:#0F1E3A;" data-i18n="projHkiYear">2026 · Perancang Sistem &amp; Logika Akuntansi</p>
+            <h3 class="font-outfit font-black text-xl mb-3" data-i18n="projHkiTitle">Sistem Pencatatan &amp; Akuntansi 'PO-lne-S Mikro Loa Lepu'</h3>
             <p class="text-sm font-semibold leading-relaxed mb-4" style="color:#4A4A4A;" data-i18n="projHkiDesc">
-              Program komputer yang resmi tercatat sebagai Ciptaan oleh Direktorat Jenderal Kekayaan Intelektual, Kementerian Hukum RI. Pertama kali diumumkan 6 September 2026 di Kab. Kutai Kartanegara dan dilindungi selama 50 tahun.
+              Sistem pencatatan transaksi dan pelaporan akuntansi untuk usaha mikro yang resmi tercatat sebagai Ciptaan oleh DJKI Kementerian Hukum RI (diumumkan 6 September 2026 di Kab. Kutai Kartanegara, dilindungi 50 tahun).
             </p>
             <div class="flex flex-wrap gap-2 mb-4">
               <span class="neo-tag neo-tag-yellow">EC002026199600</span>
-              <span class="neo-tag" data-i18n="projHkiTag1">Program Komputer</span>
+              <span class="neo-tag" data-i18n="projHkiTag1">Sistem Akuntansi</span>
               <span class="neo-tag" data-i18n="projHkiTag2">Usaha Mikro</span>
               <span class="neo-tag" data-i18n="projHkiTag3">Kutai Kartanegara</span>
             </div>
@@ -1137,7 +1761,7 @@
       </article>
 
       <!-- Project 1 -->
-      <article class="project-card reveal reveal-delay-1">
+      <article id="proyek-sia-vba" class="project-card reveal reveal-delay-1" style="scroll-margin-top:92px;">
         <div class="project-thumb-area" data-cover="assets/dokumentasi/proyek-sia-vba-sosis-azizah" style="background:linear-gradient(135deg,#C8E8FF,#A7B6D0);">
           <div class="text-center">
             <div class="text-5xl mb-2">📊</div>
@@ -1149,18 +1773,18 @@
         </div>
         <div class="p-6">
           <p class="font-outfit font-black text-xs uppercase tracking-wider mb-1" style="color:#0F1E3A;">2026</p>
-          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="proj1Title">SIA Berbasis Excel Macro VBA</h3>
-          <p class="font-semibold text-sm mb-3" style="color:#7A7060;" data-i18n="proj1Subtitle">Studi Kasus: Toko Agen Sosis Azizah</p>
+          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="proj1Title">SIA Berbasis Macro VBA - Pengendalian Persediaan</h3>
+          <p class="font-semibold text-sm mb-3" style="color:#7A7060;" data-i18n="proj1Subtitle">Toko Agen Sosis Azizah</p>
           <p class="text-sm font-semibold leading-relaxed mb-4" style="color:#4A4A4A;" data-i18n="proj1Desc">
-            Aplikasi akuntansi terotomatisasi pengganti pencatatan manual - modul transaksi penjualan/pembelian, kartu persediaan otomatis, dan laporan keuangan sesuai standar SAK EMKM.
+            Menggantikan pembukuan manual menjadi sistem akuntansi terotomatisasi berbasis Excel Macro VBA: validasi input pembelian/penjualan, buku besar pembantu, kontrol mutasi stok otomatis (FIFO), dan laporan keuangan bulanan sesuai SAK EMKM.
           </p>
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="neo-tag">Excel Macro VBA</span>
-            <span class="neo-tag">UserForms</span>
             <span class="neo-tag">SAK EMKM</span>
-            <span class="neo-tag">FIFO</span>
+            <span class="neo-tag">FIFO &amp; Stock Opname</span>
+            <span class="neo-tag">Buku Besar Pembantu</span>
+            <span class="neo-tag">Excel Macro VBA</span>
           </div>
-          <p class="text-xs font-bold" style="color:#A7B6D0;" data-i18n="proj1Role">Perancang Sistem Informasi Akuntansi</p>
+          <p class="text-xs font-bold" style="color:#A7B6D0;" data-i18n="proj1Role">Perancang Sistem Pengendalian Persediaan &amp; Pelaporan Keuangan</p>
           <div class="doc-gallery-wrap">
             <div class="doc-gallery-head">
               <p class="font-outfit font-black text-xs uppercase tracking-wider" style="color:#0F1E3A;" data-i18n="docGalleryLabel">📸 Dokumentasi</p>
@@ -1180,23 +1804,23 @@
             <p class="font-outfit font-black text-sm" style="color:#4A4A4A;" data-i18n="screenshotPending">Screenshot Menyusul</p>
           </div>
           <div class="absolute top-3 left-3 z-10">
-            <span class="neo-tag neo-tag-lime" data-i18n="proj2Badge">Freelance</span>
+            <span class="neo-tag neo-tag-lime" data-i18n="proj2Badge">SIA &amp; Kasir</span>
           </div>
         </div>
         <div class="p-6">
           <p class="font-outfit font-black text-xs uppercase tracking-wider mb-1" style="color:#0F1E3A;">2026</p>
-          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="proj2Title">Aplikasi POS &amp; Pelaporan Keuangan</h3>
-          <p class="font-semibold text-sm mb-3" style="color:#7A7060;" data-i18n="proj2Subtitle">Point of Sale Android · Offline-first</p>
+          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="proj2Title">Sistem Informasi Akuntansi &amp; Kasir Terintegrasi</h3>
+          <p class="font-semibold text-sm mb-3" style="color:#7A7060;" data-i18n="proj2Subtitle">Otomatisasi Siklus Akuntansi Ritel · Pelaporan Real-time</p>
           <p class="text-sm font-semibold leading-relaxed mb-4" style="color:#4A4A4A;" data-i18n="proj2Desc">
-            Aplikasi kasir untuk ritel dengan modul Transaksi Kasir, Manajemen Produk &amp; Stok, Buku Kas, Kontrol Utang/Piutang, serta Laporan Laba Rugi, Laporan Transaksi &amp; Laporan Persediaan otomatis berstandar SAK EMKM.
+            Sistem pencatatan transaksi ritel dan pengendalian akuntansi yang mengintegrasikan penerimaan/pengeluaran kas, kontrol piutang dan utang dagang (AR/AP), valuasi stok, serta penjurnalan otomatis untuk Buku Kas, Laporan Laba Rugi, Arus Transaksi, dan Kartu Persediaan siap audit internal.
           </p>
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="neo-tag">Android</span>
-            <span class="neo-tag">Offline-first</span>
+            <span class="neo-tag">AR / AP Control</span>
+            <span class="neo-tag">Buku Kas &amp; Laba Rugi</span>
             <span class="neo-tag">SAK EMKM</span>
-            <span class="neo-tag">Utang/Piutang</span>
+            <span class="neo-tag">Audit Internal</span>
           </div>
-          <p class="text-xs font-bold" style="color:#A7B6D0;" data-i18n="proj2Role">System Developer &amp; Accounting Logic Designer</p>
+          <p class="text-xs font-bold" style="color:#A7B6D0;" data-i18n="proj2Role">Perancang Sistem &amp; Logika Akuntansi</p>
           <div class="doc-gallery-wrap">
             <div class="doc-gallery-head">
               <p class="font-outfit font-black text-xs uppercase tracking-wider" style="color:#0F1E3A;" data-i18n="docGalleryLabel">📸 Dokumentasi</p>
@@ -1221,24 +1845,23 @@
         </div>
         <div class="p-6">
           <p class="font-outfit font-black text-xs uppercase tracking-wider mb-1" style="color:#0F1E3A;">2026</p>
-          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="proj3Title">Sistem Informasi Akademik &amp; Website Yayasan</h3>
+          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="proj3Title">Sistem Basis Data Administrasi &amp; Pelaporan Terpusat</h3>
           <p class="font-semibold text-sm mb-3" style="color:#7A7060;" data-i18n="proj3Subtitle">Yayasan At-Tarbiyyah Wijaya Kusuma</p>
           <p class="text-sm font-semibold leading-relaxed mb-4" style="color:#4A4A4A;" data-i18n="proj3Desc">
-            Digitalisasi administrasi akademik yayasan - PPDB Online, Portal Admin, Portal Siswa, serta manajemen halaman Profil, Berita, dan Galeri yang terintegrasi.
+            Merancang arsitektur basis data terpusat menggunakan PostgreSQL (Supabase) untuk mendigitalisasi administrasi pendaftaran, rekapitulasi data induk, dan pelaporan operasional yayasan secara terstruktur dan akuntabel.
           </p>
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="neo-tag">HTML5</span>
-            <span class="neo-tag">Tailwind CSS</span>
-            <span class="neo-tag">JavaScript</span>
-            <span class="neo-tag">Supabase</span>
+            <span class="neo-tag">PostgreSQL / Supabase</span>
+            <span class="neo-tag">Integrasi Data</span>
+            <span class="neo-tag">Pelaporan Terpusat</span>
           </div>
-          <p class="text-xs font-bold mb-4" style="color:#A7B6D0;" data-i18n="proj3Role">Tim Pengembang Sistem - Program PKM-PM</p>
+          <p class="text-xs font-bold mb-4" style="color:#A7B6D0;" data-i18n="proj3Role">Pengembang Basis Data Sistem - Program PKM-PM POLNES</p>
           <div class="mb-4">
-            <a href="https://siyayasan.vercel.app/index.html" target="_blank" rel="noopener"
+            <a href="https://attarbiyyah.com/" target="_blank" rel="noopener"
                class="inline-flex items-center gap-1.5 font-outfit font-black text-xs px-4 py-2 rounded-lg btn-press"
                style="background:#D4FF4F; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D; color:#0D0D0D;"
                data-i18n="proj3LiveDemo">
-              Kunjungi Website (Live Demo) →
+              Kunjungi Website →
             </a>
           </div>
           <div class="doc-gallery-wrap">
@@ -1260,23 +1883,22 @@
             <p class="font-outfit font-black text-sm" style="color:#4A4A4A;" data-i18n="screenshotPending">Screenshot Menyusul</p>
           </div>
           <div class="absolute top-3 left-3 z-10">
-            <span class="neo-tag neo-tag-lime" data-i18n="proj4Badge">Freelance</span>
+            <span class="neo-tag neo-tag-lime" data-i18n="proj4Badge">Pengendalian Persediaan</span>
           </div>
         </div>
         <div class="p-6">
-          <p class="font-outfit font-black text-xs uppercase tracking-wider mb-1" style="color:#0F1E3A;" data-i18n="proj4Year">2026 · Aplikasi Offline</p>
-          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="proj4Title">Sistem Informasi Logistik</h3>
-          <p class="font-semibold text-sm mb-3" style="color:#7A7060;" data-i18n="proj4Subtitle">Aplikasi Manajemen Arus Barang &amp; Kas Usaha</p>
+          <p class="font-outfit font-black text-xs uppercase tracking-wider mb-1" style="color:#0F1E3A;" data-i18n="proj4Year">2026 · Kontrol Mutasi &amp; Kas</p>
+          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="proj4Title">Sistem Pengendalian Logistik &amp; Arus Kas Usaha</h3>
+          <p class="font-semibold text-sm mb-3" style="color:#7A7060;" data-i18n="proj4Subtitle">Manajemen Arus Barang &amp; Penilaian Persediaan</p>
           <p class="text-sm font-semibold leading-relaxed mb-4" style="color:#4A4A4A;" data-i18n="proj4Desc">
-            Aplikasi offline user-friendly untuk mengatur alur keluar masuk barang, menghasilkan laporan arus barang dan arus kas di lingkungan usaha, dengan fokus pengelolaan persediaan menggunakan metode rata-rata (Average Method).
+            Sistem pencatatan untuk mengendalikan alur masuk-keluar barang, menyusun laporan mutasi persediaan dan arus kas operasional usaha menggunakan metode penilaian rata-rata (Average Method).
           </p>
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="neo-tag" data-i18n="proj4TagOffline">Aplikasi Offline</span>
             <span class="neo-tag" data-i18n="proj4TagAverage">Metode Rata-Rata</span>
             <span class="neo-tag" data-i18n="proj4TagCashFlow">Arus Kas</span>
-            <span class="neo-tag">User-Friendly</span>
+            <span class="neo-tag" data-i18n="proj4TagOffline">Kontrol Mutasi</span>
           </div>
-          <p class="text-xs font-bold" style="color:#A7B6D0;" data-i18n="proj4Role">Freelance Developer &amp; System Designer</p>
+          <p class="text-xs font-bold" style="color:#A7B6D0;" data-i18n="proj4Role">Perancang Alur Persediaan &amp; Arus Kas</p>
           <div class="doc-gallery-wrap">
             <div class="doc-gallery-head">
               <p class="font-outfit font-black text-xs uppercase tracking-wider" style="color:#0F1E3A;" data-i18n="docGalleryLabel">📸 Dokumentasi</p>
@@ -1292,123 +1914,9 @@
   </div>
 </section>
 
-<!-- ================== PENGALAMAN ================== -->
-<section id="pengalaman" class="py-20 px-4" style="background:#fff; border-top:3px solid #0D0D0D; border-bottom:3px solid #0D0D0D;">
-  <div class="max-w-5xl mx-auto">
-    <div class="flex justify-center mb-4 reveal">
-      <span class="section-mark" data-i18n="expSectionMark">💼 Pengalaman</span>
-    </div>
-    <h2 class="font-outfit font-black text-center mb-12 reveal reveal-delay-1" style="font-size:clamp(1.8rem,3.5vw,2.6rem);" data-i18n="expHeading">
-      Pendidikan &amp; <span class="neo-highlight">Pengalaman</span>
-    </h2>
-
-    <!-- Magang -->
-    <p class="font-outfit font-black text-xs uppercase tracking-wider mb-4 reveal" style="color:#0F1E3A;" data-i18n="expWorkTitle">🏦 Pengalaman Kerja</p>
-    <div class="p-6 md:p-8 rounded-2xl mb-10 reveal reveal-delay-1" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
-      <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
-        <div>
-          <h3 class="font-outfit font-black text-xl md:text-2xl mb-1" data-i18n="expInternRole">Staf Magang - Financing Recovery &amp; Operasional Syariah</h3>
-          <p class="font-bold text-sm" style="color:#0F1E3A;" data-i18n="expInternCompany">PT BPD Kaltim Kaltara (Bankaltimtara) · Samarinda</p>
-        </div>
-        <span class="neo-tag neo-tag-yellow" data-i18n="expInternPeriod">1 Jun - 1 Jul 2025</span>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <ul class="md:col-span-2 space-y-3 text-sm font-semibold leading-relaxed" style="color:#4A4A4A;">
-          <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span>
-            <span data-i18n="expInternB1">Merancang otomatisasi pengolahan &amp; rekapitulasi data keuangan lintas periode dengan formula lanjutan Excel dan Macro VBA - memangkas waktu pengerjaan laporan <strong style="color:#0F1E3A;">92% (dari 2 jam menjadi 10 menit)</strong>.</span></li>
-          <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span>
-            <span data-i18n="expInternB2">Melaksanakan verifikasi &amp; rekonsiliasi harian dokumen bukti transaksi fisik terhadap laporan sistem perbankan untuk memastikan akurasi pencatatan dan kepatuhan pengendalian internal.</span></li>
-        </ul>
-        <div class="flex md:flex-col gap-4">
-          <div class="stat-box flex-1" style="background:#D4FF4F;">
-            <div class="stat-number">92%</div>
-            <p class="font-outfit font-bold text-xs uppercase tracking-wide mt-1" style="color:#4A6040;" data-i18n="expInternStat1Label">Waktu Laporan Dipangkas</p>
-          </div>
-          <div class="stat-box flex-1">
-            <div class="stat-number" style="font-size:1.6rem;">2j → 10m</div>
-            <p class="font-outfit font-bold text-xs uppercase tracking-wide mt-1" style="color:#7A7060;" data-i18n="expInternStat2Label">Rekap Laporan</p>
-          </div>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2 mt-5">
-        <span class="neo-tag">Excel Advanced</span>
-        <span class="neo-tag">Macro VBA</span>
-        <span class="neo-tag" data-i18n="expInternTagRecon">Rekonsiliasi</span>
-        <span class="neo-tag" data-i18n="expInternTagSyariah">Perbankan Syariah</span>
-        <span class="neo-tag">Internal Control</span>
-      </div>
-      <div class="flex flex-wrap gap-3 mt-4">
-        <button type="button" class="font-outfit font-black text-xs px-4 py-2 rounded-lg btn-press"
-                style="background:#D4FF4F; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
-                onclick="openLightbox('assets/cert/sertifikat-magang-bankaltimtara.jpg','Sertifikat Magang Bankaltimtara - Divisi Usaha Syariah')"
-                data-i18n="expInternViewCert">
-          Lihat Sertifikat Magang →
-        </button>
-        <a href="assets/docs/Sertifikat-Magang-Bankaltimtara.pdf" target="_blank" rel="noopener"
-           class="font-outfit font-black text-xs px-4 py-2 rounded-lg btn-press"
-           style="background:#fff; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D;"
-           data-i18n="expInternDownloadPdf">
-          Unduh PDF
-        </a>
-      </div>
-      <div class="doc-gallery-wrap">
-        <div class="doc-gallery-head">
-          <p class="font-outfit font-black text-xs uppercase tracking-wider" style="color:#0F1E3A;" data-i18n="expInternGalleryTitle">📸 Dokumentasi Magang</p>
-        </div>
-        <div class="doc-gallery cols-4" data-folder="assets/dokumentasi/magang-bankaltimtara" data-count="4"
-             data-title="Magang Bankaltimtara"
-             data-captions="Verifikasi &amp; Rekonsiliasi Dokumen Transaksi Harian|Rapat Koordinasi &amp; Evaluasi di Ruang Meeting|Pelepasan Magang Bersama Pembimbing &amp; Rekan Kerja Unit Syariah|Foto Bersama Jajaran Staf &amp; Karyawan Bankaltimtara Syariah"></div>
-      </div>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-8">
-      <!-- Pendidikan -->
-      <div class="reveal reveal-delay-1">
-        <p class="font-outfit font-black text-xs uppercase tracking-wider mb-4" style="color:#0F1E3A;" data-i18n="eduTitle">🎓 Pendidikan</p>
-        <div class="p-6 rounded-2xl h-full" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
-          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="eduDegree">D3 Akuntansi - A.Md.Ak.</h3>
-          <p class="font-bold text-sm mb-1" style="color:#0F1E3A;" data-i18n="eduCampus">Politeknik Negeri Samarinda (POLNES)</p>
-          <p class="font-semibold text-xs mb-4" style="color:#7A7060;" data-i18n="eduDate">2023 - 2026 · Yudisium 20 Agustus 2026</p>
-          <p class="text-sm font-semibold leading-relaxed mb-4" style="color:#4A4A4A;" data-i18n="eduThesis">
-            <strong style="color:#0F1E3A;">Tugas Akhir:</strong> Sistem Informasi Akuntansi Pencatatan Transaksi, Pengelolaan Persediaan, dan Laporan Keuangan pada Toko Agen Sosis Azizah Berbasis Macro Microsoft Excel.
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <span class="neo-tag neo-tag-lime" data-i18n="eduTagGpa">IPK 3.59</span>
-            <span class="neo-tag" data-i18n="eduTagLsp">Kompeten LSP</span>
-            <span class="neo-tag">TOEFL 410</span>
-          </div>
-          <div class="doc-gallery-wrap">
-            <div class="doc-gallery-head">
-              <p class="font-outfit font-black text-xs uppercase tracking-wider" style="color:#0F1E3A;" data-i18n="docGalleryLabel">📸 Dokumentasi</p>
-            </div>
-            <div class="doc-gallery" data-folder="assets/dokumentasi/pendidikan-polnes" data-count="3"
-                 data-title="Pendidikan POLNES"
-                 data-captions="Kebersamaan Mahasiswa D3 Akuntansi POLNES|Yudisium Jurusan Akuntansi POLNES (20 Agustus 2026)|Prosesi Wisuda &amp; Penyerahan Ijazah Ahli Madya Akuntansi (A.Md.Ak.)"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Freelance -->
-      <div class="reveal reveal-delay-2">
-        <p class="font-outfit font-black text-xs uppercase tracking-wider mb-4" style="color:#0F1E3A;" data-i18n="freeTitle">⚡ Freelance Experience</p>
-        <div class="p-6 rounded-2xl h-full" style="background:#F5F0E8; border:3px solid #0D0D0D; box-shadow:6px 6px 0 #0D0D0D;">
-          <h3 class="font-outfit font-black text-xl mb-1" data-i18n="freeRole">Independent Developer</h3>
-          <p class="font-bold text-sm mb-1" style="color:#0F1E3A;" data-i18n="freeCompany">Freelance Projects</p>
-          <p class="font-semibold text-xs mb-4" style="color:#7A7060;" data-i18n="freePeriod">2025 - Sekarang</p>
-          <ul class="space-y-2 text-sm font-semibold" style="color:#4A4A4A;">
-            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span> <span data-i18n="freeB1">Aplikasi Kasir (POS) &amp; Pelaporan Keuangan Android</span></li>
-            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span> <span data-i18n="freeB2">Sistem Informasi Logistik &amp; Arus Kas (Metode Rata-Rata)</span></li>
-            <li class="flex items-start gap-2"><span style="color:#0F1E3A; font-weight:900;">✓</span> <span data-i18n="freeB3">Sistem Informasi Akademik &amp; Portal PPDB Yayasan</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================== SERTIFIKAT ================== -->
-<section id="sertifikat" class="py-20 px-4">
-  <div class="max-w-5xl mx-auto">
+<section id="sertifikat" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
     <div class="flex justify-center mb-4 reveal">
       <span class="section-mark" data-i18n="certSectionMark">🏆 Sertifikat</span>
     </div>
@@ -1515,8 +2023,8 @@
 </section>
 
 <!-- ================== KONTAK ================== -->
-<section id="kontak" class="py-20 px-4" style="background:#0F1E3A; border-top:3px solid #0D0D0D;">
-  <div class="max-w-4xl mx-auto">
+<section id="kontak" class="py-20 px-4 sm:px-6 lg:px-8" style="background:#0F1E3A; border-top:3px solid #0D0D0D;">
+  <div class="max-w-6xl mx-auto">
     <div class="flex justify-center mb-4 reveal">
       <span class="section-mark" style="background:#D4FF4F; color:#0D0D0D; border:2px solid #0D0D0D;" data-i18n="contactSectionMark">✉️ Kontak</span>
     </div>
@@ -1597,7 +2105,7 @@
         <div class="p-5 rounded-xl" style="background:rgba(212,255,79,0.1); border:2px solid #D4FF4F; box-shadow:3px 3px 0 #D4FF4F;">
           <p class="font-outfit font-black text-sm mb-1" style="color:#D4FF4F;" data-i18n="contactOpenTitle">🟢 Terbuka untuk Peluang</p>
           <p class="text-xs font-semibold" style="color:#A7B6D0;" data-i18n="contactOpenDesc">
-            Sedang mencari posisi <strong style="color:#D4FF4F;">Staf Akuntansi / Keuangan</strong> atau Accounting &amp; Financial System Specialist. Fresh graduate A.Md.Ak. siap bekerja!
+            Sedang mencari peluang karier sebagai <strong style="color:#D4FF4F;">Staf Akuntansi (Accounting Staff)</strong>, Staf Keuangan, atau Accounting Operations &amp; Reconciliation.
           </p>
         </div>
       </div>
@@ -1607,7 +2115,7 @@
 
 <!-- ================== FOOTER ================== -->
 <footer style="background:#0D0D0D; border-top:3px solid #0D0D0D; padding:24px 0;">
-  <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
     <div class="flex items-center gap-2">
       <div class="w-8 h-8 rounded-lg flex items-center justify-center font-outfit font-black text-sm"
            style="background:#D4FF4F; border:2px solid rgba(255,255,255,0.2);">R!</div>
@@ -1848,6 +2356,134 @@
     });
   }, { threshold: 0.4 });
   sections.forEach(s => sectionObs.observe(s));
+
+  // ── PINNED SECTION ACTIVE TRACKER ──────────────
+  const pinnedSteps = document.querySelectorAll('.pinned-step-card');
+  const pinnedNavs = document.querySelectorAll('.pinned-nav-item');
+  if (pinnedSteps.length && pinnedNavs.length) {
+    const setPinnedActive = (id) => {
+      pinnedNavs.forEach(a => a.classList.toggle('active', a.dataset.step === id));
+      pinnedSteps.forEach(c => c.classList.toggle('is-current', c.id === id));
+    };
+    const pinnedObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setPinnedActive(entry.target.id);
+      });
+    }, { rootMargin: '-28% 0px -55% 0px', threshold: 0.05 });
+    pinnedSteps.forEach(el => pinnedObs.observe(el));
+    setPinnedActive(pinnedSteps[0].id);
+  }
+
+  // ── HORIZONTAL SCROLLING SECTION ───────────────
+  (function initHorizontalScroll() {
+    const wrapper = document.getElementById('hscroll-wrapper');
+    const sticky = document.getElementById('hscroll-sticky');
+    const viewport = document.getElementById('hscroll-viewport');
+    const track = document.getElementById('hscroll-track');
+    const progressFill = document.getElementById('hscroll-progress-fill');
+    const counterEl = document.getElementById('hscroll-counter');
+    const btnPrev = document.getElementById('hscroll-prev');
+    const btnNext = document.getElementById('hscroll-next');
+    if (!wrapper || !sticky || !viewport || !track) return;
+
+    const headerEl = document.getElementById('hscroll-header');
+    const cards = Array.from(track.querySelectorAll('.hscroll-card'));
+    const totalCards = cards.length;
+    const navbarEl = document.getElementById('navbar');
+    const desktopMq = window.matchMedia('(min-width: 1024px)');
+    const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let navH = 68;
+    let maxScrollX = 0;
+    let scrollRangeY = 0;
+    let pinnedActive = false;
+    let ticking = false;
+
+    function syncNavHeight() {
+      navH = navbarEl ? Math.ceil(navbarEl.getBoundingClientRect().height) : 68;
+      document.documentElement.style.setProperty('--nav-h', navH + 'px');
+    }
+
+    function updateHud(progress) {
+      const clamped = Math.max(0, Math.min(1, progress));
+      if (progressFill) progressFill.style.transform = `scaleX(${Math.max(0.08, clamped)})`;
+      if (counterEl && totalCards > 0) {
+        const idx = Math.min(totalCards, Math.max(1, Math.round(clamped * (totalCards - 1)) + 1));
+        counterEl.textContent = `${String(idx).padStart(2, '0')} / ${String(totalCards).padStart(2, '0')}`;
+      }
+    }
+
+    function renderDesktop() {
+      ticking = false;
+      if (!pinnedActive || scrollRangeY <= 0) return;
+      const rect = wrapper.getBoundingClientRect();
+      const traveled = navH - rect.top;
+      const progress = Math.max(0, Math.min(1, traveled / scrollRangeY));
+      const x = progress * maxScrollX;
+      track.style.transform = `translate3d(${-x.toFixed(1)}px, 0, 0)`;
+      updateHud(progress);
+    }
+
+    function updateMobileProgress() {
+      const maxM = viewport.scrollWidth - viewport.clientWidth;
+      updateHud(maxM > 0 ? viewport.scrollLeft / maxM : 0);
+    }
+
+    function updateMetrics() {
+      syncNavHeight();
+      const availH = window.innerHeight - navH;
+      const headerH = headerEl ? headerEl.offsetHeight : 90;
+      const trackH = track.offsetHeight || 360;
+      // Only pin when full header + full cards + shadow padding comfortably fit inside viewport
+      const fitsVertically = (headerH + trackH + 44) <= availH;
+      pinnedActive = desktopMq.matches && !reducedMq.matches && fitsVertically;
+
+      wrapper.classList.toggle('is-unpinned', !pinnedActive);
+      if (!pinnedActive) {
+        wrapper.style.height = '';
+        track.style.transform = '';
+        updateMobileProgress();
+        return;
+      }
+      maxScrollX = Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const stickyH = sticky.offsetHeight || availH;
+      scrollRangeY = maxScrollX;
+      wrapper.style.height = (stickyH + scrollRangeY) + 'px';
+      renderDesktop();
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!pinnedActive || ticking) return;
+      ticking = true;
+      requestAnimationFrame(renderDesktop);
+    }, { passive: true });
+
+    viewport.addEventListener('scroll', () => {
+      if (!pinnedActive) updateMobileProgress();
+    }, { passive: true });
+
+    function stepCard(dir) {
+      if (!cards.length) return;
+      const cardStep = cards[0].offsetWidth + 22;
+      if (pinnedActive && scrollRangeY > 0) {
+        const rect = wrapper.getBoundingClientRect();
+        const currentY = window.scrollY;
+        const wrapperTopAbs = currentY + rect.top - navH;
+        const curTraveled = Math.max(0, Math.min(scrollRangeY, currentY - wrapperTopAbs));
+        const nextTraveled = Math.max(0, Math.min(scrollRangeY, curTraveled + dir * cardStep));
+        window.scrollTo({ top: wrapperTopAbs + nextTraveled, behavior: 'smooth' });
+      } else {
+        viewport.scrollBy({ left: dir * cardStep, behavior: 'smooth' });
+      }
+    }
+
+    if (btnPrev) btnPrev.addEventListener('click', () => stepCard(-1));
+    if (btnNext) btnNext.addEventListener('click', () => stepCard(1));
+
+    window.addEventListener('resize', updateMetrics, { passive: true });
+    window.addEventListener('portfolioLanguageChanged', () => requestAnimationFrame(updateMetrics));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateMetrics);
+    updateMetrics();
+  })();
 
   // ── SWARM LIVE REBUILD TRIGGER ─────────────────
   const btnSwarm = document.getElementById('btn-swarm-rebuild');
