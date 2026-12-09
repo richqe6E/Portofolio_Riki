@@ -129,7 +129,7 @@ tailwind.config = {
     --glow-c2: #d79f1e;
     --glow-c3: #5a922c;
     --glow-c4: #4c7894;
-    --ambient-opacity: 0.22;
+    --ambient-opacity: 0.25;
     --hero-serif-grad: linear-gradient(90deg, #ffffff 0%, #a3aab8 100%);
     --main-shadow: 0 60px 120px rgba(0, 0, 0, 0.80);
     --wordmark-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 100%);
@@ -193,7 +193,7 @@ tailwind.config = {
     --glow-c2: #b87b14;
     --glow-c3: #2d7a3e;
     --glow-c4: #2c5d87;
-    --ambient-opacity: 0.24;
+    --ambient-opacity: 0.28;
     --hero-serif-grad: linear-gradient(90deg, #0f172a 0%, #475569 100%);
     --main-shadow: 0 40px 90px rgba(15, 23, 42, 0.16);
     --wordmark-grad: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0) 100%);
@@ -468,6 +468,10 @@ tailwind.config = {
     color: var(--btn-sky-fg) !important;
   }
 
+  /* Hide horizontal scrollbar on touch swipe rows */
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
   /* Pinned Horizontal Certificates Fallback (short screens / mobile) */
   #sertifikat.is-unpinned { height: auto !important; }
   #sertifikat.is-unpinned .cert-sticky {
@@ -605,7 +609,7 @@ tailwind.config = {
 </style>
 
 <!-- Bilingual Engine -->
-<script src="assets/js/i18n.js?v=20261209b"></script>
+<script src="assets/js/i18n.js?v=20261209c"></script>
 <!-- Unique Visitor Analytics -->
 <script src="assets/js/analytics.js" defer></script>
 </head>
@@ -695,23 +699,19 @@ tailwind.config = {
 
   <div class="relative max-w-7xl mx-auto pt-32 pb-20 px-5 sm:pt-36 sm:pb-24">
 
-    <!-- Status Badge (Original Multicolor Iridescent Border from glass.html) -->
+    <!-- Status Badge (Bright Original glass.html Iridescent Glow, Without Green Dot) -->
     <div class="flex justify-center" style="animation: fadeSlideIn 0.8s ease-out 0s both;">
-      <span class="relative inline-flex items-center gap-2 rounded-full text-[11px] sm:text-sm font-medium tracking-tight max-w-full text-center"
-            style="padding: 8px 18px; background: var(--pill-bg); color: var(--pill-fg);">
+      <span class="relative inline-flex items-center justify-center rounded-full text-[11px] sm:text-sm font-medium tracking-tight max-w-full text-center"
+            style="padding: 8px 22px; background: var(--pill-bg); color: var(--pill-fg);">
         <span class="absolute rounded-full pointer-events-none" aria-hidden="true"
-              style="left:-1.2px; top:-1.2px; width:calc(100% + 2.4px); height:calc(100% + 2.4px); z-index:-1;
-                     background:linear-gradient(90deg, var(--glow-c1), var(--glow-c4), var(--glow-c2), var(--glow-c3), var(--glow-c1));
+              style="left:-1.5px; top:-1.5px; width:calc(100% + 3px); height:calc(100% + 3px); z-index:-1;
+                     background:linear-gradient(90deg,#ff00ff,#00ffff,#ffff00,#ff00ff,#00ffff,#ffff00);
                      background-size:200%; animation: skyPulseBorder 8s linear infinite;"></span>
         <span class="absolute rounded-full pointer-events-none" aria-hidden="true"
-              style="left:-1px; top:-1px; width:calc(100% + 2px); height:calc(100% + 2px); z-index:-2;
-                     background:linear-gradient(90deg, var(--glow-c1), var(--glow-c4), var(--glow-c2), var(--glow-c3), var(--glow-c1));
+              style="left:-1.5px; top:-1.5px; width:calc(100% + 3px); height:calc(100% + 3px); z-index:-2;
+                     background:linear-gradient(90deg,#ff00ff,#00ffff,#ffff00,#ff00ff,#00ffff,#ffff00);
                      background-size:200%; animation: skyPulseBorder 8s linear infinite;
-                     filter: blur(18px); opacity: 0.42;"></span>
-        <span class="relative z-30 flex h-2 w-2 shrink-0">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-leaf opacity-70"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-leaf"></span>
-        </span>
+                     filter: blur(20px); opacity: 0.55;"></span>
         <span class="relative z-30 font-mono" data-i18n="heroBadge">Fresh Graduate · Terbuka untuk posisi Staf Akuntansi &amp; Keuangan</span>
       </span>
     </div>
@@ -759,7 +759,7 @@ tailwind.config = {
           <!-- Card 2: KASKU (portrait phone app) -->
           <div class="card-item col-span-2 sm:col-span-1 self-end transform -rotate-2 translate-y-5 sm:translate-y-7 transition-all duration-700 ease-out cursor-pointer hover:scale-105" data-card-index="1" title="KASKU - Manajemen Keuangan Offline">
             <div class="liquid-glass aspect-[3/4] rounded-2xl shadow-lg" style="background: var(--media-well);">
-              <img src="assets/dokumentasi/proyek-kasku/cover.png" alt="KASKU Aplikasi Manajemen Keuangan" class="w-full h-full object-cover object-top" loading="lazy" />
+              <img src="assets/dokumentasi/proyek-kasku/cover.webp" alt="KASKU Aplikasi Manajemen Keuangan" class="w-full h-full object-cover object-top" loading="lazy" />
             </div>
           </div>
           <!-- Card 3: POS Angkringan Jogja (exact 3:4 portrait field photo) -->
@@ -1108,17 +1108,18 @@ tailwind.config = {
 <section id="cara-kerja" class="py-24 border-t b-line overflow-hidden">
   <div class="mx-auto max-w-7xl px-5">
     <p class="font-mono text-xs uppercase tracking-[0.28em] text-pink mb-3 reveal text-center" data-i18n="workEyebrow">Pola kerja</p>
-    <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mb-4 reveal text-center t-heading">
+    <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mb-3 reveal text-center t-heading">
       <span data-i18n="workTitleA">Kebiasaan kerja</span>
       <span class="serif-accent t-soft" data-i18n="workTitleB">di lapangan</span>.
     </h2>
+    <p class="md:hidden text-xs font-mono t-soft text-center" data-i18n="workSwipeHint">Geser kartu ke samping →</p>
   </div>
 
-  <div class="max-w-7xl mx-auto px-5 mt-10 reveal">
-    <div id="work-rows" class="space-y-4 overflow-hidden">
-      <!-- Row 1 -> moves right -->
-      <div class="work-row flex gap-4 md:w-[115%] md:-ml-[7.5%] will-change-transform" data-dir="1">
-        <div class="feature liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
+  <div class="max-w-7xl mx-auto px-5 mt-8 md:mt-10 reveal">
+    <div id="work-rows" class="space-y-4 md:overflow-hidden">
+      <!-- Row 1 -> moves right on desktop, touch-swipe on mobile -->
+      <div class="work-row flex gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 md:pb-0 md:w-[115%] md:-ml-[7.5%] will-change-transform" data-dir="1">
+        <div class="feature snap-start liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
           <div class="opacity-0 group-hover/feature:opacity-100 transition duration-200 absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, var(--work-hover-grad), transparent);"></div>
           <div class="mb-3.5 relative z-10 px-7 t-sky"><i data-lucide="file-check-2" class="h-5 w-5"></i></div>
           <div class="text-base font-bold mb-1.5 relative z-10 px-7">
@@ -1128,7 +1129,7 @@ tailwind.config = {
           <p class="text-xs sm:text-sm t-soft relative z-10 px-7 leading-relaxed" data-i18n="w1Desc">Memeriksa kelengkapan nota dan dokumen sebelum dicatat ke jurnal.</p>
         </div>
 
-        <div class="feature liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
+        <div class="feature snap-start liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
           <div class="opacity-0 group-hover/feature:opacity-100 transition duration-200 absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, var(--work-hover-grad), transparent);"></div>
           <div class="mb-3.5 relative z-10 px-7 t-sky"><i data-lucide="git-compare" class="h-5 w-5"></i></div>
           <div class="text-base font-bold mb-1.5 relative z-10 px-7">
@@ -1138,7 +1139,7 @@ tailwind.config = {
           <p class="text-xs sm:text-sm t-soft relative z-10 px-7 leading-relaxed" data-i18n="w2Desc">Mencocokkan catatan buku dengan mutasi kas, bank, dan stok fisik.</p>
         </div>
 
-        <div class="feature liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
+        <div class="feature snap-start liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
           <div class="opacity-0 group-hover/feature:opacity-100 transition duration-200 absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, var(--work-hover-grad), transparent);"></div>
           <div class="mb-3.5 relative z-10 px-7 t-sky"><i data-lucide="landmark" class="h-5 w-5"></i></div>
           <div class="text-base font-bold mb-1.5 relative z-10 px-7">
@@ -1148,7 +1149,7 @@ tailwind.config = {
           <p class="text-xs sm:text-sm t-soft relative z-10 px-7 leading-relaxed" data-i18n="w3Desc">Menyusun laporan keuangan mengikuti ketentuan PSAK dan SAK EMKM.</p>
         </div>
 
-        <div class="feature liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
+        <div class="feature snap-start liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
           <div class="opacity-0 group-hover/feature:opacity-100 transition duration-200 absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, var(--work-hover-grad), transparent);"></div>
           <div class="mb-3.5 relative z-10 px-7 t-sky"><i data-lucide="folder-archive" class="h-5 w-5"></i></div>
           <div class="text-base font-bold mb-1.5 relative z-10 px-7">
@@ -1159,9 +1160,9 @@ tailwind.config = {
         </div>
       </div>
 
-      <!-- Row 2 -> moves left -->
-      <div class="work-row flex gap-4 md:w-[115%] md:-ml-[7.5%] will-change-transform" data-dir="-1">
-        <div class="feature liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
+      <!-- Row 2 -> moves left on desktop, touch-swipe on mobile -->
+      <div class="work-row flex gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 md:pb-0 md:w-[115%] md:-ml-[7.5%] will-change-transform" data-dir="-1">
+        <div class="feature snap-start liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
           <div class="opacity-0 group-hover/feature:opacity-100 transition duration-200 absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, var(--work-hover-grad), transparent);"></div>
           <div class="mb-3.5 relative z-10 px-7 t-sky"><i data-lucide="sheet" class="h-5 w-5"></i></div>
           <div class="text-base font-bold mb-1.5 relative z-10 px-7">
@@ -1171,7 +1172,7 @@ tailwind.config = {
           <p class="text-xs sm:text-sm t-soft relative z-10 px-7 leading-relaxed" data-i18n="w5Desc">Memakai rumus dan VBA untuk mengurangi risiko salah hitung manual.</p>
         </div>
 
-        <div class="feature liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
+        <div class="feature snap-start liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
           <div class="opacity-0 group-hover/feature:opacity-100 transition duration-200 absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, var(--work-hover-grad), transparent);"></div>
           <div class="mb-3.5 relative z-10 px-7 t-sky"><i data-lucide="workflow" class="h-5 w-5"></i></div>
           <div class="text-base font-bold mb-1.5 relative z-10 px-7">
@@ -1181,7 +1182,7 @@ tailwind.config = {
           <p class="text-xs sm:text-sm t-soft relative z-10 px-7 leading-relaxed" data-i18n="w6Desc">Menghubungkan proses kasir, persediaan, dan pencatatan pembukuan.</p>
         </div>
 
-        <div class="feature liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
+        <div class="feature snap-start liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
           <div class="opacity-0 group-hover/feature:opacity-100 transition duration-200 absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, var(--work-hover-grad), transparent);"></div>
           <div class="mb-3.5 relative z-10 px-7 t-sky"><i data-lucide="clock-3" class="h-5 w-5"></i></div>
           <div class="text-base font-bold mb-1.5 relative z-10 px-7">
@@ -1191,7 +1192,7 @@ tailwind.config = {
           <p class="text-xs sm:text-sm t-soft relative z-10 px-7 leading-relaxed" data-i18n="w7Desc">Menyelesaikan rekap harian dan laporan berkala sesuai jadwal.</p>
         </div>
 
-        <div class="feature liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
+        <div class="feature snap-start liquid-glass glass-panel-tint rounded-2xl flex flex-col py-8 relative group/feature shrink-0 w-[16.5rem] md:w-auto md:flex-1 md:min-w-0">
           <div class="opacity-0 group-hover/feature:opacity-100 transition duration-200 absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, var(--work-hover-grad), transparent);"></div>
           <div class="mb-3.5 relative z-10 px-7 t-sky"><i data-lucide="messages-square" class="h-5 w-5"></i></div>
           <div class="text-base font-bold mb-1.5 relative z-10 px-7">
@@ -1235,7 +1236,7 @@ tailwind.config = {
         <div class="relative flex h-full flex-col overflow-hidden rounded-xl border b-line bg-panel">
           <div class="relative h-52 w-full overflow-hidden flex items-center justify-center cursor-pointer group" style="background: var(--media-well);" onclick="openProjectModal('kasku')">
             <video src="assets/dokumentasi/proyek-kasku/preview.mp4"
-                   poster="assets/dokumentasi/proyek-kasku/cover.png"
+                   poster="assets/dokumentasi/proyek-kasku/cover.webp"
                    class="h-full w-auto max-w-full object-contain pointer-events-none select-none"
                    autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" preload="auto"></video>
             <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-mono bg-slate-950/75 text-sky-200 backdrop-blur-md border border-sky-300/25">
@@ -2234,6 +2235,15 @@ tailwind.config = {
     else running = false;
   }
   function onScroll() {
+    if (window.innerWidth < 768) {
+      rows.forEach((row, i) => {
+        state[i].current = 0;
+        state[i].target = 0;
+        row.style.transform = '';
+      });
+      running = false;
+      return;
+    }
     measure();
     if (!running) { running = true; requestAnimationFrame(frame); }
   }

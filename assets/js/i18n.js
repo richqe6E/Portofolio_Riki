@@ -75,6 +75,7 @@
       workEyebrow: 'Pola kerja',
       workTitleA: 'Kebiasaan kerja',
       workTitleB: 'di lapangan',
+      workSwipeHint: 'Geser kartu ke samping →',
       w1Title: 'Verifikasi bukti sumber',
       w1Desc: 'Memeriksa kelengkapan nota dan dokumen sebelum dicatat ke jurnal.',
       w2Title: 'Rekonsiliasi berkala',
@@ -270,6 +271,7 @@
       workEyebrow: 'Work habits',
       workTitleA: 'Day-to-day',
       workTitleB: 'work habits',
+      workSwipeHint: 'Swipe cards sideways →',
       w1Title: 'Verify source documents',
       w1Desc: 'Checking receipts and supporting vouchers before posting to journals.',
       w2Title: 'Regular reconciliation',
@@ -401,7 +403,7 @@
   window.PORTFOLIO_PROJECTS = {
     kasku: {
       video: 'assets/dokumentasi/proyek-kasku/preview.mp4',
-      poster: 'assets/dokumentasi/proyek-kasku/cover.png',
+      poster: 'assets/dokumentasi/proyek-kasku/cover.webp',
       id: {
         badge: '2026 · Proyek Mandiri · Offline Android',
         title: 'KASKU - Aplikasi Manajemen Keuangan Pribadi',
@@ -420,11 +422,11 @@
         { href: 'https://kasku-offline.vercel.app/', id: 'Halaman Unduh Aplikasi', en: 'App Download Page', primary: true }
       ],
       gallery: [
-        { src: 'assets/dokumentasi/proyek-kasku/cover.png', id: 'Beranda Kekayaan Bersih, Arus Kas & Kartu Aset', en: 'Net Worth Home, Cash Flow & Wallet Cards' },
-        { src: 'assets/dokumentasi/proyek-kasku/foto-1.png', id: 'Modul Kewajiban - Hutang, Piutang & Tanggal Jatuh Tempo', en: 'Obligations - Debts, Receivables & Due Dates' },
-        { src: 'assets/dokumentasi/proyek-kasku/foto-2.png', id: 'Analitik Kalender Jatuh Tempo & Tren Kekayaan Bersih', en: 'Due-Date Calendar & Net Worth Trend' },
-        { src: 'assets/dokumentasi/proyek-kasku/foto-3.png', id: 'Proporsi Kategori Pengeluaran & Alokasi Aset', en: 'Expense Breakdown & Asset Allocation' },
-        { src: 'assets/dokumentasi/proyek-kasku/foto-4.png', id: 'Kurs & Konverter 8 Mata Uang', en: '8-Currency Exchange Rate Converter' }
+        { src: 'assets/dokumentasi/proyek-kasku/cover.webp', id: 'Beranda Kekayaan Bersih, Arus Kas & Kartu Aset', en: 'Net Worth Home, Cash Flow & Wallet Cards' },
+        { src: 'assets/dokumentasi/proyek-kasku/foto-1.webp', id: 'Modul Kewajiban - Hutang, Piutang & Tanggal Jatuh Tempo', en: 'Obligations - Debts, Receivables & Due Dates' },
+        { src: 'assets/dokumentasi/proyek-kasku/foto-2.webp', id: 'Analitik Kalender Jatuh Tempo & Tren Kekayaan Bersih', en: 'Due-Date Calendar & Net Worth Trend' },
+        { src: 'assets/dokumentasi/proyek-kasku/foto-3.webp', id: 'Proporsi Kategori Pengeluaran & Alokasi Aset', en: 'Expense Breakdown & Asset Allocation' },
+        { src: 'assets/dokumentasi/proyek-kasku/foto-4.webp', id: 'Kurs & Konverter 8 Mata Uang', en: '8-Currency Exchange Rate Converter' }
       ]
     },
 
