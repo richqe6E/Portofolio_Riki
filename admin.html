@@ -1,36 +1,54 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Admin - Riki Rivaldi, A.Md.Ak.</title>
   <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#070c14" id="meta-theme-color" />
 
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Synced Theme Boot -->
+  <script>
+  (function () {
+    try {
+      var qTheme = new URLSearchParams(window.location.search).get('theme');
+      var saved = localStorage.getItem('portfolio_theme');
+      var theme = (qTheme === 'light' || qTheme === 'dark')
+        ? qTheme
+        : (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      var root = document.documentElement;
+      root.classList.remove('dark', 'light');
+      root.classList.add(theme);
+      root.setAttribute('data-theme', theme);
+      var mc = document.getElementById('meta-theme-color');
+      if (mc) mc.setAttribute('content', theme === 'light' ? '#edf4fb' : '#070c14');
+    } catch (e) {}
+  })();
+  </script>
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Geist:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind & Lucide -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            outfit: ['Outfit', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['Geist', 'sans-serif'],
           },
           colors: {
-            neo: {
-              bg:     '#F5F0E8',
-              black:  '#0D0D0D',
-              navy:   '#0F1E3A',
-              lime:   '#D4FF4F',
-              yellow: '#FFE566',
-              sky:    '#C8E8FF',
-              red:    '#FF5A5A',
-            }
+            skybrand: '#38bdf8',
+            skydeep: '#0284c7',
           }
         }
       }
@@ -38,56 +56,143 @@
   </script>
 
   <style>
+    :root,
+    html.dark {
+      color-scheme: dark;
+      --bg-ink: #0b0d12;
+      --bg-panel-tint: rgba(17, 20, 27, 0.48);
+      --bg-panel-strong: rgba(17, 20, 27, 0.86);
+      --text-heading: #f5f7fb;
+      --text-main: #e8ebf2;
+      --text-soft: #9aa3b5;
+      --text-muted: #768094;
+      --border-line: #232836;
+      --grid-line: #232836;
+      --sky-accent: #38bdf8;
+      --glass-bg: rgba(255, 255, 255, 0.025);
+      --glass-nav-bg: rgba(11, 13, 18, 0.66);
+      --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), 0 16px 38px -14px rgba(0, 0, 0, 0.62);
+      --glass-rim: linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.15) 26%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.15) 78%, rgba(255, 255, 255, 0.42) 100%);
+      --btn-sky-bg: linear-gradient(155deg, rgba(56, 189, 248, 0.42) 0%, rgba(2, 132, 199, 0.72) 100%);
+      --btn-sky-hover: linear-gradient(155deg, rgba(56, 189, 248, 0.62) 0%, rgba(14, 165, 233, 0.90) 100%);
+      --btn-sky-fg: #f0f9ff;
+      --btn-glass-bg: linear-gradient(160deg, rgba(125, 211, 252, 0.13) 0%, rgba(56, 189, 248, 0.04) 100%);
+      --btn-glass-hover: linear-gradient(160deg, rgba(125, 211, 252, 0.25) 0%, rgba(56, 189, 248, 0.11) 100%);
+      --btn-glass-fg: #e8f4fd;
+      --input-bg: rgba(11, 13, 18, 0.72);
+    }
+
+    html.light {
+      color-scheme: light;
+      --bg-ink: #eef2f7;
+      --bg-panel-tint: rgba(255, 255, 255, 0.70);
+      --bg-panel-strong: rgba(255, 255, 255, 0.90);
+      --text-heading: #0b1220;
+      --text-main: #111827;
+      --text-soft: #475569;
+      --text-muted: #64748b;
+      --border-line: rgba(15, 23, 42, 0.13);
+      --grid-line: rgba(15, 23, 42, 0.08);
+      --sky-accent: #0284c7;
+      --glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 246, 252, 0.60) 100%);
+      --glass-nav-bg: rgba(255, 255, 255, 0.80);
+      --glass-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 14px 32px -8px rgba(15, 23, 42, 0.12);
+      --glass-rim: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(15, 23, 42, 0.14) 26%, rgba(15, 23, 42, 0.08) 50%, rgba(15, 23, 42, 0.14) 76%, rgba(255, 255, 255, 0.96) 100%);
+      --btn-sky-bg: linear-gradient(155deg, rgba(14, 165, 233, 0.90) 0%, rgba(2, 132, 199, 0.98) 100%);
+      --btn-sky-hover: linear-gradient(155deg, rgba(2, 132, 199, 0.96) 0%, rgba(3, 105, 161, 1) 100%);
+      --btn-sky-fg: #ffffff;
+      --btn-glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(224, 242, 254, 0.56) 100%);
+      --btn-glass-hover: linear-gradient(160deg, rgba(224, 242, 254, 0.95) 0%, rgba(186, 230, 253, 0.74) 100%);
+      --btn-glass-fg: #0c2440;
+      --input-bg: rgba(255, 255, 255, 0.88);
+    }
+
     * { box-sizing: border-box; }
     body {
-      background: #F5F0E8;
-      color: #0D0D0D;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-ink);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
       min-height: 100vh;
+      overflow-x: clip;
     }
-    .neo-box {
-      border: 3px solid #0D0D0D;
-      box-shadow: 6px 6px 0px 0px #0D0D0D;
-      background: #fff;
+    .t-heading { color: var(--text-heading); }
+    .t-main { color: var(--text-main); }
+    .t-soft { color: var(--text-soft); }
+    .t-muted { color: var(--text-muted); }
+    .t-sky { color: var(--sky-accent); }
+    .b-line { border-color: var(--border-line); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .hero-grid {
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 80%);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 80%);
     }
-    .neo-box-navy {
-      border: 3px solid #0D0D0D;
-      box-shadow: 6px 6px 0px 0px #0D0D0D;
-      background: #0F1E3A;
-      color: #fff;
+
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
     }
-    .neo-box-lime {
-      border: 3px solid #0D0D0D;
-      box-shadow: 6px 6px 0px 0px #0D0D0D;
-      background: #D4FF4F;
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: var(--glass-rim);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
-    .neo-btn {
-      border: 2px solid #0D0D0D;
-      box-shadow: 3px 3px 0px 0px #0D0D0D;
-      transition: all 0.1s ease-in-out;
+    .glass-strong { background: var(--bg-panel-strong); }
+    .glass-tint { background: var(--bg-panel-tint); }
+
+    .liquid-btn-sky {
+      position: relative;
+      overflow: hidden;
+      background: var(--btn-sky-bg);
+      color: var(--btn-sky-fg);
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 1px rgba(224, 242, 254, 0.45), 0 8px 22px -6px rgba(14, 165, 233, 0.36);
+      transition: background 0.2s ease, transform 0.15s ease;
       cursor: pointer;
     }
-    .neo-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px 0px #0D0D0D;
+    .liquid-btn-sky:hover { background: var(--btn-sky-hover); transform: translateY(-1px); }
+    .liquid-btn-sky:active { transform: scale(0.98); }
+
+    .liquid-btn-glass {
+      position: relative;
+      overflow: hidden;
+      background: var(--btn-glass-bg);
+      color: var(--btn-glass-fg);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--glass-shadow);
+      transition: background 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
     }
-    .neo-input {
-      width: 100%;
-      border: 2.5px solid #0D0D0D;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      outline: none;
-      transition: all 0.15s ease;
-      background: #fff;
+    .liquid-btn-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.2px;
+      background: var(--glass-rim);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
-    .neo-input:focus {
-      box-shadow: 3px 3px 0px 0px #0D0D0D;
-      border-color: #0F1E3A;
-    }
-    .shake {
-      animation: shake-anim 0.35s ease;
-    }
+    .liquid-btn-glass:hover { background: var(--btn-glass-hover); transform: translateY(-1px); }
+
+    .shake { animation: shake-anim 0.35s ease; }
     @keyframes shake-anim {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-8px); }
@@ -95,74 +200,91 @@
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body class="flex flex-col min-h-screen relative">
+
+  <!-- Ambient Multicolor Backdrop (matching glass.html) -->
+  <div class="fixed inset-0 hero-grid pointer-events-none -z-10"></div>
+  <div class="fixed -top-40 left-1/2 -translate-x-1/2 w-[56rem] h-[26rem] rounded-full blur-[140px] opacity-20 pointer-events-none -z-10"
+       style="background: conic-gradient(from 90deg, #dd7bbb, #d79f1e, #5a922c, #4c7894, #dd7bbb);"></div>
 
   <!-- ======================= 1. LOCKSCREEN / LOGIN ======================= -->
   <section id="lockscreen" class="flex-1 flex items-center justify-center p-4">
-    <div class="w-full max-w-md neo-box rounded-2xl p-6 sm:p-8" id="login-card">
-      
-      <!-- Top Badge -->
-      <div class="flex items-center justify-between mb-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border-2 border-[#0D0D0D] bg-[#FFE566] text-xs font-outfit font-extrabold uppercase tracking-wide">
-          <span>🔒</span>
-          <span>Portal Admin Terkunci</span>
+    <div class="w-full max-w-md liquid-glass glass-strong rounded-3xl p-6 sm:p-8" id="login-card">
+
+      <!-- Top Row -->
+      <div class="flex items-center justify-between gap-2 mb-6">
+        <span class="liquid-glass inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono t-sky">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Portal Admin</span>
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" class="theme-toggle-btn w-8 h-8 rounded-full liquid-btn-glass inline-flex items-center justify-center" aria-label="Ganti tema">
+            <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark-icon text-skybrand"></i>
+            <i data-lucide="moon" class="w-3.5 h-3.5 hidden light-icon text-skydeep"></i>
+          </button>
+          <a href="index.html" class="text-xs font-medium t-soft hover:text-[var(--sky-accent)] transition-colors inline-flex items-center gap-1">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Portofolio</span>
+          </a>
         </div>
-        <a href="index.html" class="text-xs font-bold text-gray-500 hover:text-black hover:underline">
-          ← Kembali ke Web
-        </a>
       </div>
 
       <!-- Header -->
       <div class="mb-6">
-        <h1 class="text-2xl sm:text-3xl font-outfit font-black tracking-tight text-[#0F1E3A]">
+        <h1 class="text-2xl sm:text-3xl font-display font-bold tracking-tight t-heading">
           Autentikasi Admin
         </h1>
-        <p class="text-xs sm:text-sm text-gray-600 mt-1">
-          Hanya pemilik portofolio yang diizinkan mengakses data analitik pengunjung.
+        <p class="text-xs sm:text-sm t-soft mt-1.5 leading-relaxed">
+          Khusus pemilik portofolio untuk melihat ringkasan pengunjung unik.
         </p>
       </div>
 
       <!-- Error Banner -->
-      <div id="login-error" class="hidden mb-4 p-3 rounded-xl border-2 border-[#0D0D0D] bg-[#FF5A5A] text-white text-xs font-bold flex items-center gap-2">
-        <span>⚠️</span>
+      <div id="login-error" class="hidden mb-4 p-3 rounded-xl border border-red-400/35 bg-red-500/15 text-red-300 text-xs font-medium flex items-center gap-2">
+        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-red-400"></i>
         <span id="login-error-text">Username atau Kata Sandi Admin tidak sesuai.</span>
       </div>
 
       <!-- Form -->
       <form id="login-form" class="space-y-4">
         <div>
-          <label for="admin-user" class="block text-xs font-outfit font-black uppercase tracking-wider mb-1.5 text-[#0D0D0D]">
+          <label for="admin-user" class="block text-xs font-mono uppercase tracking-wider mb-1.5 t-soft">
             Username / ID Admin
           </label>
           <input type="text" id="admin-user" required autocomplete="username"
                  placeholder="Masukkan ID Admin"
-                 class="neo-input text-sm font-semibold" />
+                 class="w-full rounded-xl border b-line px-3.5 py-3 text-sm t-heading placeholder:text-[var(--text-muted)] outline-none focus:border-sky-400 transition-colors"
+                 style="background: var(--input-bg);" />
         </div>
 
         <div>
-          <label for="admin-pass" class="block text-xs font-outfit font-black uppercase tracking-wider mb-1.5 text-[#0D0D0D]">
+          <label for="admin-pass" class="block text-xs font-mono uppercase tracking-wider mb-1.5 t-soft">
             Kata Sandi Admin
           </label>
           <div class="relative">
             <input type="password" id="admin-pass" required autocomplete="current-password"
                    placeholder="Masukkan kata sandi"
-                   class="neo-input text-sm font-semibold pr-10" />
-            <button type="button" id="toggle-pass" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black text-sm" title="Lihat/Sembunyikan Sandi">
-              👁️
+                   class="w-full rounded-xl border b-line px-3.5 py-3 pr-10 text-sm t-heading placeholder:text-[var(--text-muted)] outline-none focus:border-sky-400 transition-colors"
+                   style="background: var(--input-bg);" />
+            <button type="button" id="toggle-pass"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 t-soft hover:text-[var(--sky-accent)] transition-colors cursor-pointer"
+                    aria-label="Lihat atau sembunyikan kata sandi">
+              <i data-lucide="eye" class="w-4 h-4" id="eye-open"></i>
+              <i data-lucide="eye-off" class="w-4 h-4 hidden" id="eye-closed"></i>
             </button>
           </div>
         </div>
 
         <button type="submit" id="btn-login"
-                class="w-full neo-btn py-3.5 px-4 rounded-xl font-outfit font-black text-sm text-[#0D0D0D] bg-[#D4FF4F] hover:bg-[#c6f83b] flex items-center justify-center gap-2 mt-2">
-          <span>Buka Portal Admin</span>
-          <span>→</span>
+                class="w-full liquid-btn-sky py-3 px-4 rounded-xl font-display font-semibold text-sm flex items-center justify-center gap-2 mt-2">
+          <span>Masuk Portal Admin</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </form>
 
-      <div class="mt-6 pt-4 border-t-2 border-gray-200 text-center">
-        <p class="text-[11px] text-gray-500 font-medium">
-          Keamanan terenkripsi SHA-256 · Sesi login terisolasi
+      <div class="mt-6 pt-4 border-t b-line text-center">
+        <p class="text-[11px] t-muted font-mono">
+          Hash SHA-256 · Sesi browser terisolasi
         </p>
       </div>
     </div>
@@ -170,146 +292,128 @@
 
   <!-- ======================= 2. DASHBOARD ADMIN ======================= -->
   <section id="dashboard" class="hidden flex-1 flex flex-col">
-    <!-- Navbar Dashboard -->
-    <header class="bg-white border-b-4 border-[#0D0D0D] sticky top-0 z-50">
-      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <!-- Floating Liquid Glass Navbar -->
+    <header class="sticky top-4 z-50 px-4 pt-4">
+      <div class="liquid-glass rounded-full max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3" style="background: var(--glass-nav-bg);">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-outfit font-black text-lg bg-[#D4FF4F] border-2 border-[#0D0D0D] shadow-[2px_2px_0px_#0D0D0D]">
-            R!
-          </div>
           <div>
-            <div class="font-outfit font-black text-base tracking-tight text-[#0D0D0D]">
-              RIKI RIVALDI <span class="text-[#0F1E3A] text-xs font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#C8E8FF] border border-[#0D0D0D] ml-1">Portal Admin</span>
+            <div class="font-display font-bold text-sm sm:text-base tracking-tight t-heading flex items-center gap-2">
+              <span>Riki Rivaldi</span>
+              <span class="text-[11px] font-mono t-sky px-2.5 py-0.5 rounded-full border b-line">Portal Admin</span>
             </div>
-            <div class="text-[11px] text-gray-500 font-semibold" id="clock-wita">
+            <div class="text-[11px] t-soft font-mono tabular" id="clock-wita">
               Memuat waktu WITA...
             </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
+          <button type="button" class="theme-toggle-btn w-9 h-9 rounded-full liquid-btn-glass inline-flex items-center justify-center" aria-label="Ganti tema">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark-icon text-skybrand"></i>
+            <i data-lucide="moon" class="w-4 h-4 hidden light-icon text-skydeep"></i>
+          </button>
           <a href="index.html" target="_blank"
-             class="neo-btn px-3 py-1.5 rounded-lg bg-white text-xs font-outfit font-extrabold flex items-center gap-1.5"
-             title="Lihat Website Portofolio">
-            <span>🌐 Web Live</span>
+             class="liquid-btn-glass px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-3.5 h-3.5 t-sky"></i>
+            <span>Web Live</span>
           </a>
-          <button id="btn-logout"
-                  class="neo-btn px-3.5 py-1.5 rounded-lg bg-[#FF5A5A] text-white text-xs font-outfit font-extrabold flex items-center gap-1">
+          <button id="btn-logout" type="button"
+                  class="px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 bg-red-500/85 hover:bg-red-500 text-white transition-colors cursor-pointer">
             <span>Keluar</span>
-            <span>✕</span>
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           </button>
         </div>
       </div>
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-6xl mx-auto w-full p-4 sm:p-6 lg:p-8 flex-1">
-      
-      <!-- Welcome Header -->
-      <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1">
+
+      <!-- Header -->
+      <div class="mb-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-outfit font-black text-[#0F1E3A]">
-            Ringkasan Pengunjung
+          <p class="font-mono text-xs uppercase tracking-[0.24em] t-sky mb-1">Analitik Pengunjung</p>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold t-heading">
+            Ringkasan Kunjungan Unik
           </h2>
-          <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
-            Data analitik unik sejati tanpa laporan pengunjung fiktif.
-          </p>
         </div>
-        
-        <button id="btn-refresh"
-                class="neo-btn self-start sm:self-auto px-4 py-2 rounded-xl bg-[#FFE566] text-[#0D0D0D] font-outfit font-black text-xs sm:text-sm flex items-center gap-2">
-          <span id="refresh-icon">🔄</span>
+
+        <button id="btn-refresh" type="button"
+                class="liquid-btn-sky self-start sm:self-auto px-4 py-2.5 rounded-full font-medium text-xs sm:text-sm inline-flex items-center gap-2">
+          <i data-lucide="refresh-cw" class="w-4 h-4" id="refresh-icon"></i>
           <span>Segarkan Data</span>
         </button>
       </div>
 
       <!-- METRIC CARDS -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-        
-        <!-- CARD 1: PENGUNJUNG HARI INI -->
-        <div class="neo-box rounded-2xl p-6 relative overflow-hidden bg-gradient-to-br from-[#fff] to-[#F5F0E8]">
-          <div class="flex items-center justify-between mb-4">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4FF4F] border-2 border-[#0D0D0D] font-outfit font-black text-[11px] uppercase tracking-wider">
-              <span>📅</span>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+        <!-- CARD 1: HARI INI -->
+        <div class="liquid-glass glass-tint rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-5">
+            <span class="liquid-glass inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] t-sky">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
               <span>Hari Ini (WITA)</span>
             </span>
-            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse border border-[#0D0D0D]" title="Live Active"></span>
+            <span class="inline-flex h-2.5 w-2.5 rounded-full bg-sky-400 animate-pulse" title="Aktif"></span>
           </div>
 
-          <div class="mb-2">
-            <div class="text-xs font-outfit font-extrabold uppercase text-gray-500 tracking-wider">
-              Jumlah Pengunjung Unik Hari Ini
-            </div>
-            <div class="text-5xl sm:text-6xl font-outfit font-black text-[#0F1E3A] tracking-tight mt-1" id="stat-today">
-              --
-            </div>
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider t-soft">Pengunjung Unik Hari Ini</p>
+            <div class="text-5xl sm:text-6xl font-display font-bold t-heading tracking-tight mt-1 tabular" id="stat-today">--</div>
           </div>
 
-          <div class="pt-4 mt-4 border-t-2 border-dashed border-gray-300 flex items-center justify-between text-xs text-gray-600 font-semibold">
-            <span>🛡️ Filter: Anti-Refresh (F5)</span>
-            <span class="text-emerald-700 font-bold">1 Perangkat / Hari</span>
+          <div class="pt-4 mt-6 border-t b-line flex items-center justify-between text-xs t-soft">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 t-sky"></i> Filter Anti-Refresh (F5)</span>
+            <span class="font-mono t-sky">1 Perangkat / Hari</span>
           </div>
         </div>
 
-        <!-- CARD 2: TOTAL PENGUNJUNG KESELURUHAN -->
-        <div class="neo-box-navy rounded-2xl p-6 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-4">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D0D0D] text-[#D4FF4F] border-2 border-[#D4FF4F] font-outfit font-black text-[11px] uppercase tracking-wider">
-              <span>👥</span>
+        <!-- CARD 2: TOTAL -->
+        <div class="liquid-glass glass-strong rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-5">
+            <span class="liquid-glass inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] t-sky">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i>
               <span>Akumulasi Total</span>
             </span>
-            <span class="text-xs text-slate-300 font-semibold">All-time</span>
+            <span class="text-xs font-mono t-muted">All-time</span>
           </div>
 
-          <div class="mb-2">
-            <div class="text-xs font-outfit font-extrabold uppercase text-slate-300 tracking-wider">
-              Total Pengunjung Unik
-            </div>
-            <div class="text-5xl sm:text-6xl font-outfit font-black text-[#D4FF4F] tracking-tight mt-1" id="stat-total">
-              --
-            </div>
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider t-soft">Total Pengunjung Unik</p>
+            <div class="text-5xl sm:text-6xl font-display font-bold t-sky tracking-tight mt-1 tabular" id="stat-total">--</div>
           </div>
 
-          <div class="pt-4 mt-4 border-t-2 border-dashed border-slate-700 flex items-center justify-between text-xs text-slate-300 font-semibold">
-            <span>🌐 Verifikasi: Perangkat Unik</span>
-            <span class="text-[#FFE566] font-bold">Seumur Hidup</span>
+          <div class="pt-4 mt-6 border-t b-line flex items-center justify-between text-xs t-soft">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="globe" class="w-3.5 h-3.5 t-sky"></i> Verifikasi Perangkat Unik</span>
+            <span class="font-mono t-heading">Seumur Hidup</span>
           </div>
         </div>
-
       </div>
 
-      <!-- CRITERIA & ANTI-FIKTIF EXPLANATION -->
-      <div class="neo-box rounded-2xl p-6 mb-8">
-        <h3 class="font-outfit font-black text-lg text-[#0F1E3A] flex items-center gap-2 mb-3">
-          <span>🛡️</span>
-          <span>Mekanisme Pengecekan Unik (Anti-Laporan Fiktif)</span>
+      <!-- MECHANISM INFO -->
+      <div class="liquid-glass glass-tint rounded-3xl p-6 sm:p-7">
+        <h3 class="font-display font-semibold text-lg t-heading flex items-center gap-2 mb-4">
+          <i data-lucide="shield" class="w-5 h-5 t-sky"></i>
+          <span>Mekanisme Penyaringan Pengunjung Unik</span>
         </h3>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div class="p-3.5 rounded-xl border-2 border-[#0D0D0D] bg-[#F5F0E8]">
-            <div class="font-outfit font-black text-sm text-[#0D0D0D] mb-1">
-              1. Pencegahan Refresh (Anti-F5)
-            </div>
-            <p class="text-gray-700 leading-relaxed">
-              Jika pengunjung membuka atau me-refresh halaman portofolio 100 kali dalam sehari, sistem hanya menghitungnya <strong>1 kali</strong> untuk hari tersebut.
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl border b-line" style="background: var(--btn-glass-bg);">
+            <div class="font-display font-semibold t-heading mb-1">1. Anti-Refresh (F5)</div>
+            <p class="t-soft leading-relaxed">
+              Refresh berulang dari perangkat yang sama tetap dihitung <strong>1 kali</strong> dalam hari tersebut.
             </p>
           </div>
-
-          <div class="p-3.5 rounded-xl border-2 border-[#0D0D0D] bg-[#F5F0E8]">
-            <div class="font-outfit font-black text-sm text-[#0D0D0D] mb-1">
-              2. Human Presence Gate (Anti-Bot)
-            </div>
-            <p class="text-gray-700 leading-relaxed">
-              Kunjungan hanya dicatat jika pengunjung bertahan di website lebih dari 2.5 detik dan bukan robot/web crawler otomatis (bukan headless browser).
+          <div class="p-4 rounded-2xl border b-line" style="background: var(--btn-glass-bg);">
+            <div class="font-display font-semibold t-heading mb-1">2. Filter Bot &amp; Waktu Baca</div>
+            <p class="t-soft leading-relaxed">
+              Kunjungan hanya dicatat bila pengunjung bertahan lebih dari 2,5 detik dan bukan crawler otomatis.
             </p>
           </div>
-
-          <div class="p-3.5 rounded-xl border-2 border-[#0D0D0D] bg-[#F5F0E8]">
-            <div class="font-outfit font-black text-sm text-[#0D0D0D] mb-1">
-              3. Waktu Reset Acuan Samarinda
-            </div>
-            <p class="text-gray-700 leading-relaxed">
-              Perhitungan harian mengacu pada zona waktu Samarinda / WITA (UTC+8). Hitungan hari ini akan di-reset otomatis setiap pergantian tengah malam.
+          <div class="p-4 rounded-2xl border b-line" style="background: var(--btn-glass-bg);">
+            <div class="font-display font-semibold t-heading mb-1">3. Reset Waktu Samarinda</div>
+            <p class="t-soft leading-relaxed">
+              Hitungan harian mengacu pada zona WITA (UTC+8) dan di-reset otomatis setiap tengah malam.
             </p>
           </div>
         </div>
@@ -320,12 +424,36 @@
 
   <!-- ======================= JAVASCRIPT ======================= -->
   <script>
-    (function() {
+    (function () {
       'use strict';
 
-      // Hash terenkripsi SHA-256 untuk credentials:
-      // Username : 236212031
-      // Password : rivaldi230400
+      // Theme toggle synced with main portfolio
+      const root = document.documentElement;
+      const metaColor = document.getElementById('meta-theme-color');
+      const themeBtns = document.querySelectorAll('.theme-toggle-btn');
+
+      function syncThemeIcons(theme) {
+        themeBtns.forEach((btn) => {
+          const d = btn.querySelector('.dark-icon');
+          const l = btn.querySelector('.light-icon');
+          if (d) d.classList.toggle('hidden', theme !== 'dark');
+          if (l) l.classList.toggle('hidden', theme !== 'light');
+        });
+      }
+      function setTheme(theme) {
+        root.classList.remove('dark', 'light');
+        root.classList.add(theme);
+        root.setAttribute('data-theme', theme);
+        if (metaColor) metaColor.setAttribute('content', theme === 'light' ? '#edf4fb' : '#070c14');
+        syncThemeIcons(theme);
+        try { localStorage.setItem('portfolio_theme', theme); } catch (e) {}
+      }
+      syncThemeIcons(root.classList.contains('light') ? 'light' : 'dark');
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setTheme(root.classList.contains('dark') ? 'light' : 'dark'));
+      });
+
+      // Hash SHA-256 credentials (preserved from existing admin portal)
       const AUTH_HASH = "84b977a5a7e84efa249c0c5e514a7e14697d8bd8d97316dbf0874738e5338218";
       const AUTH_SALT = "riki_admin_salt_2026";
       const SESSION_KEY = "rr_admin_auth_token";
@@ -338,28 +466,26 @@
       const adminUserInput = document.getElementById('admin-user');
       const adminPassInput = document.getElementById('admin-pass');
       const togglePassBtn = document.getElementById('toggle-pass');
+      const eyeOpen = document.getElementById('eye-open');
+      const eyeClosed = document.getElementById('eye-closed');
       const btnLogout = document.getElementById('btn-logout');
       const btnRefresh = document.getElementById('btn-refresh');
       const statTodayEl = document.getElementById('stat-today');
       const statTotalEl = document.getElementById('stat-total');
       const clockEl = document.getElementById('clock-wita');
+      let clockTimer = null;
 
-      // ── SHA-256 HASHER ──────────────────────────────
       async function sha256(text) {
         const msgBuffer = new TextEncoder().encode(text);
         const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
         const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
       }
 
-      // ── AUTH CHECK ON LOAD ──────────────────────────
       function checkAuth() {
         const token = sessionStorage.getItem(SESSION_KEY);
-        if (token && token.startsWith('riki_logged_in_')) {
-          showDashboard();
-        } else {
-          showLockscreen();
-        }
+        if (token && token.startsWith('riki_logged_in_')) showDashboard();
+        else showLockscreen();
       }
 
       function showDashboard() {
@@ -375,49 +501,42 @@
         adminUserInput.value = '';
         adminPassInput.value = '';
         loginError.classList.add('hidden');
+        if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
       }
 
-      // ── LOGIN HANDLER ──────────────────────────────
-      loginForm.addEventListener('submit', async function(e) {
+      loginForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         loginError.classList.add('hidden');
-
         const u = adminUserInput.value.trim();
         const p = adminPassInput.value.trim();
-
         if (!u || !p) return;
 
-        // Hash: user:pass:salt
         const computed = await sha256(`${u}:${p}:${AUTH_SALT}`);
-
         if (computed === AUTH_HASH) {
-          // Success!
           sessionStorage.setItem(SESSION_KEY, 'riki_logged_in_' + Date.now());
           showDashboard();
         } else {
-          // Failed
           loginError.classList.remove('hidden');
           loginCard.classList.remove('shake');
-          void loginCard.offsetWidth; // trigger reflow
+          void loginCard.offsetWidth;
           loginCard.classList.add('shake');
         }
       });
 
-      // ── TOGGLE SHOW / HIDE PASSWORD ─────────────────
-      togglePassBtn.addEventListener('click', function() {
+      togglePassBtn.addEventListener('click', function () {
         const isPass = adminPassInput.type === 'password';
         adminPassInput.type = isPass ? 'text' : 'password';
-        togglePassBtn.textContent = isPass ? '🙈' : '👁️';
+        if (eyeOpen) eyeOpen.classList.toggle('hidden', isPass);
+        if (eyeClosed) eyeClosed.classList.toggle('hidden', !isPass);
       });
 
-      // ── LOGOUT HANDLER ──────────────────────────────
-      btnLogout.addEventListener('click', function() {
+      btnLogout.addEventListener('click', function () {
         sessionStorage.removeItem(SESSION_KEY);
         showLockscreen();
       });
 
-      // ── LIVE CLOCK (WITA / SAMARINDA) ───────────────
       function startClock() {
+        if (clockTimer) clearInterval(clockTimer);
         function update() {
           const now = new Date();
           const str = new Intl.DateTimeFormat('id-ID', {
@@ -430,79 +549,56 @@
             minute: '2-digit',
             second: '2-digit'
           }).format(now);
-          if (clockEl) clockEl.textContent = `${str} WITA (Samarinda)`;
+          if (clockEl) clockEl.textContent = `${str} WITA`;
         }
         update();
-        setInterval(update, 1000);
+        clockTimer = setInterval(update, 1000);
       }
 
-      // ── FETCH LIVE ANALYTICS DATA ───────────────────
       async function loadAnalyticsData() {
         statTodayEl.textContent = '...';
         statTotalEl.textContent = '...';
-
         const now = new Date();
         const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Makassar' })
           .format(now)
-          .replace(/-/g, '_'); // e.g. "2026_11_12"
+          .replace(/-/g, '_');
 
-        // 1. Fetch Total All-time
         let total = 0;
         try {
           const res = await fetch('https://countapi.mileshilliard.com/api/v1/get/riki_porto_unique_total', { mode: 'cors' });
-          if (res.ok) {
-            const data = await res.json();
-            total = data.value || 0;
-          } else {
-            throw new Error('Fallback to secondary');
-          }
+          if (res.ok) { const d = await res.json(); total = d.value || 0; }
+          else throw new Error('fallback');
         } catch (_) {
           try {
             const res2 = await fetch('https://abacus.jasoncameron.dev/get/riki_porto/unique_total', { mode: 'cors' });
-            if (res2.ok) {
-              const data2 = await res2.json();
-              total = data2.value || 0;
-            }
-          } catch (e) {
-            console.warn('Total fetch error', e);
-          }
+            if (res2.ok) { const d2 = await res2.json(); total = d2.value || 0; }
+          } catch (e) {}
         }
 
-        // 2. Fetch Hari Ini (Daily)
         let today = 0;
         try {
           const resDay = await fetch(`https://countapi.mileshilliard.com/api/v1/get/riki_porto_day_${dateKey}`, { mode: 'cors' });
-          if (resDay.ok) {
-            const dataDay = await resDay.json();
-            today = dataDay.value || 0;
-          } else {
-            throw new Error('Fallback to secondary');
-          }
+          if (resDay.ok) { const dd = await resDay.json(); today = dd.value || 0; }
+          else throw new Error('fallback');
         } catch (_) {
           try {
             const resDay2 = await fetch(`https://abacus.jasoncameron.dev/get/riki_porto/day_${dateKey}`, { mode: 'cors' });
-            if (resDay2.ok) {
-              const dataDay2 = await resDay2.json();
-              today = dataDay2.value || 0;
-            }
-          } catch (e) {
-            console.warn('Daily fetch error', e);
-          }
+            if (resDay2.ok) { const dd2 = await resDay2.json(); today = dd2.value || 0; }
+          } catch (e) {}
         }
 
         statTodayEl.textContent = today.toLocaleString('id-ID');
         statTotalEl.textContent = total.toLocaleString('id-ID');
       }
 
-      // ── REFRESH BUTTON ──────────────────────────────
-      btnRefresh.addEventListener('click', async function() {
+      btnRefresh.addEventListener('click', async function () {
         const icon = document.getElementById('refresh-icon');
-        icon.classList.add('inline-block', 'animate-spin');
+        if (icon) icon.classList.add('animate-spin');
         await loadAnalyticsData();
-        setTimeout(() => icon.classList.remove('animate-spin'), 600);
+        setTimeout(() => { if (icon) icon.classList.remove('animate-spin'); }, 600);
       });
 
-      // Init check
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
       checkAuth();
     })();
   </script>

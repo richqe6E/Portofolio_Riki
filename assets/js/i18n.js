@@ -1,711 +1,663 @@
 /**
- * i18n.js - Internationalization Engine & Translations (ID & EN)
- * Portofolio Neubrutalist - Riki Rivaldi, A.Md.Ak.
+ * Bilingual i18n Engine (ID / EN) & Project Data Store
+ * Portfolio Riki Rivaldi, A.Md.Ak. - Liquid Glass Edition
  */
+(function () {
+  const STORAGE_KEY = 'portfolio_lang';
 
-const I18N_DATA = {
-  id: {
-    // Meta & Document
-    pageTitle: "Riki Rivaldi, A.Md.Ak. - Staf Akuntansi & Rekonsiliasi Keuangan",
-    pageDesc: "Portofolio Riki Rivaldi, A.Md.Ak. - Lulusan D3 Akuntansi POLNES tersertifikasi BNSP Teknisi Akuntansi Madya. Berfokus pada siklus akuntansi (GL, AP, AR), rekonsiliasi bank, kontrol persediaan, dan laporan keuangan sesuai SAK.",
+  const TRANSLATIONS = {
+    id: {
+      pageTitle: 'Riki Rivaldi, A.Md.Ak. - Portofolio Akuntansi & Keuangan',
+      pageDesc: 'Portofolio Riki Rivaldi, A.Md.Ak. - Lulusan D3 Akuntansi POLNES (IPK 3.59), tersertifikasi BNSP Teknisi Akuntansi Madya.',
 
-    // Navbar & Mobile Menu
-    navAbout: "Tentang",
-    navExperience: "Pengalaman",
-    navSkills: "Keahlian",
-    navProjects: "Studi Kasus",
-    navCertificates: "Sertifikat",
-    navContact: "Kontak",
-    navCta: "Hubungi Saya →",
-    mobileCta: "Hubungi Saya",
-    navRebuild: "Animasi Build",
-    mobileRebuild: "Animasi Build",
+      navAbout: 'Tentang',
+      navSkills: 'Keahlian',
+      navProjects: 'Studi Kasus',
+      navExperience: 'Pengalaman',
+      navCertificates: 'Sertifikat',
+      navContact: 'Kontak',
+      navCta: 'Hubungi saya',
+      mobileCta: 'Hubungi saya',
 
-    // Hero Section
-    heroBadge: "Terbuka untuk Peluang Karier",
-    heroGreeting: "Halo, Saya",
-    heroRole: "Staf Akuntansi & Rekonsiliasi Keuangan",
-    heroBio: "Lulusan D3 Akuntansi <strong style=\"color:#0F1E3A;\">Politeknik Negeri Samarinda (A.Md.Ak.)</strong>. Terbiasa menangani pencatatan transaksi harian, rekonsiliasi data keuangan, kontrol persediaan, hingga penyusunan laporan keuangan sesuai SAK.",
-    heroContactBtn: "Hubungi Saya",
-    heroJobstreetBtn: "Jobstreet Profile",
-    heroStatGpaLabel: "IPK D3 Akuntansi",
-    heroStatBnspLabel: "Teknisi Akuntansi Madya",
-    heroStatProjectsLabel: "Samarinda · 2026",
-    heroLocation: "📍 Samarinda, Kalimantan Timur",
+      heroBadge: 'Fresh Graduate · Terbuka untuk posisi Staf Akuntansi & Keuangan',
+      heroTitleTop: 'Riki Rivaldi,',
+      heroTitleAccent: 'Akuntansi & Keuangan.',
+      heroTagLeft: 'akuntansi',
+      heroTagRight: 'rekonsiliasi',
+      heroSubcopy: 'Fresh graduate D3 Akuntansi (A.Md.Ak.) POLNES - IPK 3.59, tersertifikasi BNSP Teknisi Akuntansi Madya.',
+      heroCtaProjects: 'Lihat studi kasus',
+      heroCtaContact: 'Hubungi saya',
 
-    // Focus Banner
-    bannerTitle1: "Siklus Akuntansi",
-    bannerDegreeDesc: "Buku Besar · Utang & Piutang (GL / AP / AR)",
-    bannerTitle2: "Rekonsiliasi & Kontrol",
-    bannerPolnesDesc: "Verifikasi Transaksi & Kartu Persediaan",
-    bannerTitle3: "Pelaporan Keuangan",
-    bannerStatusDesc: "Standar PSAK & SAK EMKM",
+      aboutEyebrow: 'Tentang saya',
+      aboutTitleA: 'Profil singkat &',
+      aboutTitleB: 'fokus kerja',
+      aboutDesc: 'Saya Riki Rivaldi, A.Md.Ak., fresh graduate D3 Akuntansi di Samarinda, Kalimantan Timur. Saya menangani pencatatan transaksi, verifikasi dokumen bukti, rekonsiliasi saldo, hingga penyusunan laporan keuangan sesuai PSAK dan SAK EMKM.',
+      aboutCta: 'Lihat keahlian',
 
-    // Pinned Section: Tentang Saya
-    aboutSectionMark: "★ Tentang Saya",
-    aboutHeading: "Kerja <span class=\"neo-highlight\">Akuntansi</span> yang Rapi & Akurat",
-    aboutP1: "Saya Riki Rivaldi, lulusan D3 Akuntansi Politeknik Negeri Samarinda. Saya menyukai pekerjaan yang teratur - mulai dari memeriksa bukti transaksi, mencocokkan saldo, sampai menyusun laporan keuangan yang siap dipakai manajemen.",
-    pinNav1: "Cara Kerja & Fokus Utama",
-    pinNav2: "Ruang Lingkup Pekerjaan",
-    pinNav3: "Peran Excel & Data di Balik Layar",
-    aboutCareerGoalTitle: "🎯 Posisi yang Dicari",
-    aboutCareerGoalDesc: "Staf Akuntansi, Staf Keuangan, atau Administrasi & Rekonsiliasi Keuangan.",
-    pinCard1Tag: "01 · Cara Kerja",
-    pinCard1Title: "Tertib dari Bukti Transaksi hingga Laporan",
-    pinCard1Desc: "Bagi saya, laporan keuangan yang baik dimulai dari kerapian pencatatan harian. Setiap angka harus bisa ditelusuri balik ke bukti fisiknya agar minim selisih saat pemeriksaan.",
-    pinCard1B1: "Memeriksa kelengkapan dokumen sumber sebelum masuk ke jurnal harian.",
-    pinCard1B2: "Mencocokkan catatan buku dengan rekening koran dan stok fisik secara berkala.",
-    pinCard1B3: "Menyusun laporan keuangan sesuai kaidah PSAK dan SAK EMKM.",
-    pinCard2Tag: "02 · Ruang Lingkup",
-    pinCard2Title: "Pekerjaan Akuntansi yang Siap Saya Tangani",
-    pinCard2Desc: "Area operasional keuangan yang sudah saya pelajari di bangku kuliah, uji kompetensi, dan praktik langsung:",
-    aboutTagAccountingStaff: "Jurnal & Buku Besar (GL)",
-    aboutTag2: "Utang & Piutang (AP / AR)",
-    aboutTag3: "Rekonsiliasi Bank & Kas",
-    aboutTag4: "Kartu Persediaan & Stock Opname",
-    aboutTag5: "Laporan Laba Rugi & Neraca",
-    aboutTag6: "Administrasi Perpajakan Dasar",
-    pinCard3Tag: "03 · Di Balik Layar",
-    pinCard3Title: "Excel & Pengolahan Data sebagai Alat Bantu",
-    pinCard3Desc: "Keahlian utama saya tetap di akuntansi. Kemampuan Excel lanjutan (Pivot Table, formula, Macro VBA) dan basis data saya gunakan di balik layar untuk mengurangi pekerjaan manual yang berulang, sehingga rekap bulanan lebih cepat dan risiko salah ketik berkurang.",
-    pinCard3Chip1: "Validasi Data",
+      stat1Desc: 'IPK fresh graduate D3 Akuntansi (A.Md.Ak.) Politeknik Negeri Samarinda dengan dasar jurnal, buku besar, dan laporan keuangan.',
+      stat1Label: 'Pendidikan',
+      stat1Meta: 'POLNES Samarinda · 2026',
 
-    // Horizontal Scrolling Experience Section (3 Focused Cards)
-    expSectionMark: "💼 Pengalaman",
-    expHeading: "Pengalaman Magang, Praktik & <span class=\"neo-highlight\">Pendidikan</span>",
-    expScrollHint: "Scroll ke bawah atau geser ke samping →",
-    hCard1Badge: "Magang Perbankan",
-    hCard1Period: "Juni - Juli 2025",
-    hCard1Role: "Staf Magang - Financing Recovery & Operasional Syariah",
-    hCard1Org: "PT BPD Kaltim Kaltara (Bankaltimtara) · Samarinda",
-    hCard1RespLabel: "Yang Dikerjakan",
-    hCard1B1: "Memeriksa dan mencocokkan bukti transaksi fisik harian dengan laporan sistem bank cabang agar pencatatan jurnal sesuai prosedur.",
-    hCard1B2: "Membuat rekap data keuangan lintas periode dengan Excel dan Macro VBA, mempercepat proses dari <strong style=\"color:#D4FF4F;\">2 jam menjadi 10 menit (92%)</strong>.",
-    hCard1CompLabel: "Kompetensi Diperoleh",
-    expInternTagRecon: "Rekonsiliasi Bank",
-    expInternTagSyariah: "Operasional Syariah",
-    expInternViewCert: "Lihat Sertifikat Magang →",
-    expInternDownloadPdf: "Unduh PDF",
+      stat2Desc: 'Efisiensi waktu rekap laporan bulanan saat magang di Bankaltimtara - dari 2 jam menjadi 10 menit melalui Excel lanjutan dan Macro VBA.',
+      stat2Label: 'Pengalaman Magang',
+      stat2Meta: 'PT BPD Kaltim Kaltara · 2025',
 
-    hCard2Badge: "Praktik & Pengabdian",
-    hCard2Period: "2025 - 2026",
-    hCard2Role: "Perancangan Pencatatan & Pembukuan Unit Usaha",
-    hCard2Org: "UMKM, Toko Agen & Yayasan Mitra · Samarinda & Kukar",
-    hCard2B1: "Membantu mitra usaha dan yayasan merapikan pembukuan dari catatan manual ke pencatatan teratur yang mudah dicek setiap bulan.",
-    hCard2B2: "Menyusun format validasi transaksi, kontrol mutasi stok (FIFO & Average), buku kas, hingga laporan laba rugi sederhana.",
-    hCard2Tag1: "Pembukuan UMKM",
-    hCard2Tag2: "Kontrol Stok",
-    hCard2Tag3: "Pendampingan",
-    hCard2ViewProj: "Lihat Studi Kasus →",
+      stat3Desc: 'Dinyatakan kompeten pada Skema Teknisi Akuntansi Madya oleh LSP Politeknik Negeri Samarinda beserta 1 Hak Cipta terdaftar di DJKI.',
+      stat3Label: 'Sertifikasi',
+      stat3Meta: 'LSP POLNES · Oktober 2026',
 
-    hCard5Badge: "Pendidikan & Sertifikasi",
-    hCard5Period: "2023 - 2026",
-    hCard5Role: "D3 Akuntansi (A.Md.Ak.) & Uji Kompetensi BNSP",
-    hCard5Org: "Politeknik Negeri Samarinda (POLNES) · LSP POLNES",
-    hCard5SubLabel: "Capaian Akademik",
-    hCard5B1: "Lulus dengan <strong>IPK 3.59 / 4.00</strong> (Sangat Memuaskan). Tugas Akhir membahas SIA pencatatan transaksi, kartu persediaan, dan laporan keuangan berbasis Excel VBA.",
-    hCard5B2: "Tersertifikasi <strong>BNSP Skema Teknisi Akuntansi Madya</strong> (Okt 2026) serta TOEFL Prediction skor 410 (Agu 2026).",
-    eduTagGpa: "IPK 3.59",
-    eduTagLsp: "BNSP Teknisi Madya",
-    hCard5ViewBnsp: "Lihat Sertifikat BNSP →",
+      skillShowcaseTitle: 'Alur Kerja Akuntansi',
+      skillShowcaseBadge: 'Hard Skill & Alat',
+      mockRow1: 'Bukti Transaksi vs Jurnal',
+      mockRow2: 'Kartu Stok FIFO & Average',
+      mockRow3: 'Neraca & Laba Rugi',
+      skillSub1Title: 'Akuntansi & Pelaporan',
+      skillSub1Desc: 'Jurnal harian, buku besar (GL), utang-piutang (AP/AR), rekonsiliasi bank, dan laporan SAK EMKM / PSAK.',
+      skillSub2Title: 'Perangkat Kerja',
+      skillSub2Desc: 'Microsoft Excel lanjutan, Macro VBA, Google Sheets, MS Word/PowerPoint, serta basis data dasar untuk rekap.',
+      skillShowcaseLink: 'Lihat penerapannya di studi kasus',
 
-    expDocsHeading: "📸 Bukti Dokumentasi Magang & Akademik",
-    expInternGalleryTitle: "🏦 Dokumentasi Magang Bankaltimtara",
-    eduGalleryTitle: "🎓 Dokumentasi Pendidikan D3 Akuntansi POLNES",
+      skillsEyebrow: 'Keahlian',
+      skillsTitleA: 'Hard skill &',
+      skillsTitleB: 'soft skill',
+      pillar1Title: 'Siklus Akuntansi & Pelaporan Keuangan',
+      pillar1Desc: 'Pencatatan jurnal, posting buku besar (GL), neraca saldo, hingga penyusunan laporan laba rugi dan neraca sesuai PSAK & SAK EMKM.',
+      pillar2Title: 'Rekonsiliasi, AP/AR & Persediaan',
+      pillar2Desc: 'Verifikasi bukti fisik terhadap laporan sistem, kontrol utang-piutang (AP/AR), kartu persediaan metode FIFO & Average, serta perpajakan dasar.',
+      pillar3Title: 'Pengolahan Data Excel & Otomatisasi Rekap',
+      pillar3Desc: 'Microsoft Excel (PivotTable, VLOOKUP/XLOOKUP, SUMIFS), Macro VBA, dan Google Sheets untuk membantu rekap rutin lebih cepat dan minim salah ketik.',
+      pillar4Title: 'Soft Skill & Sikap Kerja',
+      pillar4Desc: 'Teliti terhadap detail angka, kerja terstruktur, patuh prosedur internal, manajemen waktu sesuai jadwal tutup buku, dan terbiasa bekerja sama dalam tim.',
+      skillExtra1: 'UPA Bahasa POLNES · Agu 2026',
+      skillExtra2: 'No. Pencatatan 001542654 · Okt 2026',
+      skillsCta: 'Lihat riwayat pengalaman',
 
-    // Skills Section
-    skillsSectionMark: "📒 Keahlian",
-    skillsHeading: "Keahlian & <span class=\"neo-highlight\">Alat Kerja</span>",
-    skillsSubheading: "Ringkasan kemampuan akuntansi utama beserta perangkat pengolahan data yang biasa saya gunakan.",
-    skillCat1Title: "Akuntansi & Keuangan",
-    skillCat1Badge: "Utama",
-    skillAcc1: "Siklus Akuntansi (GL, AP, AR)",
-    skillAcc2: "Laporan Keuangan (PSAK & SAK EMKM)",
-    skillAcc3: "Rekonsiliasi Bank & Verifikasi",
-    skillAcc4: "Kontrol Persediaan & Stock Opname",
-    skillAcc5: "Perpajakan Dasar & Administrasi Kas",
-    skillCat2Title: "Alat Pengolahan Data",
-    skillCat2Badge: "Alat Kerja",
-    skillExcel1: "Microsoft Excel (Pivot, Lookup, Validasi)",
-    skillExcel2: "Excel Macro VBA & UserForm",
-    skillExcel3: "Sistem Informasi Akuntansi (SIA)",
-    skillExcel4: "Basis Data (SQL / PostgreSQL)",
-    skillExcel5: "Google Sheets & Apps Script",
-    skillCat3Title: "Pola Kerja",
-    skillCat3Badge: "Sikap Kerja",
-    skillCat3Desc: "Kebiasaan kerja yang saya jaga saat menangani dokumen dan laporan keuangan:",
-    softSkill1: "Teliti & Rapi",
-    softSkill2: "Analisis Data Keuangan",
-    softSkill3: "Kerja Terstruktur",
-    softSkill4: "Kepatuhan Prosedur",
-    softSkill5: "Tepat Tenggat",
-    softSkill6: "Kerja Tim",
-    skillCat4Title: "Teknis Tambahan",
-    skillCat4Badge: "Di Balik Layar",
-    skillCat4Desc: "Dipakai seperlunya untuk membantu rekap data dan membuat alat bantu kerja internal:",
-    skillSup1: "Google Apps Script",
-    skillSup2: "SQLite & Supabase",
-    skillSup3: "Otomatisasi Rekap",
-    skillSup4: "HTML & JavaScript",
-    skillSup5: "Draw.io",
-    skillSup6: "MS Word & PowerPoint",
+      workEyebrow: 'Pola kerja',
+      workTitleA: 'Kebiasaan kerja',
+      workTitleB: 'di lapangan',
+      w1Title: 'Verifikasi bukti sumber',
+      w1Desc: 'Memeriksa kelengkapan nota dan dokumen sebelum dicatat ke jurnal.',
+      w2Title: 'Rekonsiliasi berkala',
+      w2Desc: 'Mencocokkan catatan buku dengan mutasi kas, bank, dan stok fisik.',
+      w3Title: 'Mengacu standar',
+      w3Desc: 'Menyusun laporan keuangan mengikuti ketentuan PSAK dan SAK EMKM.',
+      w4Title: 'Arsip mudah ditelusuri',
+      w4Desc: 'Menata berkas fisik dan digital secara rapi untuk kebutuhan audit.',
+      w5Title: 'Rekap Excel rapi',
+      w5Desc: 'Memakai rumus dan VBA untuk mengurangi risiko salah hitung manual.',
+      w6Title: 'Paham alur operasional',
+      w6Desc: 'Menghubungkan proses kasir, persediaan, dan pencatatan pembukuan.',
+      w7Title: 'Tepat tenggat',
+      w7Desc: 'Menyelesaikan rekap harian dan laporan berkala sesuai jadwal.',
+      w8Title: 'Komunikasi jelas',
+      w8Desc: 'Koordinasi terbuka dengan tim operasional, cabang, maupun pimpinan.',
 
-    // Projects Section (Case Studies)
-    projectsSectionMark: "📁 Studi Kasus",
-    projectsHeading: "Studi Kasus & <span class=\"neo-highlight\">Implementasi</span>",
-    projectsSubheading: "Beberapa penerapan pencatatan akuntansi, kontrol stok, dan rekap data yang pernah saya kerjakan.",
-    docGalleryLabel: "📸 Dokumentasi",
-    screenshotPending: "Screenshot Menyusul",
+      projectsEyebrow: 'Studi kasus',
+      projectsTitleA: 'Proyek &',
+      projectsTitleB: 'implementasi',
+      filterAll: 'Semua (8)',
+      filterFinance: 'Akuntansi & Keuangan',
+      filterPos: 'POS & Persediaan',
+      filterAdmin: 'Administrasi & Web',
 
-    // Project HKI
-    projHkiBadge: "HAKI · DJKI",
-    projHkiYear: "2026 · Hak Cipta Kemenkum RI",
-    projHkiTitle: "Aplikasi Pencatatan 'PO-lne-S Mikro Loa Lepu'",
-    projHkiDesc: "Aplikasi pencatatan transaksi usaha mikro yang dirancang bersama tim pengabdian POLNES untuk membantu pelaku usaha di Desa Loa Lepu, Kutai Kartanegara, dan tercatat resmi di DJKI Kemenkum RI.",
-    projHkiTag1: "Pencatatan Usaha",
-    projHkiTag2: "Usaha Mikro",
-    projHkiTag3: "Kutai Kartanegara",
-    projHkiViewCert: "Lihat Sertifikat HKI →",
-    projHkiDownloadPdf: "Unduh PDF",
-    projHkiCoverTitle: "Hak Cipta Terdaftar",
-    projHkiCoverSub: "No. Pencatatan 001542654",
+      pKaskuTitle: 'KASKU - Aplikasi Keuangan Pribadi',
+      pKaskuShort: 'Analisa arus kas, hutang-piutang jatuh tempo, dan pertumbuhan aset pribadi secara offline di Android.',
+      pAngkringanTitle: 'POS & Laba Rugi - Angkringan Jogja',
+      pAngkringanShort: 'Kasir offline dengan manajemen menu, supplier, utang-piutang, absensi, buku kas, dan laporan laba rugi.',
+      pHkiTitle: 'PO-lne-S Mikro Loa Lepu',
+      pHkiShort: 'Aplikasi pencatatan usaha mikro bersama tim pengabdian POLNES di Kutai Kartanegara, terdaftar resmi di DJKI Kemenkum RI.',
+      pVbaTitle: 'Pembukuan & Stok Excel VBA - Sosis Azizah',
+      pVbaShort: 'Sistem buku besar, kartu persediaan FIFO, dan laporan keuangan SAK EMKM di Microsoft Excel VBA.',
+      pTkTitle: 'Website & Administrasi TK Abadi Pertiwi',
+      pTkShort: 'Website sekolah, PPDB online 4 tahap, portal siswa Dapodik, dan panel TU dengan ekspor Excel serta backup JSON.',
+      pPosRitelTitle: 'Kasir Ritel & Laporan Keuangan',
+      pPosRitelShort: 'Transaksi kasir harian yang terhubung ke buku kas, catatan utang-piutang (AR/AP), dan laporan laba rugi.',
+      pYayasanTitle: 'Basis Data Yayasan At-Tarbiyyah',
+      pYayasanShort: 'Penyimpanan data pendaftaran dan rekap administrasi terpusat berbasis PostgreSQL (Supabase).',
+      pLogistikTitle: 'Pencatatan Arus Barang & Kas',
+      pLogistikShort: 'Pemantauan mutasi barang masuk-keluar dan arus kas operasional dengan metode persediaan rata-rata (Average).',
 
-    // Project 1 - SIA VBA
-    proj1Badge: "Tugas Akhir",
-    proj1Title: "Pembukuan & Kontrol Stok Excel VBA",
-    proj1Subtitle: "Toko Agen Sosis Azizah",
-    proj1Desc: "Mengganti pencatatan manual menjadi buku besar, kartu stok FIFO, dan laporan keuangan bulanan sesuai SAK EMKM di Microsoft Excel agar selisih barang lebih cepat terdeteksi saat stock opname.",
-    proj1Role: "Perancang Sistem Pencatatan & Laporan Keuangan",
+      btnDownloadApp: 'Unduh Aplikasi',
+      btnVisitWeb: 'Kunjungi Website',
+      btnViewHki: 'Sertifikat HKI',
+      btnDetail: 'Detail & Galeri',
+      btnDetailShort: 'Detail',
+      modalGalleryLabel: 'Dokumentasi (klik untuk perbesar)',
 
-    // Project 2 - Kasir & Akuntansi
-    proj2Badge: "Kasir & Akuntansi",
-    proj2Title: "Kasir Ritel & Laporan Keuangan Otomatis",
-    proj2Subtitle: "Pencatatan Kas, Utang/Piutang & Stok",
-    proj2Desc: "Menyatukan pencatatan kasir harian dengan buku kas, catatan utang-piutang (AR/AP), dan kartu persediaan sehingga laporan laba rugi bisa langsung dilihat setiap tutup shift.",
-    proj2Role: "Perancang Alur & Logika Akuntansi",
+      expEyebrow: 'Pengalaman',
+      expTitleA: 'Pengalaman &',
+      expTitleB: 'pendidikan',
+      expBarTitle: 'Rekam jejak',
+      expBarPdf: 'Sertifikat Magang (PDF)',
+      exp1Role: 'Staf Magang - Financing Recovery & Operasional Syariah',
+      exp1Org: 'PT BPD Kaltim Kaltara (Bankaltimtara) · Jun - Jul 2025',
+      exp1B1: 'Verifikasi dan rekonsiliasi harian bukti transaksi fisik terhadap laporan sistem perbankan cabang.',
+      exp1B2: 'Otomatisasi rekapitulasi data bulanan dengan Excel lanjutan & Macro VBA - memangkas waktu dari 2 jam menjadi 10 menit.',
+      exp1B3: 'Pengarsipan dan pengecekan kelengkapan dokumen pembiayaan pada Divisi Usaha Syariah.',
+      btnViewCert: 'Lihat Sertifikat',
 
-    // Project 3 - Yayasan PKM
-    proj3Badge: "PKM-PM POLNES",
-    proj3Title: "Administrasi & Basis Data Yayasan",
-    proj3Subtitle: "Yayasan At-Tarbiyyah Wijaya Kusuma",
-    proj3Desc: "Menyusun penyimpanan data pendaftaran dan rekap administrasi terpusat berbasis PostgreSQL (Supabase) agar arsip dan laporan operasional yayasan lebih tertata.",
-    proj3Role: "Pengelola Basis Data - Program PKM-PM POLNES",
-    proj3LiveDemo: "Kunjungi Website →",
+      exp2Role: 'Perancang Sistem Pencatatan & Pembukuan',
+      exp2Org: 'Tugas Akhir, Pengabdian POLNES & Mandiri · 2025 - 2026',
+      exp2B1: 'Merancang sistem pembukuan Excel VBA, kartu stok FIFO, dan laporan SAK EMKM untuk usaha dagang.',
+      exp2B2: 'Menyusun pencatatan kasir, HPP, buku kas, utang-piutang, serta laporan laba rugi untuk usaha mikro dan kuliner.',
+      exp2B3: 'Mengembangkan aplikasi keuangan pribadi offline (KASKU) dan sistem administrasi berbasis data untuk yayasan & sekolah.',
 
-    // Project 4 - Mutasi Barang & Kas
-    proj4Badge: "Kontrol Persediaan",
-    proj4Year: "2026 · Mutasi Barang & Kas",
-    proj4Title: "Pencatatan Arus Barang & Kas Usaha",
-    proj4Subtitle: "Penilaian Persediaan Metode Rata-Rata",
-    proj4Desc: "Alat pencatatan keluar-masuk barang dan arus kas operasional untuk memudahkan pemantauan nilai stok menggunakan metode rata-rata (Average Method).",
-    proj4TagOffline: "Mutasi Barang",
-    proj4TagAverage: "Metode Rata-Rata",
-    proj4TagCashFlow: "Arus Kas",
-    proj4Role: "Perancang Alur Persediaan & Arus Kas",
+      exp3Role: 'D3 Akuntansi (A.Md.Ak.)',
+      exp3Org: 'Politeknik Negeri Samarinda · Lulus 2026',
+      exp3B1: 'Fresh graduate D3 Akuntansi (A.Md.Ak.) Politeknik Negeri Samarinda dengan IPK 3.59.',
+      exp3B2: 'Lulus Uji Kompetensi BNSP Skema Teknisi Akuntansi Madya di LSP POLNES (Oktober 2026).',
+      exp3B3: 'TOEFL Prediction skor 410 (UPA Bahasa POLNES) dan peserta Sekolah Pasar Modal BEI.',
+      btnViewBnsp: 'Lihat SK BNSP',
 
-    // Certificates Section
-    certSectionMark: "🏆 Sertifikat",
-    certHeading: "Penghargaan & <span class=\"neo-highlight\">Sertifikasi</span>",
-    certSubheading: "Klik gambar untuk memperbesar",
-    certTagDegree: "Ijazah",
-    certTitleDegree: "Ahli Madya Akuntansi (A.Md.Ak.)",
-    certDescDegree: "Politeknik Negeri Samarinda · 17 Okt 2026",
-    certTagCompetent: "Kompeten BNSP",
-    certTitleLsp: "Uji Kompetensi - Teknisi Akuntansi Madya",
-    certDescLsp: "LSP Politeknik Negeri Samarinda · 12 Okt 2026",
-    certTagHki: "HAKI",
-    certTitleHki: "Surat Pencatatan Ciptaan - Program Komputer",
-    certDescHki: "DJKI Kementerian Hukum RI · 14 Okt 2026",
-    certTagIntern: "Magang",
-    certTitleIntern: "Sertifikat Magang / PKL - Usaha Syariah",
-    certDescIntern: "PT BPD Kaltim Kaltara · 7 Agu 2025",
-    certTagToefl: "Skor 410",
-    certTitleToefl: "TOEFL Prediction Test",
-    certDescToefl: "UPA Bahasa POLNES · 8 Agu 2026",
-    certTagMarket: "Pasar Modal",
-    certTitleMarket: "Sekolah Pasar Modal",
-    certDescMarket: "Bursa Efek Indonesia (IDX) · 2023",
-    certTagSeminar: "Seminar",
-    certTitleSeminar: "Peserta Seminar - Accounting Days 2023",
-    certDescSeminar: "HMJ Akuntansi POLNES · 2023",
+      expCtaText: 'Memerlukan CV lengkap atau berkas pendukung untuk proses rekrutmen?',
+      expCtaContact: 'Hubungi saya',
 
-    // Contact Section
-    contactSectionMark: "✉️ Kontak",
-    contactHeading: "Mari <span style=\"background:#D4FF4F; color:#0D0D0D; padding:0 8px; border-radius:8px; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D; display:inline-block; transform:rotate(-1deg);\">Terhubung</span>",
-    contactSubheading: "Apakah Anda seorang HRD, tim keuangan, atau kolaborator? Kirimkan pesan Anda.",
-    contactFormTitle: "Kirim Pesan",
-    contactLabelName: "Nama Lengkap",
-    contactPlaceholderName: "Nama Anda",
-    contactLabelEmail: "Email",
-    contactPlaceholderEmail: "email@perusahaan.com",
-    contactLabelSubject: "Subjek",
-    contactPlaceholderSubject: "Peluang Kerja Staf Akuntansi / Wawancara / Pertanyaan",
-    contactLabelMessage: "Pesan",
-    contactPlaceholderMessage: "Tuliskan pesan Anda di sini...",
-    contactSubmitBtn: "Kirim via Email →",
-    contactSuccessMsg: "✓ Berhasil! Anda diarahkan ke aplikasi email.",
-    contactInfoTitle: "Informasi Kontak",
-    contactJobstreetView: "Lihat Profil Lengkap",
-    contactOpenTitle: "🟢 Terbuka untuk Peluang",
-    contactOpenDesc: "Sedang mencari peluang karier sebagai <strong style=\"color:#D4FF4F;\">Staf Akuntansi (Accounting Staff)</strong>, Staf Keuangan, atau Accounting Operations & Reconciliation.",
+      certEyebrow: 'Sertifikasi & Kredensial',
+      certTitleA: 'Dokumen',
+      certTitleB: 'resmi',
+      certHint: 'Klik kartu untuk memperbesar dokumen.',
+      c1Tag: 'Ijazah',
+      c1Title: 'Ahli Madya Akuntansi (A.Md.Ak.)',
+      c1Meta: 'Politeknik Negeri Samarinda · 17 Okt 2026',
+      c2Tag: 'Kompeten · BNSP',
+      c2Title: 'Teknisi Akuntansi Madya',
+      c2Meta: 'LSP Politeknik Negeri Samarinda · 12 Okt 2026',
+      c3Tag: 'Hak Cipta · DJKI',
+      c3Title: 'Surat Pencatatan Ciptaan - Program Komputer',
+      c3Meta: 'Kementerian Hukum RI · 14 Okt 2026',
+      c4Tag: 'Magang Perbankan',
+      c4Title: 'Sertifikat PKL - Divisi Usaha Syariah',
+      c4Meta: 'PT BPD Kaltim Kaltara · 7 Agu 2025',
+      c5Tag: 'Skor 410',
+      c5Title: 'TOEFL Prediction Test',
+      c5Meta: 'UPA Bahasa POLNES · 8 Agu 2026',
+      c6Tag: 'Pasar Modal',
+      c6Title: 'Sekolah Pasar Modal',
+      c6Meta: 'Bursa Efek Indonesia (IDX) · 2023',
+      c7Tag: 'Seminar',
+      c7Title: 'Accounting Days 2023',
+      c7Meta: 'HMJ Akuntansi POLNES · 2023',
 
-    // Footer
-    footerCopyright: "© 2026 Riki Rivaldi, A.Md.Ak. · D3 Akuntansi POLNES · Samarinda, Kalimantan Timur",
+      contactEyebrow: 'Kontak',
+      contactTitleA: 'Mari',
+      contactTitleB: 'terhubung',
+      contactSub: 'Terbuka untuk peluang kerja di bidang Staf Akuntansi, Staf Keuangan, atau Administrasi & Rekonsiliasi.',
+      contactEmailNote: 'Email utama',
+      contactLocNote: 'Indonesia (WITA)',
+      formName: 'Nama',
+      formNamePh: 'Nama Anda',
+      formEmail: 'Email',
+      formEmailPh: 'nama@perusahaan.com',
+      formSubject: 'Subjek',
+      formSubjectPh: 'Peluang Kerja / Pertanyaan',
+      formMessage: 'Pesan',
+      formMessagePh: 'Tuliskan pesan Anda...',
+      formSubmit: 'Kirim via Email',
+      formNote: 'Membuka aplikasi email dengan isi pesan terisi otomatis.',
 
-    // UI Helpers
-    photoUnit: "foto",
-    addPrefix: "Tambahkan:",
-    coverProjectPrefix: "Sampul:"
-  },
+      footerBio: 'Riki Rivaldi, A.Md.Ak. - Fresh graduate D3 Akuntansi Politeknik Negeri Samarinda. Fokus pada pembukuan, rekonsiliasi, dan pelaporan keuangan.',
+      footerNavTitle: 'Navigasi',
+      footerContactTitle: 'Tautan',
+      footerCopy: '© 2026 Riki Rivaldi, A.Md.Ak. · Samarinda, Kalimantan Timur',
+    },
 
-  en: {
-    // Meta & Document
-    pageTitle: "Riki Rivaldi, A.Md.Ak. - Accounting & Financial Reconciliation",
-    pageDesc: "Portfolio of Riki Rivaldi, A.Md.Ak. - D3 Accounting Graduate from POLNES certified by BNSP as Associate Accounting Technician. Focused on accounting cycles (GL, AP, AR), bank reconciliation, inventory control, and SAK financial reporting.",
+    en: {
+      pageTitle: 'Riki Rivaldi, A.Md.Ak. - Accounting & Finance Portfolio',
+      pageDesc: 'Portfolio of Riki Rivaldi, A.Md.Ak. - D3 Accounting graduate from POLNES (GPA 3.59), BNSP certified Intermediate Accounting Technician.',
 
-    // Navbar & Mobile Menu
-    navAbout: "About",
-    navExperience: "Experience",
-    navSkills: "Skills",
-    navProjects: "Case Studies",
-    navCertificates: "Certificates",
-    navContact: "Contact",
-    navCta: "Contact Me →",
-    mobileCta: "Contact Me",
-    navRebuild: "Build Animation",
-    mobileRebuild: "Build Animation",
+      navAbout: 'About',
+      navSkills: 'Skills',
+      navProjects: 'Case Studies',
+      navExperience: 'Experience',
+      navCertificates: 'Certificates',
+      navContact: 'Contact',
+      navCta: 'Contact me',
+      mobileCta: 'Contact me',
 
-    // Hero Section
-    heroBadge: "Open to Career Opportunities",
-    heroGreeting: "Hello, I am",
-    heroRole: "Accounting & Financial Reconciliation",
-    heroBio: "Diploma III Accounting graduate from <strong style=\"color:#0F1E3A;\">State Polytechnic of Samarinda (A.Md.Ak.)</strong>. Experienced in daily bookkeeping, financial reconciliation, inventory control, and SAK-compliant financial statements.",
-    heroContactBtn: "Get in Touch",
-    heroJobstreetBtn: "Jobstreet Profile",
-    heroStatGpaLabel: "D3 Accounting GPA",
-    heroStatBnspLabel: "Associate Accounting Tech.",
-    heroStatProjectsLabel: "Samarinda · 2026",
-    heroLocation: "📍 Samarinda, East Kalimantan",
+      heroBadge: 'Fresh Graduate · Open for Accounting & Finance Staff roles',
+      heroTitleTop: 'Riki Rivaldi,',
+      heroTitleAccent: 'Accounting & Finance.',
+      heroTagLeft: 'accounting',
+      heroTagRight: 'reconciliation',
+      heroSubcopy: 'Fresh graduate in D3 Accounting (A.Md.Ak.) from POLNES - GPA 3.59, BNSP certified Intermediate Accounting Technician.',
+      heroCtaProjects: 'View case studies',
+      heroCtaContact: 'Contact me',
 
-    // Focus Banner
-    bannerTitle1: "Accounting Cycle",
-    bannerDegreeDesc: "General Ledger · Accounts Payable & Receivable",
-    bannerTitle2: "Reconciliation & Control",
-    bannerPolnesDesc: "Voucher Verification & Inventory Cards",
-    bannerTitle3: "Financial Reporting",
-    bannerStatusDesc: "PSAK & SAK EMKM Standards",
+      aboutEyebrow: 'About me',
+      aboutTitleA: 'Profile &',
+      aboutTitleB: 'core focus',
+      aboutDesc: 'I am Riki Rivaldi, A.Md.Ak., a D3 Accounting fresh graduate in Samarinda, East Kalimantan. I handle transaction recording, source document verification, balance reconciliation, and financial reporting under PSAK and SAK EMKM.',
+      aboutCta: 'View skills',
 
-    // Pinned Section: About Me
-    aboutSectionMark: "★ About Me",
-    aboutHeading: "Neat & Accurate <span class=\"neo-highlight\">Accounting</span> Work",
-    aboutP1: "I am Riki Rivaldi, a D3 Accounting graduate from State Polytechnic of Samarinda. I enjoy structured work - from checking source vouchers and matching balances to preparing clear financial statements management can rely on.",
-    pinNav1: "How I Work & Core Focus",
-    pinNav2: "Accounting Scope",
-    pinNav3: "Excel & Data Behind the Scenes",
-    aboutCareerGoalTitle: "🎯 Target Roles",
-    aboutCareerGoalDesc: "Accounting Staff, Finance Staff, or Financial Administration & Reconciliation.",
-    pinCard1Tag: "01 · Work Approach",
-    pinCard1Title: "Disciplined from Source Vouchers to Statements",
-    pinCard1Desc: "Reliable financial statements start with clean daily recording. Every figure should trace back clearly to physical proof to prevent discrepancies during reviews.",
-    pinCard1B1: "Checking source document completeness before posting daily journal entries.",
-    pinCard1B2: "Matching ledger records against bank statements and physical stock periodically.",
-    pinCard1B3: "Preparing financial statements in line with PSAK and SAK EMKM.",
-    pinCard2Tag: "02 · Work Scope",
-    pinCard2Title: "Accounting Tasks I Am Ready to Handle",
-    pinCard2Desc: "Day-to-day financial operations covered through my coursework, competency assessment, and field practice:",
-    aboutTagAccountingStaff: "Journals & General Ledger (GL)",
-    aboutTag2: "Payables & Receivables (AP / AR)",
-    aboutTag3: "Bank & Cash Reconciliation",
-    aboutTag4: "Inventory Cards & Stock Opname",
-    aboutTag5: "Income Statement & Balance Sheet",
-    aboutTag6: "Basic Tax Administration",
-    pinCard3Tag: "03 · Behind the Scenes",
-    pinCard3Title: "Excel & Data Processing as Supporting Tools",
-    pinCard3Desc: "My main focus remains accounting. I use advanced Excel (Pivot Tables, formulas, Macro VBA) and databases behind the scenes to cut repetitive manual recap work, making monthly reporting faster with fewer entry errors.",
-    pinCard3Chip1: "Data Validation",
+      stat1Desc: 'GPA as a D3 Accounting (A.Md.Ak.) fresh graduate from Politeknik Negeri Samarinda covering journals, general ledger, and financial reporting.',
+      stat1Label: 'Education',
+      stat1Meta: 'POLNES Samarinda · 2026',
 
-    // Horizontal Scrolling Experience Section (3 Focused Cards)
-    expSectionMark: "💼 Experience",
-    expHeading: "Internship, Field Practice & <span class=\"neo-highlight\">Education</span>",
-    expScrollHint: "Scroll down or swipe sideways →",
-    hCard1Badge: "Banking Internship",
-    hCard1Period: "June - July 2025",
-    hCard1Role: "Intern Staff - Financing Recovery & Sharia Operations",
-    hCard1Org: "PT BPD Kaltim Kaltara (Bankaltimtara) · Samarinda",
-    hCard1RespLabel: "What I Did",
-    hCard1B1: "Checked and matched daily physical transaction vouchers against branch banking system reports to keep journal records accurate.",
-    hCard1B2: "Built an automated cross-period Excel & Macro VBA recap template, cutting report prep from <strong style=\"color:#D4FF4F;\">2 hours to 10 minutes (92%)</strong>.",
-    hCard1CompLabel: "Skills Gained",
-    expInternTagRecon: "Bank Reconciliation",
-    expInternTagSyariah: "Sharia Operations",
-    expInternViewCert: "View Internship Certificate →",
-    expInternDownloadPdf: "Download PDF",
+      stat2Desc: 'Monthly reporting time saved during my Bankaltimtara internship - cut from 2 hours to 10 minutes via advanced Excel and Macro VBA.',
+      stat2Label: 'Internship',
+      stat2Meta: 'PT BPD Kaltim Kaltara · 2025',
 
-    hCard2Badge: "Field Practice & Service",
-    hCard2Period: "2025 - 2026",
-    hCard2Role: "Bookkeeping & AIS Design for Local Entities",
-    hCard2Org: "MSMEs, Wholesale Store & Foundation · Samarinda & Kukar",
-    hCard2B1: "Helped partner businesses and a foundation move from paper logs to orderly monthly bookkeeping that is easy to review.",
-    hCard2B2: "Set up transaction validation formats, stock mutation tracking (FIFO & Average), cash books, and straightforward income statements.",
-    hCard2Tag1: "MSME Bookkeeping",
-    hCard2Tag2: "Stock Control",
-    hCard2Tag3: "User Onboarding",
-    hCard2ViewProj: "View Case Studies →",
+      stat3Desc: 'Certified Competent as Intermediate Accounting Technician by LSP Politeknik Negeri Samarinda, plus 1 registered Copyright at DJKI.',
+      stat3Label: 'Certification',
+      stat3Meta: 'LSP POLNES · October 2026',
 
-    hCard5Badge: "Education & Certification",
-    hCard5Period: "2023 - 2026",
-    hCard5Role: "D3 Accounting (A.Md.Ak.) & BNSP Assessment",
-    hCard5Org: "State Polytechnic of Samarinda (POLNES) · LSP POLNES",
-    hCard5SubLabel: "Academic Milestones",
-    hCard5B1: "Graduated with <strong>GPA 3.59 / 4.00</strong> (High Distinction). Final project focused on an Excel VBA system for transaction recording, stock cards, and financial statements.",
-    hCard5B2: "Certified <strong>BNSP Associate Accounting Technician</strong> (Oct 2026) and TOEFL Prediction score 410 (Aug 2026).",
-    eduTagGpa: "GPA 3.59",
-    eduTagLsp: "BNSP Associate Tech.",
-    hCard5ViewBnsp: "View BNSP Certificate →",
+      skillShowcaseTitle: 'Accounting Workflow',
+      skillShowcaseBadge: 'Hard Skills & Tools',
+      mockRow1: 'Source Receipts vs Journal',
+      mockRow2: 'FIFO & Average Inventory Card',
+      mockRow3: 'Balance Sheet & Income Statement',
+      skillSub1Title: 'Accounting & Reporting',
+      skillSub1Desc: 'Daily journals, general ledger (GL), payables & receivables (AP/AR), bank reconciliation, and SAK EMKM / PSAK statements.',
+      skillSub2Title: 'Working Tools',
+      skillSub2Desc: 'Advanced Microsoft Excel, Macro VBA, Google Sheets, MS Word/PowerPoint, plus basic databases for structured recaps.',
+      skillShowcaseLink: 'See applications in case studies',
 
-    expDocsHeading: "📸 Internship & Academic Documentation",
-    expInternGalleryTitle: "🏦 Bankaltimtara Internship Documentation",
-    eduGalleryTitle: "🎓 POLNES D3 Accounting Documentation",
+      skillsEyebrow: 'Skills',
+      skillsTitleA: 'Hard skills &',
+      skillsTitleB: 'soft skills',
+      pillar1Title: 'Accounting Cycle & Financial Reporting',
+      pillar1Desc: 'Journal entries, general ledger posting (GL), trial balance, and preparing income statements and balance sheets under PSAK & SAK EMKM.',
+      pillar2Title: 'Reconciliation, AP/AR & Inventory',
+      pillar2Desc: 'Matching physical documents against system reports, AP/AR tracking, FIFO & Average stock cards, and basic tax administration.',
+      pillar3Title: 'Excel Data Processing & Recap Automation',
+      pillar3Desc: 'Microsoft Excel (PivotTable, VLOOKUP/XLOOKUP, SUMIFS), Macro VBA, and Google Sheets to keep recurring recaps fast and accurate.',
+      pillar4Title: 'Soft Skills & Work Ethic',
+      pillar4Desc: 'Detail-oriented with figures, structured workflow, compliance with internal procedures, meeting closing deadlines, and team collaboration.',
+      skillExtra1: 'UPA Bahasa POLNES · Aug 2026',
+      skillExtra2: 'Reg. No. 001542654 · Oct 2026',
+      skillsCta: 'View experience history',
 
-    // Skills Section
-    skillsSectionMark: "📒 Skills",
-    skillsHeading: "Skills & <span class=\"neo-highlight\">Work Tools</span>",
-    skillsSubheading: "Overview of my core accounting abilities alongside the data tools I regularly use.",
-    skillCat1Title: "Accounting & Finance",
-    skillCat1Badge: "Primary",
-    skillAcc1: "Accounting Cycle (GL, AP, AR)",
-    skillAcc2: "Financial Statements (PSAK & SAK EMKM)",
-    skillAcc3: "Bank Reconciliation & Verification",
-    skillAcc4: "Inventory Control & Stock Opname",
-    skillAcc5: "Basic Tax & Cash Administration",
-    skillCat2Title: "Data Processing Tools",
-    skillCat2Badge: "Work Tools",
-    skillExcel1: "Microsoft Excel (Pivot, Lookup, Validation)",
-    skillExcel2: "Excel Macro VBA & UserForms",
-    skillExcel3: "Accounting Information Systems (AIS)",
-    skillExcel4: "Databases (SQL / PostgreSQL)",
-    skillExcel5: "Google Sheets & Apps Script",
-    skillCat3Title: "Work Habits",
-    skillCat3Badge: "Work Style",
-    skillCat3Desc: "Habits I uphold when handling financial documents and reports:",
-    softSkill1: "Detail-Oriented & Neat",
-    softSkill2: "Financial Data Analysis",
-    softSkill3: "Structured Workflow",
-    softSkill4: "Procedure Compliance",
-    softSkill5: "Deadline Discipline",
-    softSkill6: "Teamwork",
-    skillCat4Title: "Additional Tech Skills",
-    skillCat4Badge: "Behind the Scenes",
-    skillCat4Desc: "Used as needed to speed up data recaps and build internal work helpers:",
-    skillSup1: "Google Apps Script",
-    skillSup2: "SQLite & Supabase",
-    skillSup3: "Recap Automation",
-    skillSup4: "HTML & JavaScript",
-    skillSup5: "Draw.io",
-    skillSup6: "MS Word & PowerPoint",
+      workEyebrow: 'Work habits',
+      workTitleA: 'Day-to-day',
+      workTitleB: 'work habits',
+      w1Title: 'Verify source documents',
+      w1Desc: 'Checking receipts and supporting vouchers before posting to journals.',
+      w2Title: 'Regular reconciliation',
+      w2Desc: 'Cross-checking ledger balances against cash, bank statements, and physical stock.',
+      w3Title: 'Standard compliance',
+      w3Desc: 'Preparing financial reports in line with PSAK and SAK EMKM guidelines.',
+      w4Title: 'Traceable filing',
+      w4Desc: 'Organizing physical and digital records cleanly for internal review.',
+      w5Title: 'Structured Excel recaps',
+      w5Desc: 'Using formulas and VBA to reduce manual calculation errors.',
+      w6Title: 'Operational awareness',
+      w6Desc: 'Connecting cashier transactions, inventory movement, and daily bookkeeping.',
+      w7Title: 'On-time closing',
+      w7Desc: 'Completing daily recaps and periodic reports on schedule.',
+      w8Title: 'Clear communication',
+      w8Desc: 'Coordinating openly with branch staff, operations, and management.',
 
-    // Projects Section (Case Studies)
-    projectsSectionMark: "📁 Case Studies",
-    projectsHeading: "Case Studies & <span class=\"neo-highlight\">Implementation</span>",
-    projectsSubheading: "Selected applications of accounting recording, stock control, and data recaps I have built.",
-    docGalleryLabel: "📸 Documentation",
-    screenshotPending: "Screenshot Coming Soon",
+      projectsEyebrow: 'Case studies',
+      projectsTitleA: 'Projects &',
+      projectsTitleB: 'implementations',
+      filterAll: 'All (8)',
+      filterFinance: 'Accounting & Finance',
+      filterPos: 'POS & Inventory',
+      filterAdmin: 'Admin & Web',
 
-    // Project HKI
-    projHkiBadge: "Copyright · DJKI",
-    projHkiYear: "2026 · Ministry of Law Copyright",
-    projHkiTitle: "'PO-lne-S Mikro Loa Lepu' Recording App",
-    projHkiDesc: "Micro-business transaction recording app built with the POLNES community service team for local entrepreneurs in Loa Lepu Village, Kutai Kartanegara, officially registered with DJKI.",
-    projHkiTag1: "Business Recording",
-    projHkiTag2: "Micro Enterprise",
-    projHkiTag3: "Kutai Kartanegara",
-    projHkiViewCert: "View Copyright Certificate →",
-    projHkiDownloadPdf: "Download PDF",
-    projHkiCoverTitle: "Registered Copyright",
-    projHkiCoverSub: "Registration No. 001542654",
+      pKaskuTitle: 'KASKU - Personal Finance App',
+      pKaskuShort: 'Offline Android app for personal cash-flow analysis, debt/receivable due dates, and asset growth tracking.',
+      pAngkringanTitle: 'POS & Income Statement - Angkringan Jogja',
+      pAngkringanShort: 'Offline culinary POS with menu, supplier, payables/receivables, attendance, cash book, and profit & loss reports.',
+      pHkiTitle: 'PO-lne-S Mikro Loa Lepu',
+      pHkiShort: 'Micro-business transaction recording app built with POLNES community team in Kutai Kartanegara, registered at DJKI.',
+      pVbaTitle: 'Excel VBA Bookkeeping & Stock - Sosis Azizah',
+      pVbaShort: 'General ledger, FIFO inventory cards, and SAK EMKM financial reporting system built in Microsoft Excel VBA.',
+      pTkTitle: 'Website & Admin Portal - TK Abadi Pertiwi',
+      pTkShort: 'School website, 4-step online admissions, Dapodik student portal, and admin panel with Excel export & JSON backup.',
+      pPosRitelTitle: 'Retail POS & Financial Reports',
+      pPosRitelShort: 'Daily cashier recording integrated with cash book, accounts payable/receivable (AP/AR), and profit & loss.',
+      pYayasanTitle: 'At-Tarbiyyah Foundation Database',
+      pYayasanShort: 'Centralized admissions and administrative record storage powered by PostgreSQL (Supabase).',
+      pLogistikTitle: 'Inventory Flow & Cash Recording',
+      pLogistikShort: 'Tracking incoming/outgoing goods and operational cash flow with Average Method inventory valuation.',
 
-    // Project 1 - SIA VBA
-    proj1Badge: "Final Project",
-    proj1Title: "Excel VBA Bookkeeping & Stock Control",
-    proj1Subtitle: "Azizah Sausage Wholesale Store",
-    proj1Desc: "Replaced manual books with ledgers, FIFO stock cards, and monthly SAK EMKM financial statements in Microsoft Excel so inventory variances are spotted faster during stock opname.",
-    proj1Role: "Accounting & Reporting System Designer",
+      btnDownloadApp: 'Download App',
+      btnVisitWeb: 'Visit Website',
+      btnViewHki: 'HKI Certificate',
+      btnDetail: 'Details & Gallery',
+      btnDetailShort: 'Details',
+      modalGalleryLabel: 'Documentation (click to zoom)',
 
-    // Project 2 - Cashier & Accounting
-    proj2Badge: "Cashier & Accounting",
-    proj2Title: "Retail Cashier & Automated Financial Reports",
-    proj2Subtitle: "Cash, Payables/Receivables & Stock Tracking",
-    proj2Desc: "Connected daily cashier sales with cash books, AR/AP tracking, and stock cards so income statements are ready immediately after closing a shift.",
-    proj2Role: "Accounting Flow & Logic Designer",
+      expEyebrow: 'Experience',
+      expTitleA: 'Experience &',
+      expTitleB: 'education',
+      expBarTitle: 'Track record',
+      expBarPdf: 'Internship Certificate (PDF)',
+      exp1Role: 'Intern - Financing Recovery & Sharia Operations',
+      exp1Org: 'PT BPD Kaltim Kaltara (Bankaltimtara) · Jun - Jul 2025',
+      exp1B1: 'Daily verification and reconciliation of physical transaction vouchers against branch banking reports.',
+      exp1B2: 'Automated monthly data recap using advanced Excel & Macro VBA - cutting prep time from 2 hours to 10 minutes.',
+      exp1B3: 'Document filing and completeness checks for Sharia Business Division financing records.',
+      btnViewCert: 'View Certificate',
 
-    // Project 3 - Yayasan PKM
-    proj3Badge: "PKM-PM POLNES",
-    proj3Title: "Foundation Administration & Database",
-    proj3Subtitle: "At-Tarbiyyah Wijaya Kusuma Foundation",
-    proj3Desc: "Structured a centralized PostgreSQL (Supabase) database for student admissions and administrative records to keep operational reporting orderly.",
-    proj3Role: "Database Organizer - POLNES PKM-PM Program",
-    proj3LiveDemo: "Visit Website →",
+      exp2Role: 'Bookkeeping & Recording System Designer',
+      exp2Org: 'Final Project, POLNES Outreach & Independent · 2025 - 2026',
+      exp2B1: 'Built Excel VBA bookkeeping, FIFO stock cards, and SAK EMKM reports for retail trade.',
+      exp2B2: 'Designed cashier, COGS, cash book, AP/AR, and income statement workflows for micro and culinary businesses.',
+      exp2B3: 'Developed KASKU offline personal finance app and structured school/foundation administrative portals.',
 
-    // Project 4 - Goods & Cash Flow
-    proj4Badge: "Inventory Control",
-    proj4Year: "2026 · Goods & Cash Movement",
-    proj4Title: "Goods Movement & Business Cash Flow Log",
-    proj4Subtitle: "Average Inventory Costing Method",
-    proj4Desc: "Recording tool for inbound-outbound stock and operational cash flow to track inventory value cleanly using the Average Costing Method.",
-    proj4TagOffline: "Stock Mutation",
-    proj4TagAverage: "Average Cost Method",
-    proj4TagCashFlow: "Cash Flow",
-    proj4Role: "Inventory & Cash Flow Designer",
+      exp3Role: 'D3 Accounting (A.Md.Ak.)',
+      exp3Org: 'Politeknik Negeri Samarinda · Graduated 2026',
+      exp3B1: 'Fresh graduate in D3 Accounting (A.Md.Ak.) at Politeknik Negeri Samarinda with a 3.59 GPA.',
+      exp3B2: 'Passed BNSP Competency Assessment for Intermediate Accounting Technician at LSP POLNES (Oct 2026).',
+      exp3B3: 'TOEFL Prediction score 410 (UPA Bahasa POLNES) and IDX Capital Market School participant.',
+      btnViewBnsp: 'View BNSP Letter',
 
-    // Certificates Section
-    certSectionMark: "🏆 Certifications",
-    certHeading: "Honors & <span class=\"neo-highlight\">Certifications</span>",
-    certSubheading: "Click on any image to expand",
-    certTagDegree: "Diploma",
-    certTitleDegree: "Associate Degree in Accounting (A.Md.Ak.)",
-    certDescDegree: "State Polytechnic of Samarinda · Oct 17, 2026",
-    certTagCompetent: "BNSP Certified",
-    certTitleLsp: "Competency Assessment - Associate Accounting Technician",
-    certDescLsp: "LSP State Polytechnic of Samarinda · Oct 12, 2026",
-    certTagHki: "Copyright",
-    certTitleHki: "Official Copyright Record - Computer Program",
-    certDescHki: "DJKI Ministry of Law, Republic of Indonesia · Oct 14, 2026",
-    certTagIntern: "Internship",
-    certTitleIntern: "Internship Certificate - Islamic Banking Division",
-    certDescIntern: "PT BPD Kaltim Kaltara · Aug 7, 2025",
-    certTagToefl: "Score 410",
-    certTitleToefl: "TOEFL Prediction Test",
-    certDescToefl: "Language Center UPA POLNES · Aug 8, 2026",
-    certTagMarket: "Capital Market",
-    certTitleMarket: "Capital Market School (SPM)",
-    certDescMarket: "Indonesia Stock Exchange (IDX) · 2023",
-    certTagSeminar: "Seminar",
-    certTitleSeminar: "Participant - Accounting Days National Seminar 2023",
-    certDescSeminar: "Accounting Student Association POLNES · 2023",
+      expCtaText: 'Need a full CV or supporting credentials for recruitment?',
+      expCtaContact: 'Contact me',
 
-    // Contact Section
-    contactSectionMark: "✉️ Contact",
-    contactHeading: "Let's <span style=\"background:#D4FF4F; color:#0D0D0D; padding:0 8px; border-radius:8px; border:2px solid #0D0D0D; box-shadow:3px 3px 0 #0D0D0D; display:inline-block; transform:rotate(-1deg);\">Connect</span>",
-    contactSubheading: "Are you a recruiter, finance team, or collaborator? Send me a message.",
-    contactFormTitle: "Send a Message",
-    contactLabelName: "Full Name",
-    contactPlaceholderName: "Your Name",
-    contactLabelEmail: "Email",
-    contactPlaceholderEmail: "name@company.com",
-    contactLabelSubject: "Subject",
-    contactPlaceholderSubject: "Accounting Staff Opportunity / Interview / Inquiry",
-    contactLabelMessage: "Message",
-    contactPlaceholderMessage: "Write your message here...",
-    contactSubmitBtn: "Send via Email →",
-    contactSuccessMsg: "✓ Success! You are being redirected to your email client.",
-    contactInfoTitle: "Contact Information",
-    contactJobstreetView: "View Full Profile",
-    contactOpenTitle: "🟢 Open to Opportunities",
-    contactOpenDesc: "Seeking career opportunities as <strong style=\"color:#D4FF4F;\">Accounting Staff</strong>, Finance Staff, or Accounting Operations & Reconciliation Officer.",
+      certEyebrow: 'Certifications & Credentials',
+      certTitleA: 'Official',
+      certTitleB: 'documents',
+      certHint: 'Click any card to view full size.',
+      c1Tag: 'Diploma',
+      c1Title: 'Associate Degree in Accounting (A.Md.Ak.)',
+      c1Meta: 'Politeknik Negeri Samarinda · Oct 17, 2026',
+      c2Tag: 'Competent · BNSP',
+      c2Title: 'Intermediate Accounting Technician',
+      c2Meta: 'LSP Politeknik Negeri Samarinda · Oct 12, 2026',
+      c3Tag: 'Copyright · DJKI',
+      c3Title: 'Copyright Registration - Computer Program',
+      c3Meta: 'Ministry of Law RI · Oct 14, 2026',
+      c4Tag: 'Banking Internship',
+      c4Title: 'Internship Certificate - Sharia Division',
+      c4Meta: 'PT BPD Kaltim Kaltara · Aug 7, 2025',
+      c5Tag: 'Score 410',
+      c5Title: 'TOEFL Prediction Test',
+      c5Meta: 'UPA Bahasa POLNES · Aug 8, 2026',
+      c6Tag: 'Capital Market',
+      c6Title: 'Capital Market School',
+      c6Meta: 'Indonesia Stock Exchange (IDX) · 2023',
+      c7Tag: 'Seminar',
+      c7Title: 'Accounting Days 2023',
+      c7Meta: 'Accounting Student Assoc. POLNES · 2023',
 
-    // Footer
-    footerCopyright: "© 2026 Riki Rivaldi, A.Md.Ak. · D3 Accounting POLNES · Samarinda, East Kalimantan",
+      contactEyebrow: 'Contact',
+      contactTitleA: 'Get in',
+      contactTitleB: 'touch',
+      contactSub: 'Open for opportunities in Accounting Staff, Finance Staff, or Accounting Operations & Reconciliation.',
+      contactEmailNote: 'Primary email',
+      contactLocNote: 'Indonesia (WITA)',
+      formName: 'Name',
+      formNamePh: 'Your name',
+      formEmail: 'Email',
+      formEmailPh: 'name@company.com',
+      formSubject: 'Subject',
+      formSubjectPh: 'Job Opportunity / Inquiry',
+      formMessage: 'Message',
+      formMessagePh: 'Write your message...',
+      formSubmit: 'Send via Email',
+      formNote: 'Opens your default email client with the message pre-filled.',
 
-    // UI Helpers
-    photoUnit: "photos",
-    addPrefix: "Add:",
-    coverProjectPrefix: "Cover:"
-  }
-};
+      footerBio: 'Riki Rivaldi, A.Md.Ak. - D3 Accounting fresh graduate, Politeknik Negeri Samarinda. Focused on bookkeeping, reconciliation, and financial reporting.',
+      footerNavTitle: 'Navigation',
+      footerContactTitle: 'Links',
+      footerCopy: '© 2026 Riki Rivaldi, A.Md.Ak. · Samarinda, East Kalimantan',
+    }
+  };
 
-// Gallery Captions Dictionary per Folder
-const GALLERY_CAPTIONS = {
-  id: {
-    "assets/dokumentasi/proyek-hki-polnes-loa-lepu": [
-      "Sosialisasi & Demo Aplikasi PO-lne-S Mikro di Desa Loa Lepu",
-      "Foto Bersama Pengabdian Masyarakat POLNES & Pelaku UMKM",
-      "Implementasi di Koperasi Merah Putih Desa Loa Lepu"
+  /* Detailed Project Data for Modal & Lightbox */
+  window.PORTFOLIO_PROJECTS = {
+    kasku: {
+      video: 'assets/dokumentasi/proyek-kasku/preview.mp4',
+      poster: 'assets/dokumentasi/proyek-kasku/cover.png',
+      id: {
+        badge: '2026 · Proyek Mandiri · Offline Android',
+        title: 'KASKU - Aplikasi Manajemen Keuangan Pribadi',
+        desc: 'Aplikasi keuangan pribadi gratis yang berjalan 100% offline tanpa server sehingga seluruh data tersimpan lokal di perangkat pengguna. Mencakup pencatatan pemasukan, pengeluaran, transfer antar-akun, monitoring kewajiban hutang-piutang beserta tanggal jatuh tempo, komposisi arus kas keluar, konverter valuta, dan pemantauan pertumbuhan aset.',
+        role: 'Peran: Perancang Konsep Keuangan & Pengembang Mandiri',
+        tags: ['Offline SQLite', 'Arus Kas Pribadi', 'Hutang & Piutang', 'Pelacak Aset', 'Multi-Valas']
+      },
+      en: {
+        badge: '2026 · Independent Project · Offline Android',
+        title: 'KASKU - Personal Finance & Asset App',
+        desc: 'Free personal finance app running 100% offline with local on-device storage and no cloud dependency. Covers income, expenses, paired transfers, debt/receivable tracking with due dates, spending breakdown, currency converter, and net-worth growth monitoring.',
+        role: 'Role: Financial Structure Designer & Solo Builder',
+        tags: ['Offline SQLite', 'Personal Cash Flow', 'Debts & Receivables', 'Net Worth', 'Multi-Currency']
+      },
+      links: [
+        { href: 'https://kasku-offline.vercel.app/', id: 'Halaman Unduh Aplikasi', en: 'App Download Page', primary: true }
+      ],
+      gallery: [
+        { src: 'assets/dokumentasi/proyek-kasku/cover.png', id: 'Beranda Kekayaan Bersih, Arus Kas & Kartu Aset', en: 'Net Worth Home, Cash Flow & Wallet Cards' },
+        { src: 'assets/dokumentasi/proyek-kasku/foto-1.png', id: 'Modul Kewajiban - Hutang, Piutang & Tanggal Jatuh Tempo', en: 'Obligations - Debts, Receivables & Due Dates' },
+        { src: 'assets/dokumentasi/proyek-kasku/foto-2.png', id: 'Analitik Kalender Jatuh Tempo & Tren Kekayaan Bersih', en: 'Due-Date Calendar & Net Worth Trend' },
+        { src: 'assets/dokumentasi/proyek-kasku/foto-3.png', id: 'Proporsi Kategori Pengeluaran & Alokasi Aset', en: 'Expense Breakdown & Asset Allocation' },
+        { src: 'assets/dokumentasi/proyek-kasku/foto-4.png', id: 'Kurs & Konverter 8 Mata Uang', en: '8-Currency Exchange Rate Converter' }
+      ]
+    },
+
+    angkringan: {
+      id: {
+        badge: '2026 · Sistem Kasir & Pembukuan Kuliner',
+        title: 'Aplikasi POS Angkringan Jogja (Metode Kuliner)',
+        desc: 'Sistem informasi kasir offline untuk operasional kuliner berbasis pesanan meja dan lesehan. Mendukung pencatatan transaksi penjualan, manajemen menu, transaksi supplier, pengingat utang-piutang, absensi karyawan digital, buku kas, serta penyusunan Laporan Laba Rugi (omset, HPP bahan baku, beban operasional, dan laba bersih).',
+        role: 'Peran: Perancang Alur Kasir, HPP & Laporan Laba Rugi',
+        tags: ['POS Offline', 'Laporan Laba Rugi', 'HPP & Buku Kas', 'Supplier & AP/AR', 'Absensi Digital']
+      },
+      en: {
+        badge: '2026 · Culinary POS & Bookkeeping',
+        title: 'Angkringan Jogja Culinary POS System',
+        desc: 'Offline point-of-sale system tailored for table and dine-in culinary operations. Handles sales orders, menu management, supplier purchases, payables/receivables reminders, digital staff attendance, cash book, and Profit & Loss reporting (revenue, COGS, operating expenses, net profit).',
+        role: 'Role: POS Workflow, COGS & Profit/Loss Designer',
+        tags: ['Offline POS', 'Income Statement', 'COGS & Cash Book', 'Suppliers & AP/AR', 'Attendance']
+      },
+      links: [],
+      gallery: [
+        { src: 'assets/dokumentasi/proyek-pos-angkringan/cover.jpg', id: 'Implementasi Lapangan: Keuangan, Buku Kas & Laporan Laba Rugi', en: 'Field Use: Cash Book & Profit and Loss Statement' },
+        { src: 'assets/dokumentasi/proyek-pos-angkringan/foto-1.jpg', id: 'Implementasi Lapangan: Terminal Kasir & Pesanan Meja', en: 'Field Use: Cashier Terminal & Table Orders' },
+        { src: 'assets/dokumentasi/proyek-pos-angkringan/foto-2.png', id: 'Dashboard Operasional: Penjualan, Beban Kas & Absensi', en: 'Operations Dashboard: Sales, Expenses & Attendance' },
+        { src: 'assets/dokumentasi/proyek-pos-angkringan/foto-3.png', id: 'Antarmuka Pesanan Meja & Tagihan Kasir', en: 'Table Order & Billing Interface' }
+      ]
+    },
+
+    hki: {
+      id: {
+        badge: '2026 · Hak Cipta DJKI Kemenkum RI · EC002026199600',
+        title: 'Aplikasi Pencatatan PO-lne-S Mikro Loa Lepu',
+        desc: 'Aplikasi pencatatan transaksi usaha mikro yang dirancang bersama tim pengabdian masyarakat Politeknik Negeri Samarinda untuk pelaku UMKM dan koperasi di Desa Loa Lepu, Kutai Kartanegara. Tercatat resmi sebagai Hak Cipta Program Komputer di DJKI Kementerian Hukum RI (No. Pencatatan 001542654).',
+        role: 'Peran: Tim Pencipta & Perancang Alur Pencatatan Usaha Mikro',
+        tags: ['Hak Cipta DJKI', 'EC002026199600', 'Pencatatan UMKM', 'Pengabdian POLNES']
+      },
+      en: {
+        badge: '2026 · Registered Copyright DJKI · EC002026199600',
+        title: 'PO-lne-S Mikro Loa Lepu Recording App',
+        desc: 'Micro-business transaction recording app built with the POLNES community outreach team for UMKM and cooperatives in Loa Lepu Village, Kutai Kartanegara. Officially registered as Computer Program Copyright at DJKI Ministry of Law RI (No. 001542654).',
+        role: 'Role: Co-Creator & Micro-Business Recording Designer',
+        tags: ['DJKI Copyright', 'EC002026199600', 'MSME Bookkeeping', 'POLNES Outreach']
+      },
+      links: [
+        { href: 'assets/docs/HKI-SuratCiptaan-EC002026199600.pdf', id: 'Unduh Sertifikat HKI (PDF)', en: 'Download HKI Certificate (PDF)', primary: true }
+      ],
+      gallery: [
+        { src: 'assets/dokumentasi/proyek-hki-polnes-loa-lepu/foto-1.jpg', id: 'Sosialisasi & Demo Aplikasi PO-lne-S Mikro di Desa Loa Lepu', en: 'Socialization & App Demo in Loa Lepu Village' },
+        { src: 'assets/dokumentasi/proyek-hki-polnes-loa-lepu/foto-2.jpg', id: 'Foto Bersama Tim Pengabdian POLNES & Pelaku UMKM', en: 'Group Photo with POLNES Team & MSME Owners' },
+        { src: 'assets/dokumentasi/proyek-hki-polnes-loa-lepu/foto-3.jpg', id: 'Implementasi di Koperasi Merah Putih Desa Loa Lepu', en: 'Implementation at Merah Putih Cooperative Loa Lepu' }
+      ]
+    },
+
+    vba: {
+      id: {
+        badge: '2026 · Tugas Akhir D3 Akuntansi POLNES',
+        title: 'Pembukuan & Kontrol Stok Excel VBA - Toko Agen Sosis Azizah',
+        desc: 'Menggantikan pencatatan manual menjadi sistem akuntansi berbasis Microsoft Excel Macro VBA mencakup input pembelian dan penjualan, buku besar, kartu persediaan metode FIFO, serta laporan keuangan bulanan sesuai SAK EMKM agar selisih barang lebih cepat terdeteksi saat stock opname.',
+        role: 'Peran: Perancang Sistem Pencatatan & Laporan Keuangan',
+        tags: ['Microsoft Excel VBA', 'SAK EMKM', 'Kartu Stok FIFO', 'Buku Besar']
+      },
+      en: {
+        badge: '2026 · D3 Accounting Final Project POLNES',
+        title: 'Excel VBA Bookkeeping & Stock Control - Toko Agen Sosis Azizah',
+        desc: 'Replaced manual books with a Microsoft Excel Macro VBA accounting system covering purchase/sales forms, general ledger, FIFO stock cards, and monthly SAK EMKM financial statements to speed up stocktaking checks.',
+        role: 'Role: Bookkeeping & Financial Reporting Designer',
+        tags: ['Microsoft Excel VBA', 'SAK EMKM', 'FIFO Stock Card', 'General Ledger']
+      },
+      links: [],
+      gallery: [
+        { src: 'assets/dokumentasi/proyek-sia-vba-sosis-azizah/foto-1.jpg', id: 'Database Akun & Siklus Akuntansi', en: 'Chart of Accounts & Accounting Cycle' },
+        { src: 'assets/dokumentasi/proyek-sia-vba-sosis-azizah/foto-2.jpg', id: 'Form Transaksi Penjualan (Kasir VBA)', en: 'Sales Transaction Form (Excel VBA)' },
+        { src: 'assets/dokumentasi/proyek-sia-vba-sosis-azizah/foto-3.jpg', id: 'Dashboard Keuangan & Grafik Tren Penjualan', en: 'Financial Summary & Sales Trend Chart' }
+      ]
+    },
+
+    tk: {
+      id: {
+        badge: '2026 · Sistem Informasi & Administrasi Sekolah',
+        title: 'Website & Portal Administrasi TK Abadi Pertiwi',
+        desc: 'Sistem website resmi TK Abadi Pertiwi (Marang Kayu, Kutai Kartanegara) yang terdiri dari Website Publik sekolah, Portal PPDB Online 4 tahap, Portal Siswa untuk biodata Dapodik F-PD, serta Portal Administrasi TU dengan validasi berkas, ekspor Excel Dapodik (.xlsx), backup JSON, dan log aktivitas.',
+        role: 'Peran: Pengembang Website, Alur Administrasi & Ekspor Data Excel',
+        tags: ['Portal Administrasi TU', 'Ekspor Excel Dapodik', 'PPDB Online', 'Backup JSON & Audit Log']
+      },
+      en: {
+        badge: '2026 · School Information & Admin Portal',
+        title: 'TK Abadi Pertiwi Website & Admin System',
+        desc: 'Official school system for TK Abadi Pertiwi (Marang Kayu, Kutai Kartanegara) combining a public school site, 4-step online admissions (PPDB), Dapodik student portal, and admin workspace with file validation, Dapodik Excel export (.xlsx), JSON backup, and activity audit logs.',
+        role: 'Role: Web Builder, Admin Workflow & Excel Export',
+        tags: ['School Admin Portal', 'Dapodik Excel Export', 'Online Admissions', 'JSON Backup & Audit Log']
+      },
+      links: [
+        { href: 'https://yayasanap.web.id/', id: 'Kunjungi Website', en: 'Visit Website', primary: true }
+      ],
+      gallery: [
+        { src: 'assets/dokumentasi/proyek-tk-abadi-pertiwi/cover.png', id: 'Beranda Website Publik TK Abadi Pertiwi', en: 'TK Abadi Pertiwi Public Homepage' },
+        { src: 'assets/dokumentasi/proyek-tk-abadi-pertiwi/foto-1.png', id: 'Portal PPDB Online - Jenjang TK 0A/0B & Alur Pendaftaran', en: 'Online Admissions Portal - Classes & Registration Flow' },
+        { src: 'assets/dokumentasi/proyek-tk-abadi-pertiwi/foto-2.png', id: 'Portal Login Administrasi & Tata Usaha Sekolah', en: 'School Administration & Staff Portal Login' }
+      ]
+    },
+
+    posritel: {
+      id: {
+        badge: '2026 · Kasir Ritel & Akuntansi',
+        title: 'Kasir Ritel & Laporan Keuangan Otomatis (POS Android)',
+        desc: 'Menyatukan pencatatan kasir harian dan modal shift dengan buku kas, pencatatan utang-piutang (AR/AP), dan kartu persediaan sehingga laporan laba rugi dapat dipantau langsung setiap tutup shift.',
+        role: 'Peran: Perancang Alur & Logika Akuntansi',
+        tags: ['Kasir Ritel', 'AR / AP', 'Buku Kas', 'Laporan Laba Rugi']
+      },
+      en: {
+        badge: '2026 · Retail POS & Accounting',
+        title: 'Retail POS & Automated Financial Reports (Android)',
+        desc: 'Connects daily cashier shifts and opening cash drawers directly to the cash book, accounts receivable/payable (AR/AP), and inventory cards so profit & loss can be reviewed at shift close.',
+        role: 'Role: Accounting Flow & Logic Designer',
+        tags: ['Retail POS', 'AR / AP', 'Cash Book', 'Profit & Loss']
+      },
+      links: [],
+      gallery: [
+        { src: 'assets/dokumentasi/proyek-pos-android/foto-1.jpg', id: 'Buka Shift Kasir & Modal Kas Awal', en: 'Cashier Shift Opening & Initial Cash' },
+        { src: 'assets/dokumentasi/proyek-pos-android/foto-2.jpg', id: 'Operasional Tablet Kasir & Tren Penjualan', en: 'POS Tablet Operations & Sales Trend' },
+        { src: 'assets/dokumentasi/proyek-pos-android/foto-3.jpg', id: 'Implementasi Sistem POS di Meja Kasir', en: 'POS Deployment at Cashier Counter' },
+        { src: 'assets/dokumentasi/proyek-pos-android/foto-4.jpg', id: 'Uji Coba Lapangan bersama Pengguna', en: 'Field Testing with Store Staff' }
+      ]
+    },
+
+    yayasan: {
+      id: {
+        badge: '2026 · Program PKM-PM POLNES',
+        title: 'Administrasi & Basis Data Yayasan At-Tarbiyyah Wijaya Kusuma',
+        desc: 'Menyusun penyimpanan data pendaftaran dan rekap administrasi terpusat berbasis PostgreSQL (Supabase) bersama tim PKM-PM POLNES agar arsip dan laporan operasional yayasan lebih tertata.',
+        role: 'Peran: Pengelola Basis Data - Program PKM-PM POLNES',
+        tags: ['PostgreSQL / Supabase', 'Rekap Administrasi', 'PKM-PM POLNES']
+      },
+      en: {
+        badge: '2026 · POLNES Community Outreach (PKM-PM)',
+        title: 'At-Tarbiyyah Wijaya Kusuma Foundation Database',
+        desc: 'Structured centralized admissions and administrative records using PostgreSQL (Supabase) with the POLNES PKM-PM team so foundation archives and reports stay organized.',
+        role: 'Role: Database Manager - POLNES PKM-PM Program',
+        tags: ['PostgreSQL / Supabase', 'Admin Recap', 'POLNES PKM-PM']
+      },
+      links: [
+        { href: 'https://attarbiyyah.com/', id: 'Kunjungi Website', en: 'Visit Website', primary: true }
+      ],
+      gallery: [
+        { src: 'assets/dokumentasi/proyek-sia-yayasan-pkm/foto-1.jpg', id: 'Tampilan Beranda Website Resmi Yayasan', en: 'Official Foundation Website Homepage' },
+        { src: 'assets/dokumentasi/proyek-sia-yayasan-pkm/foto-2.jpg', id: 'Sosialisasi & Pemaparan Sistem oleh Riki Rivaldi', en: 'System Presentation by Riki Rivaldi' },
+        { src: 'assets/dokumentasi/proyek-sia-yayasan-pkm/foto-3.jpg', id: 'Foto Bersama Tim PKM POLNES & Yayasan', en: 'Group Photo with POLNES Team & Foundation' }
+      ]
+    },
+
+    logistik: {
+      id: {
+        badge: '2026 · Kontrol Persediaan & Arus Kas',
+        title: 'Pencatatan Arus Barang & Kas Usaha (Logistik)',
+        desc: 'Alat pencatatan mutasi barang masuk-keluar dan arus kas operasional untuk memudahkan pemantauan nilai persediaan menggunakan metode rata-rata (Average Method) serta ekspor/backup data.',
+        role: 'Peran: Perancang Alur Persediaan & Arus Kas',
+        tags: ['Metode Rata-Rata', 'Mutasi Barang', 'Arus Kas', 'Impor CSV & Backup']
+      },
+      en: {
+        badge: '2026 · Inventory & Cash Flow Control',
+        title: 'Inventory Flow & Operational Cash Recording',
+        desc: 'Tracks incoming and outgoing stock movements alongside operational cash flow, calculating inventory value via the Average Method with CSV import and backup support.',
+        role: 'Role: Inventory & Cash Flow Designer',
+        tags: ['Average Method', 'Stock Movement', 'Cash Flow', 'CSV & Backup']
+      },
+      links: [],
+      gallery: [
+        { src: 'assets/dokumentasi/proyek-sistem-informasi-logistik/foto-1.jpg', id: 'Dashboard Desktop: Input Barang Masuk & Keluar', en: 'Desktop Dashboard: Goods In & Out' },
+        { src: 'assets/dokumentasi/proyek-sistem-informasi-logistik/foto-2.jpg', id: 'Pengaturan Sinkronisasi & Impor CSV', en: 'Sync Settings & CSV Import' },
+        { src: 'assets/dokumentasi/proyek-sistem-informasi-logistik/foto-3.jpg', id: 'Tampilan Smartphone: Mutasi Barang', en: 'Mobile View: Goods Movement' },
+        { src: 'assets/dokumentasi/proyek-sistem-informasi-logistik/foto-4.jpg', id: 'Tampilan Smartphone: Backup JSON', en: 'Mobile View: JSON Backup' }
+      ]
+    }
+  };
+
+  /* Experience Documentation Galleries */
+  window.PORTFOLIO_DOC_GALLERIES = {
+    bankaltimtara: [
+      { src: 'assets/dokumentasi/magang-bankaltimtara/foto-1.jpg', id: 'Hari Pertama Magang - Divisi Usaha Syariah Bankaltimtara', en: 'First Day of Internship - Bankaltimtara Sharia Division' },
+      { src: 'assets/dokumentasi/magang-bankaltimtara/foto-2.jpg', id: 'Suasana Ruang Kerja - Pengolahan Data Excel & Rekonsiliasi', en: 'Workspace - Excel Data Processing & Reconciliation' },
+      { src: 'assets/dokumentasi/magang-bankaltimtara/foto-3.jpg', id: 'Tim Financing Recovery - Kantor Pusat Bankaltimtara Samarinda', en: 'Financing Recovery Team - Bankaltimtara HQ Samarinda' },
+      { src: 'assets/dokumentasi/magang-bankaltimtara/foto-4.jpg', id: 'Penutupan Magang & Foto Bersama Staf Bankaltimtara', en: 'Internship Closing & Group Photo with Bankaltimtara Staff' }
     ],
-    "assets/dokumentasi/proyek-sia-vba-sosis-azizah": [
-      "Database Akun & Siklus Akuntansi",
-      "Form Transaksi Penjualan (Kasir VBA)",
-      "Dashboard Keuangan & Grafik Tren Penjualan"
-    ],
-    "assets/dokumentasi/proyek-pos-android": [
-      "Buka Shift Kasir & Modal Kas Awal di Laci",
-      "Operasional Tablet Kasir & Tren Penjualan",
-      "Implementasi Sistem POS di Meja Kasir",
-      "Uji Coba Lapangan & Kepuasan Pengguna"
-    ],
-    "assets/dokumentasi/proyek-sia-yayasan-pkm": [
-      "Tampilan Beranda Website Resmi Yayasan di Smart TV",
-      "Sosialisasi & Pemaparan Sistem oleh Riki Rivaldi",
-      "Foto Bersama Tim PKM POLNES & Keluarga Besar Yayasan"
-    ],
-    "assets/dokumentasi/proyek-sistem-informasi-logistik": [
-      "Dashboard Desktop: Input Barang Masuk & Keluar",
-      "Modul Pengaturan: Sinkronisasi Multi-Device & Impor CSV",
-      "Tampilan Smartphone: Dashboard Mutasi Barang Risgold",
-      "Tampilan Smartphone: Pengaturan Sistem & Backup JSON"
-    ],
-    "assets/dokumentasi/magang-bankaltimtara": [
-      "Verifikasi & Rekonsiliasi Dokumen Transaksi Harian",
-      "Rapat Koordinasi & Evaluasi di Ruang Meeting",
-      "Pelepasan Magang Bersama Pembimbing & Rekan Kerja Unit Syariah",
-      "Foto Bersama Jajaran Staf & Karyawan Bankaltimtara Syariah"
-    ],
-    "assets/dokumentasi/pendidikan-polnes": [
-      "Kebersamaan Mahasiswa D3 Akuntansi POLNES",
-      "Yudisium Jurusan Akuntansi POLNES (20 Agustus 2026)",
-      "Prosesi Wisuda & Penyerahan Ijazah Ahli Madya Akuntansi (A.Md.Ak.)"
+    polnes: [
+      { src: 'assets/dokumentasi/pendidikan-polnes/foto-1.jpg', id: 'Dokumentasi Pendidikan - Jurusan Akuntansi POLNES', en: 'Education Documentation - Accounting Dept POLNES' },
+      { src: 'assets/dokumentasi/pendidikan-polnes/foto-2.jpg', id: 'Uji Kompetensi & Kegiatan Akademik POLNES', en: 'Competency Assessment & Academic Activities at POLNES' },
+      { src: 'assets/dokumentasi/pendidikan-polnes/foto-3.jpg', id: 'Kelulusan D3 Akuntansi Politeknik Negeri Samarinda', en: 'D3 Accounting Graduation - Politeknik Negeri Samarinda' }
     ]
-  },
-  en: {
-    "assets/dokumentasi/proyek-hki-polnes-loa-lepu": [
-      "Socialization & Live Demo of PO-lne-S Micro App in Loa Lepu Village",
-      "Group Photo: POLNES Community Service Team & MSME Entrepreneurs",
-      "Field Implementation at Merah Putih Cooperative, Loa Lepu Village"
-    ],
-    "assets/dokumentasi/proyek-sia-vba-sosis-azizah": [
-      "Chart of Accounts Database & Complete Accounting Cycle",
-      "Sales Transaction Entry Form (VBA POS Cashier)",
-      "Financial Dashboard & Sales Revenue Trend Charts"
-    ],
-    "assets/dokumentasi/proyek-pos-android": [
-      "Cashier Shift Opening & Drawer Starting Cash Setup",
-      "Tablet Cashier Operations & Sales Trend Analytics",
-      "On-Site POS System Implementation at Cashier Counter",
-      "Live Field Testing & End-User Operational Satisfaction"
-    ],
-    "assets/dokumentasi/proyek-sia-yayasan-pkm": [
-      "Foundation Official Website Homepage Displayed on Smart TV",
-      "System Walkthrough & Presentation Delivered by Riki Rivaldi",
-      "Commemorative Group Photo: POLNES PKM Team & Foundation Board"
-    ],
-    "assets/dokumentasi/proyek-sistem-informasi-logistik": [
-      "Desktop Dashboard: Real-time Inbound & Outbound Goods Entry",
-      "Settings Module: Multi-Device Sync & Bulk CSV Data Import",
-      "Smartphone View: Risgold Inventory Movement & Mutasi Dashboard",
-      "Smartphone View: System Configurations & JSON Database Backup"
-    ],
-    "assets/dokumentasi/magang-bankaltimtara": [
-      "Daily Physical Transaction Voucher Verification & Reconciliation",
-      "Coordination & Performance Evaluation Meeting in Boardroom",
-      "Internship Farewell Ceremony with Mentors & Sharia Division Colleagues",
-      "Group Commemorative Photo: Bankaltimtara Sharia Officers & Staff"
-    ],
-    "assets/dokumentasi/pendidikan-polnes": [
-      "Classroom Camraderie: POLNES Diploma in Accounting Students",
-      "Accounting Department Graduation Judiciary Ceremony (Aug 20, 2026)",
-      "Commencement Ceremony & Diploma Conferral (A.Md.Ak. Degree)"
-    ]
-  }
-};
+  };
 
-/**
- * Switch and apply selected language across entire DOM
- * @param {'id'|'en'} lang
- */
-function setLanguage(lang) {
-  if (!I18N_DATA[lang]) lang = 'id';
-  const dict = I18N_DATA[lang];
-
-  // 1. Update Document Meta
-  document.documentElement.lang = lang;
-  if (dict.pageTitle) document.title = dict.pageTitle;
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc && dict.pageDesc) metaDesc.setAttribute('content', dict.pageDesc);
-
-  // 2. Update all elements with data-i18n
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key] !== undefined) {
-      el.innerHTML = dict[key];
-    }
-  });
-
-  // 3. Update placeholders with data-i18n-placeholder
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    if (dict[key] !== undefined) {
-      el.setAttribute('placeholder', dict[key]);
-    }
-  });
-
-  // 4. Update titles/aria-labels with data-i18n-title
-  document.querySelectorAll('[data-i18n-title]').forEach(el => {
-    const key = el.getAttribute('data-i18n-title');
-    if (dict[key] !== undefined) {
-      el.setAttribute('title', dict[key]);
-    }
-  });
-
-  // 5. Update Gallery Captions in DOM dataset
-  const captionsDict = GALLERY_CAPTIONS[lang] || GALLERY_CAPTIONS.id;
-  document.querySelectorAll('.doc-gallery').forEach(gal => {
-    const folder = gal.dataset.folder;
-    if (folder && captionsDict[folder]) {
-      gal.dataset.captions = captionsDict[folder].join('|');
-      // Update slots if already rendered
-      const slots = gal.querySelectorAll('.doc-slot.filled');
-      slots.forEach((slot, idx) => {
-        const cap = captionsDict[folder][idx];
-        if (cap) {
-          slot.title = cap;
-          const img = slot.querySelector('img');
-          if (img) img.alt = cap;
-        }
-      });
-      // Update count badge text
-      const head = gal.parentElement?.querySelector('.doc-gallery-head .doc-count');
-      if (head) {
-        const total = gal.dataset.count || '3';
-        const filledCount = gal.querySelectorAll('.doc-slot.filled').length;
-        head.textContent = `${filledCount}/${total} ${dict.photoUnit || 'foto'}`;
-      }
-    }
-  });
-
-  // 6. Update Active State of Language Buttons
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    const btnLang = btn.getAttribute('data-lang');
-    if (btnLang === lang) {
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-    } else {
-      btn.classList.remove('active');
-      btn.setAttribute('aria-pressed', 'false');
-    }
-  });
-
-  // 7. Save preference to localStorage
+  let currentLang = 'id';
   try {
-    localStorage.setItem('portfolio_language', lang);
-  } catch (e) {
-    /* storage quota or private mode fallback */
-  }
-
-  // Dispatch custom event for components
-  window.dispatchEvent(new CustomEvent('portfolioLanguageChanged', { detail: { lang } }));
-}
-
-/**
- * Initialize language switcher on DOM ready
- */
-document.addEventListener('DOMContentLoaded', () => {
-  // Determine starting language: stored preference or 'id' default
-  let initialLang = 'id';
-  try {
-    const saved = localStorage.getItem('portfolio_language');
-    if (saved && (saved === 'id' || saved === 'en')) {
-      initialLang = saved;
-    }
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'id' || saved === 'en') currentLang = saved;
   } catch (e) {}
 
-  // Attach click listeners to all .lang-btn
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetLang = btn.getAttribute('data-lang');
-      setLanguage(targetLang);
-    });
-  });
+  function applyLanguage(lang) {
+    if (!TRANSLATIONS[lang]) lang = 'id';
+    currentLang = lang;
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
 
-  // Apply initial language
-  setLanguage(initialLang);
-});
+    const dict = TRANSLATIONS[lang];
+    document.documentElement.lang = lang;
+    if (dict.pageTitle) document.title = dict.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && dict.pageDesc) metaDesc.setAttribute('content', dict.pageDesc);
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-placeholder');
+      if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]);
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    window.dispatchEvent(new CustomEvent('portfolioLanguageChanged', { detail: { lang } }));
+  }
+
+  window.PortfolioI18n = {
+    getLang: () => currentLang,
+    setLang: (lang) => applyLanguage(lang)
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+    applyLanguage(currentLang);
+  });
+})();
